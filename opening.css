@@ -427,9 +427,9 @@ html:not(.is-landed) body { overflow: hidden; }
 
 .slot {
   position: relative;
-  /* Figma 728:539, as big as the viewport allows up to the design size. Above it: nav
-     48 + ~39 + 48, intro 68 + gap 12; below: 24 */
-  width: min(728px, 100vw - 32px, max(280px, (100svh - 252px) * 728 / 539));
+  /* Figma 671:24101: the full 728 x 539 column, so the frame's corners land on the grid
+     lines either side and its bottom meets the line below (narrower only on small screens) */
+  width: min(728px, 100vw - 32px);
   aspect-ratio: 728 / 539;
 }
 
