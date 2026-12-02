@@ -93,7 +93,7 @@
 
         <hr class="rule">
 
-        <!-- NDA note (Figma 715:2035): same card as the takeaways, with a code field -->
+        <!-- NDA note (Figma 715:2035): same card as the takeaways -->
         <section class="framed" aria-labelledby="nda-title" data-reveal>
           <div class="nda">
             <img class="nda__plane" src="assets/docusign/plane-coral.png" width="47" height="53" alt="">
@@ -102,9 +102,6 @@
                 <h2 class="nda__title" id="nda-title" data-pop>This project is hidden.</h2>
                 <p class="nda__sub" data-pop><a href="mailto:jarivero004@gmail.com">Shoot me an email</a> if you want to know more!</p>
               </div>
-              <form class="nda__form" id="nda-form" data-pop>
-                <input class="nda__code" type="text" name="code" placeholder="Enter code here" aria-label="Access code" autocomplete="off" spellcheck="false"><svg class="nda__ring" aria-hidden="true"><rect /></svg>
-              </form>
             </div>
             <i class="card__shine card__shine--top" aria-hidden="true"></i>
           </div>
@@ -213,29 +210,6 @@
       e.preventDefault();
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    });
-    // The code field widens to fit a code too long for it (it never gets narrower than 161px)
-    const code = document.querySelector('.nda__code');
-    const ruler = document.createElement('canvas').getContext('2d');
-    const fit = () => {
-      // empty: back to its own 161px, so the pill never jumps when typing starts
-      if (!code.value) { code.style.removeProperty('width'); return; }
-      const cs = getComputedStyle(code);
-      ruler.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      const text = code.value;
-      const w = ruler.measureText(text).width + text.length * parseFloat(cs.letterSpacing || 0);
-      code.style.width = `${Math.max(161, Math.ceil(w + 40 + 4))}px`;
-      // once it all fits, show it from the start rather than scrolled
-      if (code.scrollWidth <= code.clientWidth) code.scrollLeft = 0;
-    };
-    code.addEventListener('input', fit);
-    // No code unlocks anything yet: a wrong (or any) code gives the field a little shake
-    document.getElementById('nda-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const f = e.currentTarget;
-      f.classList.remove('is-wrong');
-      void f.offsetWidth;
-      f.classList.add('is-wrong');
     });
   </script>
 </body>
