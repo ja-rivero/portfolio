@@ -81,7 +81,7 @@
   flex-direction: column;
   align-items: center;
   gap: 32px;
-  padding: 16px 0; /* 16px inside the grid lines, like the home intro */
+  padding: 32px 0; /* 32px inside the grid lines, like the home intro */
 }
 
 .about-hero__title {
@@ -155,7 +155,7 @@
 }
 .design-by__title {
   position: relative;
-  padding: 24px 24px 0;
+  padding: 32px 24px 0;
   color: #fff;
 }
 .design-by__row {
@@ -226,7 +226,7 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 22px 8px; /* Figma 684:26404, with the bottom matched to the top */
+  padding: 32px 8px; /* Figma 684:26326 */
 }
 .story__text {
   display: flex;
@@ -257,7 +257,7 @@
   justify-content: space-between;
   gap: 24px;
   min-width: 0;
-  padding: 24px;
+  padding: 32px 24px;
 }
 .ai-card__top { display: flex; flex-direction: column; gap: 16px; }
 .ai-card__meta {
@@ -307,7 +307,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 22px 8px 26px; /* Figma 684:26404 */
+  padding: 32px 8px; /* Figma 684:26404 */
 }
 .journey__list {
   display: flex;
@@ -328,7 +328,7 @@
   flex: none;
   width: 52px;
   height: 53px;
-  margin-bottom: -1.5px;
+  margin-bottom: -3.5px; /* rows are 49.5px tall (Figma 696:27983) */
 }
 .job__where {
   display: flex;
@@ -360,7 +360,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  padding: 22px 0 16px; /* Figma 685:26461 */
+  padding: 32px 0; /* Figma 685:26461 */
 }
 .life__title,
 .life__hint { margin-left: 8px; }

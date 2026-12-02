@@ -334,7 +334,7 @@ html:not(.is-landed) body { overflow: hidden; }
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  padding-top: 16px; /* intro sits 16px under the top line; the box runs down to the next */
+  padding-top: 32px; /* intro sits 32px under the top line; the box runs down to the next */
 }
 
 /* Intro sits over the box window (inset 8px from the frame) */
@@ -429,7 +429,7 @@ html:not(.is-landed) body { overflow: hidden; }
   position: relative;
   /* Figma 728:539, as big as the viewport allows up to the design size. Above it: nav
      48 + ~39 + 48, intro 68 + gap 12; below: 24 */
-  width: min(728px, 100vw - 32px, max(280px, (100svh - 236px) * 728 / 539));
+  width: min(728px, 100vw - 32px, max(280px, (100svh - 252px) * 728 / 539));
   aspect-ratio: 728 / 539;
 }
 
@@ -711,7 +711,7 @@ html:not(.is-landed) .intro .pill:not(.is-on) { opacity: 0; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 16px 0;
+  padding: 32px 0;
 }
 
 .works__head {

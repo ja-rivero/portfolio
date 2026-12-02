@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 40px 8px 16px;
+  padding: 32px 8px 16px;
 }
 .milestone__title {
   font-size: 22px;
@@ -61,7 +61,7 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  min-height: 106px;
+  min-height: 122px;
   padding: 0 16px;
   background: rgba(0, 0, 0, 0.03);
 }
@@ -81,7 +81,7 @@
   justify-content: space-between;
   gap: 16px;
   min-width: 0;
-  padding: 24px;
+  padding: 32px 24px;
 }
 .nda__text {
   display: flex;
@@ -156,7 +156,7 @@
 
 /* ----- Value points and takeaways (Figma 729:2093): title, then a numbered list ----- */
 
-.lessons { display: flex; flex-direction: column; align-items: flex-start; padding: 22px 8px; } /* plane and text both 8px in */
+.lessons { display: flex; flex-direction: column; align-items: flex-start; padding: 32px 8px; } /* text 8px in */
 .lessons__body { display: flex; flex-direction: column; gap: 16px; width: 100%; }
 .lessons__list {
   display: flex;
@@ -172,8 +172,8 @@
 
 /* ----- Notes from mentors (Figma 729:2465): two quotes side by side ----- */
 
-.mentors { display: flex; flex-direction: column; gap: 16px; padding: 22px 8px; }
-.mentors__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mentors { display: flex; flex-direction: column; gap: 16px; padding: 32px 8px; }
+.mentors__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-height: 175px; } /* Figma 729:2708 */
 .mentor { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; margin: 0; }
 .mentor__quote {
   margin: 0;
@@ -206,7 +206,7 @@
   align-items: center;
   gap: 16px;
   overflow: hidden;
-  padding: 24px;
+  padding: 32px 24px;
   background: linear-gradient(to bottom, rgba(255, 211, 211, 0.6), rgba(247, 213, 255, 0.6));
   text-align: center;
 }
