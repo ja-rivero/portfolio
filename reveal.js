@@ -25,6 +25,27 @@
   const root = document.documentElement;
   root.classList.add('reveal');
 
+  // The home page reveals differently below the hero: no typing, no frames opening from the
+  // centre. Each grid section's top line draws in left to right, and its content rises up
+  // through the section's bottom line, clipped to the section (CSS, driven by .is-in /
+  // .is-drawn). The footer keeps its own card opening
+  const home = document.body.classList.contains('home');
+  if (home) {
+    document.querySelectorAll('.more [data-type], .more [data-pop], .footer [data-pop]').forEach((el) => {
+      el.removeAttribute('data-type');
+      el.removeAttribute('data-pop');
+    });
+    // how far each section's content starts down, so it begins just under the bottom line
+    const setRise = () => document.querySelectorAll('.more [data-reveal], .center [data-reveal]').forEach((b) => b.style.setProperty('--h', `${b.offsetHeight}px`));
+    setRise();
+    // the footer's white card rises from the bottom edge of the footer
+    const setCardRise = () => document.querySelectorAll('.footer__frame').forEach((f) => f.style.setProperty('--fh', `${f.closest('.footer').offsetHeight}px`));
+    setCardRise();
+    addEventListener('resize', setCardRise);
+    addEventListener('resize', setRise);
+  }
+
+  const LINES_MS = 800;   // home: the grid lines draw first; the content starts after
   const LETTER_MS = 14;    // typing pace
   const POP_MS = 120;      // pause after something appears whole, before the next piece
   const FRAME_LEAD = 450;  // a framed block's text starts this far into its frame opening
@@ -76,10 +97,19 @@
   }
 
   async function reveal(block) {
+    if (home) {
+      block.classList.add('is-in');
+      // once its entrance has played, a block marked data-overflow may let content hang outside it
+      if (block.hasAttribute('data-overflow')) setTimeout(() => block.classList.add('is-settled'), 2600);
+      // a squiggle draws once its words are rising into place
+      setTimeout(() => block.querySelectorAll('.wavy, .wavy-lines').forEach((w) => w.classList.add('is-drawn')), 1100);
+      return;
+    }
     block.classList.add('is-in');
     const framed = block.matches('.framed') || block.querySelector('.framed');
     const pieces = [...block.querySelectorAll('[data-type], [data-pop]')];
-    if (framed) await new Promise((r) => setTimeout(r, FRAME_LEAD));
+    // (data-lead: a block can hold its text back longer, e.g. the footer card opens fully first)
+    if (framed) await new Promise((r) => setTimeout(r, +block.dataset.lead || FRAME_LEAD));
     for (const el of pieces) {
       if (el.matches('[data-type]')) await type(el);
       else {
@@ -97,17 +127,60 @@
   // footer is pinned under the page, so it goes by the end of the page content instead,
   // once that's halfway up the window (the footer is being uncovered).
   function start() {
+    // Home: it all plays once, as the page lands, whether or not it's on screen yet: the
+    // grid lines draw in and every section's content rises through its bottom line, top to
+    // bottom (the footer, under the page, opens too, so nothing animates as you scroll)
+    if (home) {
+      const blocks = [...document.querySelectorAll('[data-reveal]')].filter((b) => !b.closest('.footer'));
+      // 1. every grid line appears at the same moment (the column lines and top rules are
+      //    CSS, on landing; the rest here)
+      document.querySelectorAll('.more .rule').forEach((r) => r.classList.add('is-drawn'));
+      // 2. once they're in, the content rises through its bottom lines, top to bottom, all at
+      //    the same speed (the header included)
+      blocks.forEach((b, i) => setTimeout(() => reveal(b), LINES_MS + i * 200));
+      // The footer sits under the page, so its card rises (once) when the page has slid off it: it would play unseen if it ran with the rest
+      const footer = document.querySelector('.footer [data-reveal]');
+      const page = document.querySelector('.landing');
+      const card = document.querySelector('.footer__card');
+      if (footer && card) {
+        const watch = () => {
+          if (page.getBoundingClientRect().bottom > card.getBoundingClientRect().top + 24) return;
+          removeEventListener('scroll', watch);
+          removeEventListener('resize', watch);
+          reveal(footer);
+        };
+        addEventListener('scroll', watch, { passive: true });
+        addEventListener('resize', watch);
+        watch();
+      }
+      return;
+    }
     const content = document.querySelector('.landing');
     let pending = [...document.querySelectorAll('[data-reveal]')];
+    // grid lines below the hero draw in left to right as they come into view
+    let rules = home ? [...document.querySelectorAll('.more .rule')] : [];
     function check() {
       const vh = innerHeight;
-      const footerUp = content.getBoundingClientRect().bottom < vh * 0.5;
+      // the footer card comes in once the page has slid off it (the card is clear of the page
+      // above, give or take a hair), so it never opens half under the curtain
+      const card = document.querySelector('.footer__card');
+      const footerUp = content.getBoundingClientRect().bottom <= (card ? card.getBoundingClientRect().top + 24 : vh * 0.5);
       pending = pending.filter((b) => {
-        const show = b.closest('.footer') ? footerUp : b.getBoundingClientRect().top < vh * 0.85;
+        const r = b.getBoundingClientRect();
+        // home sections come in once their bottom line is on screen (or, if taller than the
+        // window, once their top is well up it), so the rise is seen through that line
+        const show = b.closest('.footer') ? footerUp
+          : home ? (r.bottom < vh * 0.95 || r.top < vh * 0.2)
+          : r.top < vh * 0.85;
         if (show) reveal(b);
         return !show;
       });
-      if (!pending.length) {
+      rules = rules.filter((l) => {
+        const show = l.getBoundingClientRect().top < vh * 0.97;
+        if (show) l.classList.add('is-drawn');
+        return !show;
+      });
+      if (!pending.length && !rules.length) {
         removeEventListener('scroll', onScroll);
         removeEventListener('resize', onScroll);
       }

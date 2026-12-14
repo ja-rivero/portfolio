@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="is-landed">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,9 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="opening.css">
+  <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="cardinal.css">
   <link rel="stylesheet" href="docusign.css">
   <!-- Scroll reveals: set their hidden starting state before the first paint, so the page
@@ -19,12 +20,12 @@
        then collapses it), so it never blinks closed-open-closed while the page loads -->
   <script>try { if (sessionStorage.getItem('nav-was-open')) document.documentElement.classList.add('nav-carry'); } catch (e) {}</script>
 </head>
-<body class="case-page">
-  <!-- Docusign case study (Figma 700:28052) -->
+<body class="home case-page docusign-page">
+  <!-- Docusign case study (Figma 913:20262) -->
   <div class="page" id="top">
     <!-- Nav (Figma 618:19697 collapsed / 618:19668 open): opens on hover, focus or tap -->
     <nav class="nav" id="nav" aria-label="Primary">
-      <!-- The plane goes home with the opening animation; "Work" goes home without it -->
+      <!-- Both go home; on the home page they reload it to play the entrance again -->
       <a class="nav__home" href="index.html" aria-label="Home: play the intro"><span class="plane-mark nav__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span></a>
       <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <img src="assets/chevron-right-small-white.svg" alt="" width="24" height="24">
@@ -40,135 +41,119 @@
 
     <main class="landing">
       <hr class="rule rule--top">
-      <article class="case">
+      <article class="more">
 
-        <!-- Go back to the case studies -->
-        <div class="case__nav">
-          <a class="case__step" href="index.html#work"><span class="case__chevron case__chevron--back" aria-hidden="true"></span>Go back</a>
+        <!-- Go back (Figma 913:20274) -->
+        <div class="case-bar" data-reveal>
+          <a class="case-step" href="index.html#work"><img src="assets/cardinal/new/triangle-back.svg" width="24" height="24" alt="">Go back</a>
         </div>
 
         <hr class="rule">
 
-        <!-- Title + hero art (Figma 700:28060) -->
-        <header class="case-hero" data-reveal>
-          <div class="case-hero__text">
-            <h1 class="case-hero__title" data-type>Working on Docusign’s first AI-native contract builder.</h1>
-            <p class="case-hero__meta" data-pop>Docusign · Product Design Intern · 1 Shipped Project, Smaller Vision Projects</p>
+        <!-- Title (Figma 913:20280) -->
+        <header class="case-head" data-reveal>
+          <div class="case-head__body">
+            <h1 class="case-head__title">Working on Docusign’s first AI-native contract builder.</h1>
+            <p>Docusign · Product Design Intern · 1 Shipped Project, Vision Projects</p>
           </div>
-          <div class="framed">
-            <img class="shot" src="assets/docusign/hero.jpg" width="712" height="405" alt="A purple new-document tile with a plus sign, surrounded by blank document pages on a pink gradient">
+        </header>
+
+        <hr class="rule">
+        <section class="case-shot" data-reveal>
+          <img class="case-shot__img" src="assets/docusign/new/hero.jpg" width="930" height="445" alt="A highlighted purple document with a plus on it, surrounded by pale document pages">
+        </section>
+
+        <hr class="rule">
+
+        <!-- Project 1 (Figma 913:20316) -->
+        <header class="case-head case-head--row" data-reveal>
+          <h2 class="case-head__title"><a href="docusign-core.html">AI Drafting for Document Templates</a></h2>
+          <span class="case-head__label">Project 1</span>
+        </header>
+
+        <hr class="rule">
+        <section class="case-shot" data-reveal>
+          <a class="case-shot__link" href="docusign-core.html" aria-label="Read the case study: AI drafting for document templates">
+            <video class="case-shot__img case-shot__video" src="assets/docusign/new/upload-modal.mp4#t=0.001" width="930" height="695" muted loop playsinline preload="metadata" data-autoplay aria-label="Uploading a document and creating a template from it, step by step in Docusign’s upload modal"></video>
+          </a>
+        </section>
+
+        <hr class="rule">
+
+        <!-- Project 2 (Figma 913:21130) -->
+        <header class="case-head case-head--row" data-reveal>
+          <h2 class="case-head__title">Reimagining Iris Chat</h2>
+          <span class="case-head__label">Project 2</span>
+        </header>
+
+        <hr class="rule">
+        <section class="case-shot case-shot--blur" data-reveal>
+          <video class="case-shot__img case-shot__video" src="assets/docusign/new/redlining.mp4#t=0.001" poster="assets/docusign/new/iris.jpg" width="930" height="635" muted loop playsinline preload="metadata" data-autoplay aria-label="A blurred recording of redlining with the Iris chat in Docusign’s document editor, hidden while it is under NDA"></video>
+        </section>
+
+        <hr class="rule">
+
+        <!-- NDA (Figma 913:21139) -->
+        <section class="nda" aria-label="Hidden project" data-reveal>
+          <p class="nda__title">This project under NDA and hidden.</p>
+          <a class="nda__button" href="mailto:jarivero004@gmail.com">Contact me</a>
+        </section>
+
+        <hr class="rule">
+
+        <!-- Takeaways (Figma 913:21291) -->
+        <header class="case-head" data-reveal>
+          <div class="case-head__body">
+            <h2 class="case-head__title case-head__title--tight">Value points and takeaways</h2>
+            <p>Designers sometimes need to figure out a solution with low context and high risk. We must make tough calls, but always grounded in some trend or metric, never a baseless assumption. [1]</p>
+            <p>Creative block happens, but you can leverage use cases to start iterating. We are all human, therefore we are familiar with what bothers us and how we attempt resolution. Solutions then become infinite. [2]</p>
           </div>
         </header>
 
         <hr class="rule">
 
-        <!-- Milestone 01 (Figma 700:28121, 707:1937) -->
-        <div class="milestone" data-reveal>
-          <h2 class="milestone__title" data-type>AI core experience for drafting templates.</h2>
-          <span class="pill milestone__pill" data-pop>Milestone 01.</span>
-        </div>
-
-        <hr class="rule">
-
-        <div class="framed milestone-shot" data-reveal data-wip>
-          <video class="shot shot--outlined" src="assets/docusign/template-preview.mp4#t=0.001" width="712" height="533" muted loop playsinline preload="metadata" data-autoplay aria-label="Previewing a template before using it: the signer fields for the sales representative and the client, then Select"></video>
-        </div>
-
-        <hr class="rule">
-
-        <!-- Milestone 02 (Figma 715:1950, 715:1971): under NDA, so only a blurred preview -->
-        <div class="milestone" data-reveal>
-          <h2 class="milestone__title" data-type>Iris chat vision features</h2>
-          <span class="pill milestone__pill" data-pop>Milestone 02.</span>
-        </div>
-
-        <hr class="rule">
-
-        <div class="framed" data-reveal data-wip>
-          <!-- the blur is baked into the video file itself, so the clear footage is never on the site -->
-          <div class="blurbox">
-            <video class="shot shot--hidden" src="assets/docusign/iris-blurred.mp4" poster="assets/docusign/iris-blurred.jpg" width="712" height="486" muted loop playsinline preload="metadata" data-autoplay aria-label="A blurred recording of redlining with the Iris chat, hidden while it’s under NDA"></video>
+        <!-- Mentors (Figma 913:21292, 913:21208) -->
+        <header class="case-head" data-reveal>
+          <div class="case-head__body">
+            <h2 class="case-head__title">Words from my mentors</h2>
           </div>
-        </div>
+        </header>
+
+        <hr class="rule">
+        <section class="mentors" aria-label="Words from my mentors" data-reveal>
+          <figure class="mentor">
+            <blockquote>“Jordan has worked on so many big-scale designs across Docusign, setting a high bar for commitment, challenging ideas, and being comfortable in stressful situations.”</blockquote>
+            <figcaption><img src="assets/docusign/new/mentor-julia.png" width="62" height="62" alt=""><span><b>Julia Vo</b>Designer</span></figcaption>
+          </figure>
+          <figure class="mentor">
+            <blockquote>“Jordan has been keeping up with the speed of the team, managing items well and delivering quickly. Especially on a product with many twists.”</blockquote>
+            <figcaption><img src="assets/docusign/new/mentor-lakshmi.png" width="62" height="62" alt=""><span><b>Lakshmi Kumar</b>Head of Design</span></figcaption>
+          </figure>
+        </section>
 
         <hr class="rule">
 
-        <!-- NDA note (Figma 715:2035): same card as the takeaways -->
-        <section class="framed" aria-labelledby="nda-title" data-reveal>
-          <div class="nda">
-            <img class="nda__plane" src="assets/docusign/plane-coral.png" width="47" height="53" alt="">
-            <div class="nda__body">
-              <div class="nda__text">
-                <h2 class="nda__title" id="nda-title" data-pop>This project is hidden.</h2>
-                <p class="nda__sub" data-pop><a href="mailto:jarivero004@gmail.com">Shoot me an email</a> if you want to know more!</p>
-              </div>
-            </div>
-            <i class="card__shine card__shine--top" aria-hidden="true"></i>
+        <!-- Thanks (Figma 913:21306) -->
+        <section class="thanks" aria-labelledby="thanks-title" data-reveal>
+          <div class="thanks__body">
+            <h2 class="case-head__title case-head__title--tight" id="thanks-title">And... a special thanks to everyone I’ve met along the way!</h2>
+            <div class="thanks__people"><img src="assets/docusign/new/people.png" width="898" height="192" loading="lazy" alt="Portraits of the Docusign teammates and mentors I worked with"></div>
           </div>
         </section>
 
         <hr class="rule">
 
-        <!-- Value points and takeaways (Figma 729:2093) -->
-        <section class="lessons" aria-labelledby="lessons-title" data-reveal>
-          <div class="lessons__body">
-            <h2 class="case__title" id="lessons-title" data-pop>Value points and takeaways</h2>
-            <ol class="lessons__list">
-              <li data-pop>Designers sometimes need to figure out a solution with low context and high risk. We must make tough calls, but always grounded in some trend or metric, never a baseless assumption.</li>
-              <li data-pop>Creative block happens, but you can leverage use cases to start iterating. We are all human, therefore we are familiar with what bothers us and how we attempt resolution. Solutions then become infinite.</li>
-            </ol>
-          </div>
-        </section>
-
-        <hr class="rule">
-
-        <!-- Notes from mentors (Figma 729:2465) -->
-        <section class="mentors" aria-labelledby="mentors-title" data-reveal>
-          <h2 class="case__title" id="mentors-title" data-pop>Notes from mentors</h2>
-          <div class="mentors__grid">
-            <figure class="mentor" data-pop>
-              <blockquote class="mentor__quote">“Jordan has worked on so many big-scale designs across Docusign, setting a high bar for commitment, challenging ideas, and being comfortable in stressful situations.”</blockquote>
-              <figcaption class="mentor__by">
-                <img class="mentor__photo" src="assets/docusign/mentor-julia.png" width="78" height="78" alt="">
-                <span class="mentor__who"><span class="mentor__name">Julia Vo</span><span class="mentor__role">Lead product designer @ Docusign</span></span>
-              </figcaption>
-            </figure>
-            <figure class="mentor" data-pop>
-              <blockquote class="mentor__quote">“Jordan has been keeping up with the speed of the team, managing items well and delivering quickly. Especially on a product with many twists.”</blockquote>
-              <figcaption class="mentor__by">
-                <img class="mentor__photo" src="assets/docusign/mentor-lakshmi.png" width="78" height="78" alt="">
-                <span class="mentor__who"><span class="mentor__name">Lakshmi Kumar</span><span class="mentor__role">Head of product design @ Docusign</span></span>
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <hr class="rule">
-
-        <!-- Thank-you card (Figma 731:2743) -->
-        <section class="framed" aria-labelledby="thanks-title" data-reveal>
-          <div class="thanks">
-            <div class="thanks__text">
-              <h2 class="thanks__title" id="thanks-title" data-pop>Unconditionally grateful for this team!</h2>
-              <p class="thanks__sub" data-pop>Across product, engineering, design, research, and more...</p>
-            </div>
-            <img class="thanks__people" src="assets/docusign/people.png" width="404" height="172" alt="Photos of fifteen teammates from Docusign" data-pop>
-            <i class="card__shine card__shine--top" aria-hidden="true"></i>
-          </div>
-        </section>
-
-        <hr class="rule">
-
-        <!-- Back to the top -->
-        <div class="case__nav case__nav--centre">
-          <a class="case__step" href="#top" id="scroll-up"><span class="case__chevron case__chevron--up" aria-hidden="true"></span>Scroll up</a>
+        <!-- Return to top (Figma 913:21086) -->
+        <div class="case-bar" data-reveal>
+          <a class="case-step" href="#top" id="scroll-up"><img src="assets/cardinal/new/triangle-top.svg" width="24" height="24" alt="">Return to top</a>
         </div>
 
         <hr class="rule">
+
       </article>
     </main>
 
-    <!-- Footer (Figma 633:20154): sky with the sign-off card -->
+    <!-- Footer (Figma 877:8851): sky with the sign-off card -->
     <footer class="footer">
       <div class="framed framed--light footer__frame" data-reveal>
         <div class="footer__card">
@@ -193,8 +178,6 @@
               </ul>
             </div>
           </nav>
-          <i class="card__shine card__shine--top" aria-hidden="true"></i>
-          <i class="card__shine card__shine--bottom" aria-hidden="true"></i>
         </div>
       </div>
       <span class="footer__plane" aria-hidden="true"></span>
@@ -203,9 +186,11 @@
 
   <script src="site.js"></script>
   <script src="reveal.js"></script>
-  <script src="wip.js"></script>
   <script>
-    // "Scroll up" glides back to the top (or jumps, with reduced motion)
+    // The page lands once the fonts are in, which starts the entrance (home.css / reveal.js)
+    (document.fonts ? document.fonts.ready : Promise.resolve())
+      .then(() => requestAnimationFrame(() => document.documentElement.classList.add('is-landed')));
+    // "Return to top" glides back to the top (or jumps, with reduced motion)
     document.getElementById('scroll-up').addEventListener('click', (e) => {
       e.preventDefault();
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

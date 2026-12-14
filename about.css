@@ -1,181 +1,139 @@
-/* ---------- About page (Figma 684:25418) ----------
-   Shares opening.css for the nav, scrim, grid lines, frames, pills, squiggles, reveals and
-   footer. Like the home page, sections sit flush between the dashed rules: framed blocks
-   touch them, and everything else keeps 16px inside them, 8px in from the column edge. */
+/* About page (Figma "about page" 877:8886). It shares the home page's system (home.css: the
+   930px column, grid lines, nav, footer, and the entrance where each section's content rises
+   through its bottom line), so this file is just the sections. */
 
-.about {
-  display: flex;
-  flex-direction: column;
-  width: min(728px, 100%);
+/* the sections sit inside .more: visible from the start, the entrance hides what's inside */
+.home .more { opacity: 1; transition: none; }
+
+/* ---------- Shared type (Inter Tight, -3% tracking) ---------- */
+
+.about-hero__title,
+.pillars__text h2,
+.ai__copy h2,
+.about-head__title {
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.9);
 }
-.about > .rule { margin-block: 0; }
-
-/* (kept weak with :where so the heading styles below win) */
-:where(.about) :where(h1, h2) { font: inherit; }
-
-/* Photos and anything else that would cross the dotted column lines is clipped at them
-   (framed blocks clip themselves); room above and below is left free */
-.about > section:not(.framed) { clip-path: inset(-400px 0); }
-
-/* ----- Photos: the original image in a tilted frame with a border and a soft shadow,
-   cropped as in Figma (--x/--y/--iw/--ih), sized from --w × --h. They grow a little on
-   hover ----- */
-.photo {
-  position: relative;
-  display: block;
-  flex: none;
-  width: calc(var(--w) * var(--u, 1px));
-  height: calc(var(--h) * var(--u, 1px));
-  padding: 0;
-  overflow: hidden;
-  appearance: none;
-  border-radius: 0;
-  background: #eee;
-  font: inherit;
-  rotate: var(--rot, 0deg);
-  scale: calc(var(--s, 1) * var(--hover, 1));
-  transition: scale 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.photo:hover { --hover: 1.06; z-index: 5; }
-.photo img {
-  position: absolute;
-  left: var(--x, 0);
-  top: var(--y, 0);
-  width: var(--iw, 100%);
-  height: var(--ih, 100%);
-  max-width: none;
-  object-fit: cover;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-.photo--white { border: 3px solid #fff; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); }
-.photo--grey { border: 1.5px solid #e6e6e6; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25); }
-.photo--grey.photo--thick { border-width: 1.8px; box-shadow: 0 4.8px 9.6px rgba(0, 0, 0, 0.25); }
-
-/* Shared type */
-.story__title,
-.design-by__title,
-.ai-card__title,
-.journey__title,
-.life__title {
-  font-size: 22px;
+.pillars__text p,
+.ai__copy p,
+.ai__note,
+.about-hero__body {
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: rgba(0, 0, 0, 0.3);
-}
-.story__body,
-.ai-card__text {
-  font-size: 18px;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: rgba(0, 0, 0, 0.6);
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.5);
 }
 
-
-/* ----- Header, photos, tags ----- */
+/* ---------- Intro + photos (878:18758): 474 tall, the photos run the full height ---------- */
 
 .about-hero {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
-  padding: 32px 0; /* 32px inside the grid lines, like the home intro */
+  gap: 40px;
+  min-height: 474px;
 }
-
-.about-hero__title {
+.about-hero__text {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  padding: 0 8px;
-  font-size: 26px;
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: rgba(0, 0, 0, 0.6);
-}
-.about-hero__lead { color: rgba(0, 0, 0, 0.3); }
-
-
-/* Three photos; clicking a side photo brings it to the middle, biggest. about.js works out
-   each photo's centre (--px) and scale (--s) so the gaps either side are equal; this only
-   animates them there. Everything scales with the row's width */
-.hero-photos {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 726 / 338;
-  container-type: inline-size;
-}
-.hero-photos__item {
-  --u: calc(100cqw / 726);
-  position: absolute;
-  left: var(--px, 50%);
-  top: 50%;
-  translate: -50% -50%;
-  cursor: pointer;
-  transition:
-    left 0.6s cubic-bezier(0.65, 0, 0.35, 1),
-    scale 0.6s cubic-bezier(0.65, 0, 0.35, 1);
-}
-.hero-photos__item:hover { transition-duration: 0.6s, 0.35s; }
-/* the middle (featured) photo doesn't show a pointer, since clicking it does nothing */
-.hero-photos__item[aria-pressed="true"] { cursor: default; }
-
-.about-hero__tags {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  list-style: none;
+  gap: 40px;
+  min-width: 0;
+  padding: 40px 0 24px 16px;
 }
+.about-hero__intro { display: flex; flex-direction: column; gap: 16px; }
+.about-hero__title { font-size: 42px; }
+.about-hero__body { display: flex; flex-direction: column; gap: 12px; }
+.about-hero__body ul { padding-left: 24px; }
 
-/* ----- What I design by: circles that flip on hover, focus or tap ----- */
-
-.design-by {
-  position: relative;
+.about-hero__contact {
   display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 16px;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.about-hero__contact h2 { font: inherit; font-weight: 600; color: rgba(0, 0, 0, 0.9); }
+.about-hero__contact ul { display: flex; gap: 12px; list-style: none; font-weight: 500; }
+.about-hero__contact a {
+  color: rgba(0, 0, 0, 0.5);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.about-hero__contact a:hover,
+.about-hero__contact a:focus-visible { color: rgba(0, 0, 0, 0.9); }
+
+/* four photos in a 428 x 474 block: one tall on the left, three stacked on the right */
+.about-hero__photos {
+  position: relative;
+  flex: none;
+  width: 428px;
+  height: 474px;
+}
+.about-hero__photos .p {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+}
+.p--arch { left: 0; top: 0; width: 54.673%; height: 100%; }
+.p--mirror { left: 54.673%; top: 0; width: 45.327%; height: 33.333%; }
+.p--palace { left: 54.673%; top: 33.333%; width: 45.327%; height: 33.333%; }
+.p--sweater { left: 54.673%; top: 66.667%; width: 45.327%; height: 33.333%; }
+
+/* ---------- Pillars (878:18796) ---------- */
+
+.pillars {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 408px;
+}
+.pillars__art {
+  display: flex;
+  flex: none;
   flex-direction: column;
-  gap: 24px;
-  overflow: hidden;
+  align-self: stretch;
+  width: 474px;
+  overflow: clip;
   background: url("assets/sky.png") center / cover no-repeat;
 }
-/* soft blur along the top, under the title */
-.design-by::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 126px;
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
-  mask-image: linear-gradient(to bottom, #000, transparent);
-  pointer-events: none;
-}
-.design-by__title {
-  position: relative;
-  padding: 32px 24px 0;
-  color: #fff;
-}
-.design-by__row {
+.pillars__row {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
-  padding: 0 24px 24px;
+  gap: 19.2px;
+  padding: 24px 19.2px 0;
 }
-.design-by__row + .design-by__row { margin-top: -24px; }
+.pillars__row + .pillars__row { padding: 0 19.2px 24px; }
+.pillars__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding-right: 16px;
+}
+.pillars__text h2,
+.ai__copy h2,
+.about-head__title { font-size: 22px; }
 
+/* circles that flip on hover, focus or tap (180px; the type is Host Grotesk, as in Figma) */
 .flip {
   position: relative;
-  width: 225px;
-  height: 225px;
+  flex: none;
+  width: 180px;
+  height: 180px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: none;
-  font: inherit;
+  font-family: "Host Grotesk", system-ui, sans-serif;
   cursor: pointer;
   perspective: 900px;
 }
@@ -187,8 +145,8 @@
   background: center / 100% 100% no-repeat;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
-  font-size: 22px;
+  transition: transform 0.45s cubic-bezier(0.3, 0, 0.4, 1);
+  font-size: 17.6px;
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.04em;
@@ -199,205 +157,142 @@
   display: grid;
   place-items: center;
   background-image: url("assets/about/flip-back.png");
-  color: #fff;
+  color: rgba(255, 255, 255, 0.9);
   transform: rotateY(180deg);
 }
 .flip__hint {
   position: absolute;
   left: 50%;
-  top: calc(50% - 11.5px);
-  width: 173px;
+  top: calc(50% - 9.2px);
+  width: 138.4px;
   translate: -50% 0;
 }
 .flip__num {
   position: absolute;
   left: 50%;
-  top: 182px;
+  top: 145.6px;
   translate: -50% 0;
 }
-.flip__text { width: 173px; }
+.flip__text { width: 138.4px; }
 .flip:is(:hover, :focus-visible, .is-flipped) .flip__front { transform: rotateY(-180deg); }
 .flip:is(:hover, :focus-visible, .is-flipped) .flip__back { transform: rotateY(0deg); }
 .flip:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.9); outline-offset: 4px; }
 
-/* ----- Two story sections (text + tilted photos) ----- */
+/* ---------- AI (877:8963) ---------- */
 
-.story {
+.ai {
   display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 32px 8px; /* Figma 684:26326 */
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 295px;
 }
-.story__text {
+.ai__text {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-  padding: 24px 12px 24px 0;
-}
-.story--flip .story__text { padding: 24px 0 24px 12px; }
-.story__pics {
-  display: flex;
-  flex: none;
-  align-items: center;
-  padding: 8px; /* room for the tilt */
-}
-.story__pic--a { margin-right: -12px; z-index: 1; }
-
-/* ----- How has AI changed my game? (same card as the home page's) ----- */
-
-.ai-card { min-height: 252px; }
-.ai-card__body {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: 1;
+  flex: 1 1 0;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
   min-width: 0;
-  padding: 32px 24px;
+  padding: 40px 16px 24px;
 }
-.ai-card__top { display: flex; flex-direction: column; gap: 16px; }
-.ai-card__meta {
-  font-size: 16px;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: rgba(0, 0, 0, 0.3);
-}
-.ai-card__art {
+.ai__copy { display: flex; flex-direction: column; gap: 16px; }
+.ai__copy p,
+.ai__note { width: 416px; max-width: 100%; }
+
+/* the staircase (the steps are the Figma union) with the icons climbing it (about.js) */
+.ai__art {
   position: relative;
-  display: block;
   flex: none;
-  align-self: flex-end;
   width: 324px;
-  height: 252px;
+  overflow: hidden;
 }
-
-/* The staircase: black steps whose top edge is a dashed white line, 2.5px wide and set
-   just inside the edge. The dashes march up the steps like a conveyor belt (paused with
-   reduced motion). Steps are 69.3px deep and 51px tall; the top step runs out to the right
-   edge, and one more below the box lets the belt run in from the bottom */
-.stairs__steps { position: absolute; inset: 0; display: block; overflow: visible; }
-.stairs__fill { fill: #000; }
-.stairs__edge {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2.5;
-  stroke-dasharray: 5 5;
-  animation: stairs-belt 0.5s linear infinite;
+.stairs__steps {
+  position: absolute;
+  left: 31px;
+  top: 67px;
+  display: block;
+  width: 365.394px;
+  height: 322.801px;
+  max-width: none;
 }
-@keyframes stairs-belt { to { stroke-dashoffset: -10; } }
-
-/* The icons (same frosted tiles as the home page card), each placed by its centre; about.js
-   sets the position, tilt and hops. They squash from their bottom edge, like landing feet */
-.stairs .tool { translate: -50% -50%; transform-origin: 50% 100%; }
-/* Claude's image is pulled up into place with a negative margin (its SVG carries a shadow);
-   keep that margin inside its tile so the tile sits centred in its halo */
+.stairs .tool {
+  translate: -50% -50%;
+  transform-origin: 50% 100%;
+  background: rgba(0, 0, 0, 0.06);
+}
+.stairs .tool__tile { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+.stairs .tool--play .tool__tile,
+.stairs .tool--claude .tool__tile { box-shadow: none; }
+/* Claude's SVG carries its own shadow and overhangs; keep that margin inside its tile */
 .stairs .tool--claude .tool__tile { display: flow-root; }
 
-@media (prefers-reduced-motion: reduce) {
-  .stairs__edge { animation: none; }
-}
+/* ---------- Section headings (906:19415, 906:19418) ---------- */
 
-/* ----- My design journey ----- */
+.about-head { padding: 40px 16px 24px; }
 
-.journey {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 32px 8px; /* Figma 684:26404 */
-}
+/* ---------- Journey (878:18928) ---------- */
+
+.journey { padding: 40px 16px 24px; }
 .journey__list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 24px;
   list-style: none;
 }
 .job {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
   padding: 0 8px;
   border-radius: 6px;
-}
-/* Each logo is its Figma tile (Figma 696:27985…): a 6% frosted square around the app icon,
-   exported with the icon's soft shadow, which hangs ~1.5px below the square */
-.job__logo {
-  flex: none;
-  width: 52px;
-  height: 53px;
-  margin-bottom: -3.5px; /* rows are 49.5px tall (Figma 696:27983) */
-}
-.job__where {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-.job__name,
-.job__role {
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: rgba(0, 0, 0, 0.6);
-}
-.job__dates {
   font-size: 16px;
   line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.03em;
 }
-.job__role { text-align: right; }
+.job__who { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.job__logo { display: block; flex: none; width: 51.6px; height: 49.5px; }
+.job__where { display: flex; flex-direction: column; gap: 8px; }
+.job__name { font-weight: 600; color: rgba(0, 0, 0, 0.9); }
+.job__dates { font-weight: 500; color: rgba(0, 0, 0, 0.5); }
+.job__role { font-weight: 500; text-align: right; color: rgba(0, 0, 0, 0.9); }
 
-/* ----- My double life: a strip of photos you swipe (or drag) sideways ----- */
+/* ---------- Photo grid (878:19043): seven photos in a 930 x 593 block ---------- */
 
-.life {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 32px 0; /* Figma 685:26461 */
+.life__grid {
+  position: relative;
+  aspect-ratio: 930 / 593;
 }
-.life__title,
-.life__hint { margin-left: 8px; }
-
-/* The strip runs the full column width, so photos slide under the dotted line on both
-   sides as it scrolls. Its padding leaves room for the tilt and the hover grow, and the
-   negative margin takes that back so the strip is the Figma row's height (329.5px) */
-.life__track {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 46.6px 24px;
-  margin: -30px 0;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  cursor: grab;
+.life__grid .l {
+  position: absolute;
+  display: block;
+  object-fit: cover;
 }
-.life__track::-webkit-scrollbar { display: none; }
-.life__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
-.life__photo { scroll-snap-align: start; scroll-margin-left: 24px; }
+.life__grid .l--dance { left:0.0000%;top:0.0000%;width:46.3441%;height:49.9157%; }
+.life__grid .l--booth { left:46.3441%;top:0.0843%;width:27.9570%;height:55.3120%; }
+.life__grid .l--zoom { left:74.3011%;top:0.0843%;width:25.6989%;height:49.9157%; }
+.life__grid .l--framer { left:0.0000%;top:50.0000%;width:20.9677%;height:49.9157%; }
+.life__grid .l--trophy { left:20.9677%;top:49.9157%;width:25.3763%;height:49.9157%; }
+.life__grid .l--grad { left:46.3441%;top:55.3963%;width:27.9570%;height:44.5194%; }
+.life__grid .l--selfie { left:74.3011%;top:50.0000%;width:25.6989%;height:49.9157%; }
 
-/* ----- Narrow screens ----- */
+/* ---------- Small screens ---------- */
 
+@media (max-width: 860px) {
+  .about-hero { flex-direction: column; gap: 24px; min-height: 0; }
+  .about-hero__text { padding: 40px 16px 0; }
+  .about-hero__photos { width: 100%; height: auto; aspect-ratio: 428 / 474; }
+  .pillars { flex-direction: column; align-items: stretch; gap: 24px; }
+  .pillars__art { width: 100%; align-self: auto; }
+  .pillars__text { padding: 0 16px 24px; }
+  .ai { flex-direction: column; }
+  .ai__art { width: 100%; min-height: 295px; }
+}
 @media (max-width: 640px) {
-  .about-hero__title { font-size: 22px; }
-  .story,
-  .story--flip { flex-direction: column; align-items: flex-start; }
-  .story--flip .story__pics { order: 1; }
-  .story__text,
-  .story--flip .story__text { padding: 0; }
-  .story__pics { align-self: center; }
-  .ai-card { flex-direction: column; }
-  .ai-card__art { width: min(324px, 100%); overflow: hidden; }
+  .about-hero__title { font-size: 30px; }
+  .about-hero__contact { flex-direction: column; }
   .job { flex-wrap: wrap; }
-  .job__role { flex-basis: 100%; text-align: left; padding-left: 68px; }
-  .life__title { white-space: normal; }
+  .about-head__title,
+  .pillars__text h2,
+  .ai__copy h2 { font-size: 20px; }
 }

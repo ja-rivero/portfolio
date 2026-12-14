@@ -1,5 +1,5 @@
 (() => {
-  // "Still tinkering..." (Figma 696:28033): a black tag that follows the cursor while it's over
+  // "In the works!" (Figma 952:3360): a grey tag that follows the cursor while it's over
   // a case study that doesn't have its own page yet (a .work card with no .work__link, or
   // anything marked data-wip). Each
   // time it shows, its letters type in like the intro. Only for a mouse or trackpad: touch
@@ -11,7 +11,7 @@
   if (!cards.length) return;
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const TEXT = 'Still tinkering...';
+  const TEXT = 'In the works!';
   const LETTER_MS = 12;              // typing pace
   const OFFSET = { x: 16, y: 18 };   // tag's top-left corner, down and right of the pointer
   const EASE = 0.28;                 // how quickly it catches up with the pointer each frame
@@ -31,7 +31,7 @@
   });
   // The pill hugs whatever has been typed so far (padding + typed text), so it grows as the
   // letters come in and shrinks as they backspace out; the CSS eases the width between
-  const PAD_X = 16;
+  const PAD_X = 12;
   const fit = () => { tag.style.width = `${text.offsetWidth + PAD_X * 2}px`; };
   document.body.appendChild(tag);
   fit();

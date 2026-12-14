@@ -8,14 +8,11 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="opening.css">
-  <!-- Arriving from "Work": flag it before the first paint, so the nav, scrim and grid lines
-       are already in place (no blink) while the landing animates in -->
-  <script>if (location.hash === '#work') document.documentElement.classList.add('is-work-entrance');</script>
-  <!-- Until opening.js has split the intro and caption into hidden letters, keep them hidden,
-       and start at the top: a reload would otherwise flash them (and the old scroll
-       position) fully drawn for a frame before the opening begins -->
+  <link rel="stylesheet" href="home.css">
+  <!-- Keep the intro hidden until opening.js has landed the page, and start at the top: a
+       reload would otherwise flash it (and the old scroll position) for a frame first -->
   <script>document.documentElement.classList.add('is-booting'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
   <!-- Scroll reveals: set their hidden starting state before the first paint, so the page
        never flashes fully drawn before reveal.js takes over -->
@@ -24,13 +21,12 @@
        then collapses it), so it never blinks closed-open-closed while the page loads -->
   <script>try { if (sessionStorage.getItem('nav-was-open')) document.documentElement.classList.add('nav-carry'); } catch (e) {}</script>
 </head>
-<body>
-  <!-- Landing (Figma 618:19679): intro + sky box. Laid out from the start so the opening
-       box knows where to land; the intro loads letter by letter as the box arrives -->
+<body class="home">
+  <!-- Landing (Figma 877:8016): intro + sky box, then the sections below -->
   <div class="page">
     <!-- Nav (Figma 618:19697 collapsed / 618:19668 open): opens on hover, focus or tap -->
     <nav class="nav" id="nav" aria-label="Primary">
-      <!-- The plane goes home with the opening animation; "Work" goes home without it -->
+      <!-- Both go home; on the home page they reload it to play the entrance again -->
       <a class="nav__home" href="index.html" aria-label="Home: play the intro"><span class="plane-mark nav__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span></a>
       <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <img src="assets/chevron-right-small-white.svg" alt="" width="24" height="24">
@@ -47,23 +43,34 @@
     <main class="landing">
       <hr class="rule rule--top">
       <div class="center">
-        <h1 class="intro" id="intro">
-          <span class="intro__row">
-            <span class="intro__name" data-split>I’m Jordan,</span>
-            <span class="pill" id="intro-pill">previously at Cardinal, Docusign</span>
-            <span class="intro__comma" data-split>,</span>
-          </span>
-          <span class="intro__line"><span data-split>a designer who choreographs pixels for </span><span class="wavy" data-split>human perception</span><span data-split>.</span></span>
-        </h1>
-        <!-- The opening frame is moved in here once it lands -->
-        <div class="slot" id="slot"></div>
+        <!-- Intro (Figma 878:17445): headline, where I've been, and availability -->
+        <header class="hero-intro" id="intro" data-reveal>
+          <!-- one block, so the headline and the previously / availability row rise as one -->
+          <div class="hero-intro__body">
+            <h1 class="hero-intro__title">Building at new levels of curiosity and ambition.</h1>
+            <div class="hero-intro__meta">
+              <p>Previously @Cardinal, Docusign, Framer</p>
+              <p class="status"><i class="status__dot" aria-hidden="true"></i><span>Actively job searching</span></p>
+            </div>
+          </div>
+        </header>
+        <hr class="rule rule--top">
+        <!-- The hero visual (Figma 878:17433, 930 x 508) -->
+        <div class="slot" id="slot" data-reveal>
+          <div class="frame" id="frame">
+            <div class="box" id="box">
+              <!-- Scene in Figma units; opening.js fits it to the box -->
+              <div class="scene" id="scene"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Below the hero (Figma 618:19604) -->
+      <!-- Below the hero (Figma 877:8016) -->
       <div class="more">
         <hr class="rule">
 
-        <!-- Design engineer card (Figma 637:22061) -->
+        <!-- Design engineer card (Figma 877:8074) -->
         <section class="framed" aria-label="Design engineering" data-reveal>
           <div class="card">
             <div class="card__tools">
@@ -77,55 +84,58 @@
               </div>
             </div>
             <div class="card__body">
-              <div class="card__top">
-                <p class="card__text" data-pop>And, a learning design engineer turning static designs into something <span class="wavy">tangible</span>.</p>
-                <a class="card__button" href="about.html#ai" data-pop>Learn about my workflow<svg class="card__ring" aria-hidden="true"><rect /></svg></a>
-              </div>
+              <p class="card__text" data-pop>I am also a learning engineer turning static designs into something <span class="wavy">tangible</span>.</p>
               <p class="card__meta" data-pop>Last commit on Nov. 4, 2026</p>
             </div>
-            <i class="card__shine card__shine--top" aria-hidden="true"></i>
-            <i class="card__shine card__shine--bottom" aria-hidden="true"></i>
           </div>
         </section>
 
         <hr class="rule">
 
-        <!-- My works (Figma 628:20026) -->
-        <section class="works" aria-labelledby="works-title">
-          <header class="works__head" data-reveal>
-            <h2 class="works__title" id="works-title" data-type>My works</h2>
-            <span class="pill" data-pop>Internships, contract</span>
-          </header>
+        <!-- Work header (Figma 877:8115) -->
+        <header class="works__head" data-reveal>
+          <h2 class="works__title" id="works-title" data-type>Work</h2>
+          <p class="works__lede" data-pop>Get a sense of how I work, my internship projects, and my artistic schemes.</p>
+        </header>
 
-          <div class="works__list">
-            <article class="work" data-reveal>
-              <div class="framed"><img class="work__img" src="assets/work/wispr.png" width="712" height="433" loading="lazy" alt="Wispr app screens: a jar to twist open for a note, and a grid of friends’ jars"></div>
-              <div class="work__caption"><h3 class="work__title" data-type>Founding designer for Wispr</h3><span class="pill" data-pop>Time-sensitive affirmations for friends</span></div>
-            </article>
-            <article class="work" data-reveal>
-              <a class="work__link" href="cardinal.html">
-                <div class="framed"><img class="work__img" src="assets/work/cardinal.jpg" width="712" height="433" loading="lazy" alt="Cardinal sales asset: “Point your sales in the right direction.” over a halftone pattern"></div>
-                <div class="work__caption"><h3 class="work__title" data-type>Brand designer for Cardinal (YC ‘26)</h3><span class="pill" data-pop>Logo, brand, and asset design for sales</span></div>
-              </a>
-            </article>
-            <article class="work" data-reveal>
-              <a class="work__link" href="docusign.html">
-                <div class="framed"><img class="work__img" src="assets/work/docusign-modal.jpg" width="712" height="433" loading="lazy" alt="Docusign’s Create new document dialog, recommending the Agreement Template Builder for an NDA"></div>
-              <div class="work__caption"><h3 class="work__title" data-type>Product design intern with Docusign</h3><span class="pill" data-pop>AI for building templates</span></div>
-              </a>
-            </article>
-            <article class="work" data-reveal>
-              <div class="framed"><img class="work__img" src="assets/work/pinterest.png" width="712" height="433" loading="lazy" alt="Pinterest chat suggesting outfit pairings from three saved pins"></div>
-              <div class="work__caption"><h3 class="work__title" data-type>Project for Pinterest</h3><span class="pill" data-pop>Generating outfit “combos” for easy action</span></div>
-            </article>
-          </div>
-        </section>
+        <hr class="rule">
+
+        <!-- Case studies (Figma 878:18012, 878:18016, 878:18558, 878:18578) -->
+        <article class="work" data-reveal>
+          <div class="work__head"><h3 class="work__title" data-type>Time-sensitive affirmations for friends.</h3><span class="work__client" data-pop>Wispr</span></div>
+          <div class="framed"><div class="work__media"><img class="work__img" src="assets/work/wispr-wide.png" width="930" height="433" loading="lazy" alt="Wispr app screens: a jar to twist open for a note, and a grid of friends’ jars"></div></div>
+        </article>
+
+        <hr class="rule"><div class="work-gap"></div><hr class="rule">
+
+        <article class="work" data-reveal>
+          <a class="work__link" href="cardinal.html">
+            <div class="work__head"><h3 class="work__title" data-type>Logo, brand, and asset design for AI-powered sales.</h3><span class="work__client" data-pop>Cardinal</span></div>
+            <div class="framed"><div class="work__media"><img class="work__img" src="assets/work/cardinal-wide.jpg" width="930" height="433" loading="lazy" alt="Cardinal sales asset: “Point your sales in the right direction.” over a halftone pattern"></div></div>
+          </a>
+        </article>
+
+        <hr class="rule"><div class="work-gap"></div><hr class="rule">
+
+        <article class="work" data-reveal>
+          <a class="work__link" href="docusign.html">
+            <div class="work__head"><h3 class="work__title" data-type>AI-powered template building experience.</h3><span class="work__client" data-pop>Docusign</span></div>
+            <div class="framed"><div class="work__media"><img class="work__img" src="assets/work/docusign-wide.png" width="930" height="433" loading="lazy" alt="Docusign’s Create new document dialog, recommending the Agreement Template Builder for an NDA"></div></div>
+          </a>
+        </article>
+
+        <hr class="rule"><div class="work-gap"></div><hr class="rule">
+
+        <article class="work" data-reveal>
+          <div class="work__head"><h3 class="work__title" data-type>Pre-buying experience for generating outfit combinations.</h3><span class="work__client" data-pop>Pinterest</span></div>
+          <div class="framed"><div class="work__media"><img class="work__img" src="assets/work/pinterest-wide.jpg" width="930" height="433" loading="lazy" alt="Pinterest chat suggesting outfit pairings from three saved pins"></div></div>
+        </article>
 
         <hr class="rule">
       </div>
     </main>
 
-    <!-- Footer (Figma 633:20154): sky with the sign-off card -->
+    <!-- Footer (Figma 877:8851): sky with the sign-off card -->
     <footer class="footer">
       <div class="framed framed--light footer__frame" data-reveal>
         <div class="footer__card">
@@ -150,34 +160,11 @@
               </ul>
             </div>
           </nav>
-          <i class="card__shine card__shine--top" aria-hidden="true"></i>
-          <i class="card__shine card__shine--bottom" aria-hidden="true"></i>
         </div>
       </div>
       <span class="footer__plane" aria-hidden="true"></span>
     </footer>
   </div>
-
-  <div class="opening" id="opening" aria-hidden="true">
-    <div class="group" id="group">
-      <!-- Box frame: 8px corner ticks on the outer edge, the window inset 8px -->
-      <div class="frame" id="frame">
-        <div class="box" id="box">
-          <!-- Scene in Figma units (712×522 "fill - dither"); opening.js maps an anchor
-               point of it onto the box centre at the current zoom -->
-          <div class="scene" id="scene"></div>
-        </div>
-        <i class="corner corner--tl"></i>
-        <i class="corner corner--tr"></i>
-        <i class="corner corner--bl"></i>
-        <i class="corner corner--br"></i>
-      </div>
-
-      <p class="caption" id="caption">retelling stories as design craft...</p>
-    </div>
-  </div>
-
-  <button class="replay" id="replay" type="button">replay</button>
 
   <script src="site.js"></script>
   <script src="opening.js"></script>

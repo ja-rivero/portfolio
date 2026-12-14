@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="is-landed">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,25 +8,26 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="opening.css">
+  <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="about.css">
   <!-- Scroll reveals: set their hidden starting state before the first paint, so the page
        never flashes fully drawn before reveal.js takes over -->
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal');</script>
+  <!-- Arriving on about.html#ai: drop the hash before the browser jumps to it, so about.js
+       can glide down to the AI section once the entrance has played -->
+  <script>if (location.hash === '#ai') { history.replaceState(null, '', location.pathname + location.search); window.glideTo = 'ai'; if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; }</script>
   <!-- Arrived from a link in the open nav: show the nav open from the first paint (site.js
        then collapses it), so it never blinks closed-open-closed while the page loads -->
-  <!-- Arriving on about.html#ai ("Learn about my workflow"): drop the hash before the
-       browser jumps to it, so about.js can glide down to the AI card instead -->
-  <script>if (location.hash === '#ai') { history.replaceState(null, '', location.pathname + location.search); window.glideTo = 'ai'; if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; }</script>
   <script>try { if (sessionStorage.getItem('nav-was-open')) document.documentElement.classList.add('nav-carry'); } catch (e) {}</script>
 </head>
-<body class="about-page">
-  <!-- About (Figma 637:21051) -->
+<body class="home about-page">
+  <!-- About (Figma 877:8886) -->
   <div class="page">
     <!-- Nav (Figma 618:19697 collapsed / 618:19668 open): opens on hover, focus or tap -->
     <nav class="nav" id="nav" aria-label="Primary">
-      <!-- The plane goes home with the opening animation; "Work" goes home without it -->
+      <!-- Both go home; on the home page they reload it to play the entrance again -->
       <a class="nav__home" href="index.html" aria-label="Home: play the intro"><span class="plane-mark nav__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span></a>
       <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <img src="assets/chevron-right-small-white.svg" alt="" width="24" height="24">
@@ -42,137 +43,115 @@
 
     <main class="landing">
       <hr class="rule rule--top">
-      <div class="about">
+      <div class="more">
 
-        <!-- Header, photos, tags -->
+        <!-- Intro + photos (Figma 878:18758) -->
         <section class="about-hero" data-reveal>
-          <h1 class="about-hero__title">
-            <span class="about-hero__lead" data-type>Get to know who I am...</span>
-            <span class="about-hero__line" data-type>as a designer, dancer, student, and personality.</span>
-          </h1>
-          <!-- Clicking (or tapping) a side photo brings it to the middle, biggest (about.js) -->
-          <div class="hero-photos" id="hero-photos" data-layout="2" data-pop>
-            <button type="button" class="photo photo--white hero-photos__item" style="--w: 216; --h: 200; --rot: -2.65deg" data-i="1"><img src="assets/about/photos/hero-1.jpg" alt="The Palace of Fine Arts in San Francisco, lit up at night" style="--x: -1.56%; --y: -22.03%; --iw: 101.56%; --ih: 146.4%"></button>
-            <button type="button" class="photo photo--white hero-photos__item" style="--w: 260; --h: 318; --rot: 4.68deg" data-i="2"><img src="assets/about/photos/hero-2.jpg" alt="Jordan in a graduation stole between stone columns" style="--x: -12.57%; --y: -47.5%; --iw: 122.32%; --ih: 150%"></button>
-            <button type="button" class="photo photo--white hero-photos__item" style="--w: 216; --h: 200; --rot: 3.4deg" data-i="3"><img src="assets/about/photos/hero-3.jpg" alt="Jordan taking a mirror selfie"></button>
-          </div>
-          <ul class="about-hero__tags">
-            <li class="pill" data-pop>Fall 2026 grad</li>
-            <li class="pill" data-pop>UCLA design and comms student</li>
-            <li class="pill" data-pop>Raging creative and dancer</li>
-          </ul>
-        </section>
-
-        <hr class="rule">
-
-        <!-- What I design by: flip circles over the sky -->
-        <section class="framed" aria-labelledby="design-by" data-reveal>
-          <div class="design-by">
-            <h2 class="design-by__title" id="design-by" data-pop>What I design by...</h2>
-            <div class="design-by__row" data-pop>
-            <button class="flip" type="button" aria-label="01: good design isn’t just about skill, but how well you respond to people who need you.">
-              <span class="flip__face flip__front" aria-hidden="true"><span class="flip__hint">hover to flip</span><span class="flip__num">01.</span></span>
-              <span class="flip__face flip__back" aria-hidden="true"><span class="flip__text">good design isn’t just about skill, but how well you respond to people who need you.</span></span>
-            </button>
-            <button class="flip" type="button" aria-label="02: human stories aren’t all intuitive, you need to get to know them.">
-              <span class="flip__face flip__front" aria-hidden="true"><span class="flip__hint">hover to flip</span><span class="flip__num">02.</span></span>
-              <span class="flip__face flip__back" aria-hidden="true"><span class="flip__text">human stories aren’t all intuitive, you need to get to know them.</span></span>
-            </button>
-            </div>
-            <div class="design-by__row" data-pop>
-            <button class="flip" type="button" aria-label="03: your own craft and UX may clash, but the best results are all about pushing through.">
-              <span class="flip__face flip__front" aria-hidden="true"><span class="flip__hint">hover to flip</span><span class="flip__num">03.</span></span>
-              <span class="flip__face flip__back" aria-hidden="true"><span class="flip__text">your own craft and UX may clash, but the best results are all about pushing through.</span></span>
-            </button>
-            </div>
-          </div>
-        </section>
-
-        <hr class="rule">
-
-        <!-- Intro to design 101 -->
-        <section class="story" data-reveal>
-          <div class="story__text">
-            <h2 class="story__title" data-pop>Intro to design 101</h2>
-            <p class="story__body" data-pop>I didn’t start designing on a screen, but with pen, a notebook, and fantastical dreams. Like every kid, I used to doodle, but I doodled the lives I aspired to live. During childhood, I drew myself running around with cartoon animals I liked. And as a teen, I hand-drew music and choreography formations for my own team.</p>
-          </div>
-          <div class="story__pics" data-pop>
-            <span class="photo photo--grey story__pic story__pic--a" style="--w: 140.799; --h: 164; --rot: 2.31deg"><img src="assets/about/photos/intro-1.jpg" alt="Jordan in a room covered in colourful framed drawings" style="--x: -4.72%; --y: -0.09%; --iw: 105.1%; --ih: 120.31%"></span>
-            <span class="photo photo--grey story__pic" style="--w: 154.976; --h: 164; --rot: -5.11deg"><img src="assets/about/photos/intro-2.jpg" alt="A choreography formation drawn as dots on a grid"></span>
-          </div>
-        </section>
-
-        <hr class="rule">
-
-        <!-- Stumbling into product design -->
-        <section class="story story--flip" data-reveal>
-          <div class="story__pics" data-pop>
-            <span class="photo photo--grey photo--thick story__pic" style="--w: 165.6; --h: 196.475; --rot: -4.02deg"><img src="assets/about/photos/stumbling.jpg" alt="A grid of friends on a video call"></span>
-          </div>
-          <div class="story__text">
-            <h2 class="story__title" data-pop>Stumbling into product design</h2>
-            <p class="story__body" data-pop>The more I dug my teeth into this dream, the more I felt inspired to create. It was serendipitous how I found it — through one uni friend.</p>
-            <p class="story__body" data-pop>Now four internships in, I can say I’ve learned so much about craft, sportsmanship, and detail. Yet, there’s still so much more to experience.</p>
-          </div>
-        </section>
-
-        <hr class="rule">
-
-        <!-- How has AI changed my game? -->
-        <section class="framed" id="ai" aria-labelledby="ai-title" data-reveal>
-          <div class="card ai-card">
-            <div class="ai-card__body">
-              <div class="ai-card__top">
-                <h2 class="ai-card__title" id="ai-title" data-pop>How has AI changed my game?</h2>
-                <p class="ai-card__text" data-pop>It has become my <span class="wavy">thorough thought partner</span>.<br>When I conduct research, create detailed hand-offs, or need to store precious code — AI creates that stable workflow.</p>
+          <div class="about-hero__text">
+            <div class="about-hero__intro">
+              <h1 class="about-hero__title">Hey! I’m Jordan.</h1>
+              <div class="about-hero__body">
+                <p>I’m currently finishing up my degree in Communications, Dance and Digital Humanities @UCLA, but actively looking into new grad roles.</p>
+                <ul><li>Recently, I created assets for Cardinal’s public-facing site and design system.</li></ul>
+                <ul><li>Last summer, I built an interactive agent for Docusign’s document editor.</li></ul>
+                <p>I’m big on building pedestrian experiences like design tools, agentic flows, and consumer services!</p>
               </div>
-              <p class="ai-card__meta" data-pop>This site is supported by Git, Claude, and deployed with Vercel!</p>
             </div>
-            <!-- Staircase conveyor: the dashed edge runs up the steps and the icons hop up a
-                 step at a time; the top one hops off and a new one pops in at the bottom (about.js) -->
-            <div class="ai-card__art stairs" id="stairs" role="img" aria-label="The Vercel, GitHub, Claude and Figma icons climbing a staircase">
-              <svg class="stairs__steps" viewBox="0 0 324 252" width="324" height="252" aria-hidden="true">
-                <path class="stairs__fill" d="M-40 300 V284 H46 V233 H115.3 V182 H184.6 V131 H253.9 V80 H360 V300 Z"/>
-                <path class="stairs__edge" d="M-40 285.25 H47.25 V234.25 H116.55 V183.25 H185.85 V132.25 H255.15 V81.25 H360"/>
-              </svg>
-              <span class="tool tool--play" data-tilt="-3" aria-hidden="true"><span class="tool__tile"><img src="assets/tools/play.svg" width="23.333" height="20" alt=""></span></span>
-              <span class="tool tool--github" data-tilt="4" aria-hidden="true"><span class="tool__tile"><img src="assets/tools/github.svg" width="28" height="28" alt=""></span></span>
-              <span class="tool tool--claude" data-tilt="-3" aria-hidden="true"><span class="tool__tile"><img src="assets/tools/claude.svg" width="72.212" height="72.24" alt=""></span></span>
-              <span class="tool tool--figma" data-tilt="-2" aria-hidden="true"><span class="tool__tile"><img src="assets/tools/figma.svg" width="19" height="28" alt=""></span></span>
+            <div class="about-hero__contact">
+              <h2>Contact</h2>
+              <ul>
+                <li><a href="https://www.linkedin.com/in/jordanarivero" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="mailto:jarivero004@gmail.com">Email</a></li>
+              </ul>
             </div>
-            <i class="card__shine card__shine--top" aria-hidden="true"></i>
+          </div>
+          <div class="about-hero__photos">
+            <img class="p p--arch" src="assets/about/new/hero-arch.jpg" width="234" height="474" alt="Jordan in a graduation stole, leaning on a stone column under an arch">
+            <img class="p p--mirror" src="assets/about/new/hero-mirror.jpg" width="194" height="158" alt="Jordan taking a mirror selfie">
+            <img class="p p--palace" src="assets/about/new/hero-palace.jpg" width="194" height="158" alt="The Palace of Fine Arts in San Francisco, lit up at night">
+            <img class="p p--sweater" src="assets/about/new/hero-sweater.jpg" width="194" height="158" alt="Jordan with a sweater tied over their shoulders">
           </div>
         </section>
 
         <hr class="rule">
 
-        <!-- My design journey (Figma 684:26404): logo tiles are the Figma frosted tiles, exported -->
-        <section class="journey" aria-labelledby="journey-title" data-reveal>
-          <h2 class="journey__title" id="journey-title" data-pop>My design journey</h2>
+        <!-- Pillars (Figma 878:18796): circles that flip on hover, focus or tap -->
+        <section class="pillars" aria-labelledby="pillars-title" data-reveal>
+          <div class="pillars__art">
+            <div class="pillars__row">
+              <button class="flip" type="button" aria-label="01: good design isn’t just about skill, but how well you respond to people who need you.">
+                <span class="flip__face flip__front" aria-hidden="true"><span class="flip__hint">hover to flip</span><span class="flip__num">01.</span></span>
+                <span class="flip__face flip__back" aria-hidden="true"><span class="flip__text">good design isn’t just about skill, but how well you respond to people who need you.</span></span>
+              </button>
+              <button class="flip" type="button" aria-label="02: human stories aren’t all intuitive, you need to get to know them.">
+                <span class="flip__face flip__front" aria-hidden="true"><span class="flip__hint">hover to flip</span><span class="flip__num">02.</span></span>
+                <span class="flip__face flip__back" aria-hidden="true"><span class="flip__text">human stories aren’t all intuitive, you need to get to know them.</span></span>
+              </button>
+            </div>
+            <div class="pillars__row">
+              <button class="flip" type="button" aria-label="03: your own craft and UX may clash, but the best results are all about pushing through.">
+                <span class="flip__face flip__front" aria-hidden="true"><span class="flip__hint">hover to flip</span><span class="flip__num">03.</span></span>
+                <span class="flip__face flip__back" aria-hidden="true"><span class="flip__text">your own craft and UX may clash, but the best results are all about pushing through.</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="pillars__text">
+            <h2 id="pillars-title">Pillars I hold onto...</h2>
+            <p>To be a designer means understanding the landscape. And that landscape is made up of stories and underlying connections.</p>
+          </div>
+        </section>
+
+        <hr class="rule">
+
+        <!-- AI (Figma 877:8963) -->
+        <section class="ai" id="ai" aria-labelledby="ai-title" data-reveal>
+          <div class="ai__text">
+            <div class="ai__copy">
+              <h2 id="ai-title">How has AI changed the game for me?</h2>
+              <p>It’s my thorough thought partner! When I conduct research, create detailed hand-offs, or need to store assets, AI allows for a stable follow-through.</p>
+            </div>
+            <p class="ai__note">This site is supported by Github, Claude, and Vercel.</p>
+          </div>
+          <!-- Staircase conveyor: the icons hop up a step at a time; the top one hops off and a
+               new one pops in at the bottom (about.js) -->
+          <div class="ai__art stairs" id="stairs" role="img" aria-label="The Vercel, GitHub, Claude and Figma icons climbing a staircase">
+            <img class="stairs__steps" src="assets/about/new/stairs.svg" width="365.394" height="322.801" alt="">
+            <span class="tool tool--play" data-tilt="-1.7" aria-hidden="true"><span class="tool__tile"><img src="assets/tools/play.svg" width="23.333" height="20" alt=""></span></span>
+            <span class="tool tool--github" data-tilt="-1.7" aria-hidden="true"><span class="tool__tile"><img src="assets/tools/github.svg" width="28" height="28" alt=""></span></span>
+            <span class="tool tool--claude" data-tilt="-1.7" aria-hidden="true"><span class="tool__tile"><img src="assets/tools/claude.svg" width="72.212" height="72.24" alt=""></span></span>
+            <span class="tool tool--figma" data-tilt="-1.7" aria-hidden="true"><span class="tool__tile"><img src="assets/tools/figma.svg" width="19" height="28" alt=""></span></span>
+          </div>
+        </section>
+
+        <hr class="rule">
+
+        <!-- My design journey (Figma 906:19415, 878:18928) -->
+        <header class="about-head" data-reveal>
+          <h2 class="about-head__title">My design journey</h2>
+        </header>
+
+        <hr class="rule">
+
+        <section class="journey" aria-label="My design journey" data-reveal>
           <ol class="journey__list">
-            <li class="job" data-pop>
-              <img class="job__logo" src="assets/about/tile-cardinal.png" width="52" height="53" alt="">
-              <span class="job__where"><span class="job__name">Cardinal</span><span class="job__dates">Sept - Oct 2026</span></span>
+            <li class="job">
+              <span class="job__who"><img class="job__logo" src="assets/about/tile-cardinal.png" width="52" height="53" alt=""><span class="job__where"><span class="job__name">Cardinal</span><span class="job__dates">Sept - Oct 2026</span></span></span>
               <span class="job__role">Designer</span>
             </li>
-            <li class="job" data-pop>
-              <img class="job__logo" src="assets/about/tile-docusign.png" width="52" height="53" alt="">
-              <span class="job__where"><span class="job__name">Docusign</span><span class="job__dates">Jun - Sept 2026</span></span>
+            <li class="job">
+              <span class="job__who"><img class="job__logo" src="assets/about/tile-docusign.png" width="52" height="53" alt=""><span class="job__where"><span class="job__name">Docusign</span><span class="job__dates">Jun - Sept 2026</span></span></span>
               <span class="job__role">Product Design Intern</span>
             </li>
-            <li class="job" data-pop>
-              <img class="job__logo" src="assets/about/tile-framer.png" width="52" height="53" alt="">
-              <span class="job__where"><span class="job__name">Framer</span><span class="job__dates">Jan - Jun 2026</span></span>
+            <li class="job">
+              <span class="job__who"><img class="job__logo" src="assets/about/tile-framer.png" width="52" height="53" alt=""><span class="job__where"><span class="job__name">Framer</span><span class="job__dates">Jan - Jun 2026</span></span></span>
               <span class="job__role">Campus Leader</span>
             </li>
-            <li class="job" data-pop>
-              <img class="job__logo" src="assets/about/tile-headlamp.png" width="52" height="53" alt="">
-              <span class="job__where"><span class="job__name">Headlamp Health</span><span class="job__dates">Feb - May 2026</span></span>
+            <li class="job">
+              <span class="job__who"><img class="job__logo" src="assets/about/tile-headlamp.png" width="52" height="53" alt=""><span class="job__where"><span class="job__name">Headlamp Health</span><span class="job__dates">Feb - May 2026</span></span></span>
               <span class="job__role">Product Design Intern</span>
             </li>
-            <li class="job" data-pop>
-              <img class="job__logo" src="assets/about/tile-autoinvent.png" width="52" height="53" alt="">
-              <span class="job__where"><span class="job__name">AutoInvent</span><span class="job__dates">Oct 2025 - Mar 2026</span></span>
+            <li class="job">
+              <span class="job__who"><img class="job__logo" src="assets/about/tile-autoinvent.png" width="52" height="53" alt=""><span class="job__where"><span class="job__name">AutoInvent</span><span class="job__dates">Oct 2025 - Mar 2026</span></span></span>
               <span class="job__role">Product Designer</span>
             </li>
           </ol>
@@ -180,16 +159,23 @@
 
         <hr class="rule">
 
-        <!-- My double life: swipeable photos -->
-        <section class="life" aria-labelledby="life-title" data-reveal>
-          <h2 class="life__title" id="life-title" data-pop>My double life as a full-time, community enthusiast</h2>
-          <div class="life__track" id="life-track" tabindex="0" aria-label="Photos, scroll sideways for more" data-pop>
-            <span class="photo photo--white life__photo" style="--w: 260.491; --h: 296.303; --rot: 4.77deg"><img src="assets/about/photos/life-1.jpg" alt="Four photos of the dance team posing together" style="--x: -1.9%; --y: -17.14%; --iw: 102.79%; --ih: 135.55%"></span>
-            <span class="photo photo--white life__photo" style="--w: 260.491; --h: 296.303; --rot: -7.95deg"><img src="assets/about/photos/life-2.jpg" alt="The dance team sitting together on stage"></span>
-            <span class="photo photo--white life__photo" style="--w: 260.491; --h: 296.303; --rot: 4.48deg"><img src="assets/about/photos/life-3.jpg" alt="The team celebrating with a trophy"></span>
-            <span class="photo photo--white life__photo" style="--w: 260.491; --h: 296.303; --rot: -3.88deg"><img src="assets/about/photos/life-4.jpg" alt="Jordan and a friend holding up Framer tote bags"></span>
+        <!-- Double life (Figma 906:19418, 878:19043) -->
+        <header class="about-head" data-reveal>
+          <h2 class="about-head__title">And, my double-life as a fiend for dance, friends, and community</h2>
+        </header>
+
+        <hr class="rule">
+
+        <section class="life" aria-label="Photos of dance, friends and community" data-reveal>
+          <div class="life__grid">
+            <img class="l l--dance" src="assets/about/new/grid-dance.jpg" width="431" height="296" alt="The dance team kneeling together in matching outfits">
+            <img class="l l--booth" src="assets/about/new/grid-photobooth.jpg" width="260" height="328" alt="Four photo-booth shots of friends posing together">
+            <img class="l l--zoom" src="assets/about/new/grid-zoom.jpg" width="239" height="296" alt="A video call where everyone is wearing a fake moustache">
+            <img class="l l--framer" src="assets/about/new/grid-framer.jpg" width="195" height="296" alt="Jordan and a friend holding up black Framer tote bags">
+            <img class="l l--trophy" src="assets/about/new/grid-trophy.jpg" width="236" height="296" alt="The team celebrating with a trophy">
+            <img class="l l--grad" src="assets/about/new/grid-grad.jpg" width="260" height="264" alt="Friends in graduation stoles in front of a stone arcade">
+            <img class="l l--selfie" src="assets/about/new/grid-selfie.jpg" width="239" height="296" alt="Jordan and a friend taking a selfie on a staircase">
           </div>
-          <span class="pill life__hint" data-pop>hint: swipe left!</span>
         </section>
 
         <hr class="rule">
@@ -197,7 +183,7 @@
       </div>
     </main>
 
-    <!-- Footer (Figma 633:20154): sky with the sign-off card -->
+    <!-- Footer (Figma 877:8851): sky with the sign-off card -->
     <footer class="footer">
       <div class="framed framed--light footer__frame" data-reveal>
         <div class="footer__card">
@@ -222,8 +208,6 @@
               </ul>
             </div>
           </nav>
-          <i class="card__shine card__shine--top" aria-hidden="true"></i>
-          <i class="card__shine card__shine--bottom" aria-hidden="true"></i>
         </div>
       </div>
       <span class="footer__plane" aria-hidden="true"></span>

@@ -1,0 +1,315 @@
+/* Docusign project 1 (Figma "docusign study main" 921:21371). Built on the shared case-study
+   system (home.css + cardinal.css + docusign.css); this file adds the page's own sections. */
+
+.docusign-core-page .case-head--row .case-head__label { max-width: 50%; text-align: right; white-space: normal; }
+.docusign-core-page .case-head--row .case-head__title { max-width: 665px; }
+
+/* ---------- Impact / Specifics / Role (925:22154): three columns on dashed lines ---------- */
+
+.core-facts { display: flex; align-items: stretch; min-height: 191px; }
+.core-facts__col {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 40px 16px 24px;
+}
+.core-facts__col + .core-facts__col { border-left: 1.5px dashed #ddd; }
+.core-facts__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.5);
+}
+/* ---------- Tools (925:22204) ----------
+   The icons overlap in a row, tilted, and peek up from under the section's bottom line (the
+   section crops them there, as in Figma). Each floats slowly up and down at its own pace;
+   hovering one raises it, on its own, until it's fully out from under the line. */
+
+.core-facts { overflow: hidden; }
+
+.core-tools {
+  position: absolute;
+  left: 16px;
+  top: 84px;
+  width: 278px;
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.core-tools__label {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.3);
+}
+.core-tools__row { display: flex; align-items: flex-start; list-style: none; }
+
+.core-tool {
+  position: relative;
+  z-index: var(--z);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--w);
+  height: var(--h);
+  margin-right: -30px;
+  outline: none;
+}
+.core-tool:last-child { margin-right: 0; }
+.core-tool:hover,
+.core-tool:focus-visible { z-index: 10; }
+
+.core-tool__float {
+  display: grid;
+  place-items: center;
+  animation: core-float 5.5s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+@keyframes core-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+/* the frosted halo; it carries the tilt, and the rise on hover */
+.core-tool__halo {
+  display: block;
+  padding: 5.76px;
+  border-radius: 11.52px;
+  background: rgba(0, 0, 0, 0.04);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  rotate: var(--rot);
+  transition: translate 0.3s cubic-bezier(0.3, 0, 0.4, 1); /* same speed and ease as the nav opening */
+}
+.core-tool:hover .core-tool__halo,
+.core-tool:focus-visible .core-tool__halo { translate: 0 -30px; }
+
+.core-tool__tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44.5px;
+  padding: 8px 7px 7px;
+  border: 0.72px solid rgba(0, 0, 0, 0.04);
+  border-radius: 8.64px;
+  background: #fff;
+  box-shadow: 0 2.88px 14.4px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  rotate: 0.29deg;
+}
+.core-tool__tile--figma { background: #000; }
+.core-tool__tile img { display: block; flex: none; }
+/* tiles that are a single SVG (the shadow comes from CSS, or is baked into the file) */
+.core-tool__tile--img,
+.core-tool__tile--chatgpt {
+  width: 43.442px;
+  height: 44.442px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.core-tool__tile--img img { width: 43.47px; height: 44.47px; filter: drop-shadow(0 2.88px 7.2px rgba(0, 0, 0, 0.25)); }
+/* the ChatGPT SVG carries its own shadow, so it overhangs its box */
+.core-tool__tile--chatgpt img {
+  position: absolute;
+  inset: -25.92% -33.15% -38.88% -33.15%;
+  width: auto;
+  height: auto;
+  max-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core-tool__float { animation: none; }
+  .core-tool__halo { transition: none; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Our problem (927:22266) ---------- */
+
+.core-problem { display: flex; align-items: stretch; min-height: 166px; }
+.core-problem__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 40px 16px 24px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.6);
+}
+.core-problem__title {
+  margin-bottom: 4px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #4c00fb;
+}
+.core-problem__text p { max-width: 393px; }
+.core-problem__em {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.8);
+  text-decoration: underline wavy;
+  text-decoration-thickness: 8%;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+}
+.core-problem__art {
+  flex: none;
+  width: 491px;
+  max-width: 55%;
+  border-left: 1.5px dashed #ddd;
+  overflow: hidden;
+}
+.core-problem__art img { display: block; width: 100%; height: auto; }
+
+/* ---------- That's it for now (927:24614) ---------- */
+
+.core-end { background: none; gap: 40px; }
+.core-end__text { display: flex; flex: 1 1 0; flex-direction: column; gap: 12px; min-width: 0; }
+.core-end__title,
+.core-end__sub {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.core-end__title { color: rgba(0, 0, 0, 0.9); }
+.core-end__sub { color: rgba(0, 0, 0, 0.5); }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+  .core-facts { flex-direction: column; }
+  .core-facts__col + .core-facts__col { border-left: 0; border-top: 1.5px dashed #ddd; }
+  .core-tools { position: static; width: auto; padding-top: 12px; }
+  .core-problem { flex-direction: column; }
+  .core-problem__art { width: 100%; max-width: none; border-left: 0; border-top: 1.5px dashed #ddd; }
+  .core-end { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .docusign-core-page .case-head--row .case-head__label { max-width: none; text-align: left; }
+}
+
+/* ---------- The bar visual (927:22439), built live ----------
+   930 x 400 frame, laid out in percentages so it scales with the column. The bars grow up once from
+   the bottom when it comes into view, slowly (1.1s, the enterprise bar half a second behind); the labels stay put. */
+
+.chart {
+  position: relative;
+  aspect-ratio: 930 / 400;
+  overflow: hidden;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.chart__grid i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(to right, #ececf1 0 5px, transparent 5px 10px);
+}
+
+.chart__bar {
+  position: absolute;
+  bottom: -0.75%;
+  width: 19.14%;
+  border: 2px solid #fff;
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  transition: height 1.1s cubic-bezier(0.25, 0.7, 0.2, 1);
+}
+.chart__bar--small { left: 3.2258%; height: 24%; background: #b9b9b9; }
+.chart__bar--enterprise { left: 22.3656%; height: 65%; background: #4c00fb; transition-delay: 0.5s; }
+/* waiting to grow (only when the script will run it) */
+.reveal .chart:not(.is-grown) .chart__bar { height: 0; }
+
+.chart__pill {
+  position: absolute;
+  padding: 4px 8px;
+  border: 2px solid #f0f0f0;
+  border-radius: 24px;
+  color: #fff;
+  white-space: nowrap;
+}
+.chart__pill--enterprise { left: 27.2%; top: 26.75%; background: #4c00fb; }
+.chart__pill--small { left: 6.45%; top: 67.25%; background: #b9b9b9; }
+
+.chart__note {
+  position: absolute;
+  left: 70.86%;
+  top: 47.25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 2px solid #f0f0f0;
+  border-radius: 24px;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+/* the scrim (927:22475): the full width, 118px tall, starting 311px down the 360px visual (which sits
+   40px into the frame) and running off the bottom, so only its top 49px shows. It fades up from 10%
+   black. The 2px blur is built from two layers that each fade in, so it ramps up gradually instead of
+   starting on a hard edge */
+.chart__shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 87.75%;
+  height: 118px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+.chart__shade::before,
+.chart__shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.chart__shade::before {
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+}
+.chart__shade::after {
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 12px, #000 49px);
+  mask-image: linear-gradient(to bottom, transparent 12px, #000 49px);
+}
+
+@media (max-width: 640px) {
+  .chart { font-size: 12px; }
+  .chart__pill, .chart__note { padding: 3px 6px; }
+}

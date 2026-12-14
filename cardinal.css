@@ -1,188 +1,68 @@
-/* ---------- Cardinal case study (Figma 684:24471) ----------
-   Shares opening.css for the nav, scrim, grid lines, frames, reveals, squiggles and footer.
-   Like the other pages, sections sit flush between the dashed rules: framed blocks touch
-   them, text keeps 8px in from the column edge. */
+/* Cardinal case study (Figma "cardinal study" 905:19151). It shares the home page's system
+   (home.css: the 930px column, grid lines, nav, footer and the entrance where each section's
+   content rises through its bottom line), so this file is just the sections: text blocks, the
+   exported graphics, and the two step links. Everything lives inside .more. */
 
-.case {
+/* visible from the start: the entrance hides what's inside each section */
+.home .more { opacity: 1; transition: none; }
+
+/* ---------- Go back / Return to top (905:19337, 910:20252): 56px bars ---------- */
+
+.case-bar {
   display: flex;
-  flex-direction: column;
-  width: min(728px, 100%);
+  align-items: flex-end;
+  min-height: 56px;
+  padding: 16px 0;
 }
-.case > .rule { margin-block: 0; }
-
-/* (kept weak with :where so the heading styles below win) */
-:where(.case) :where(h1, h2) { font: inherit; }
-
-/* ----- Shared type ----- */
-
-.case__title {
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: rgba(0, 0, 0, 0.3);
-}
-.case__body {
-  font-size: 18px;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: rgba(0, 0, 0, 0.6);
-}
-/* a smaller description, for parts whose Figma text is 16px */
-.case__body--small { font-size: 16px; }
-/* the squiggled phrase reads a step stronger, and may wrap on narrow screens */
-.case__em { font-weight: 500; color: rgba(0, 0, 0, 0.9); white-space: normal; }
-
-/* ----- "Go back" / "Scroll up" rows (Figma 684:25374, 689:27974): 56px between rules ----- */
-
-.case__nav {
-  display: flex;
-  align-items: center;
-  height: 56px;
-  padding: 0 8px;
-}
-.case__nav--centre { justify-content: center; }
-.case__step {
+.case-step {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 18px;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: rgba(0, 0, 0, 0.3);
-  text-decoration: none;
-  border-radius: 4px;
-  transition: color 0.2s ease;
-}
-.case__step:hover,
-.case__step:focus-visible { color: rgba(0, 0, 0, 0.6); }
-.case__step:focus-visible { outline: 2px solid rgba(0, 0, 0, 0.3); outline-offset: 4px; }
-/* the chevron (akar-icons chevron-right-small) takes the label's colour */
-.case__chevron {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  background: currentColor;
-  -webkit-mask: url("assets/cardinal/chevron.svg") center / 24px 24px no-repeat;
-  mask: url("assets/cardinal/chevron.svg") center / 24px 24px no-repeat;
-}
-.case__chevron--back { rotate: 180deg; }
-.case__chevron--up { rotate: -90deg; }
-
-/* ----- Images ----- */
-
-/* Each artwork is the exported Figma frame. Inside a frame they stack 8px apart (16px for
-   the logos), each at its Figma width and left offset in the 712-wide window (--w, --x),
-   so they scale down with the column */
-.shot {
-  display: block;
-  width: calc(var(--w, 712) / 712 * 100%);
-  height: auto;
-  margin-left: calc(var(--x, 0) / 712 * 100%);
-  background: rgba(0, 0, 0, 0.03);
-}
-.shots {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-/* ----- Title + hero art ----- */
-
-.case-hero {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-top: 32px;
-}
-.case-hero__text {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 0 8px;
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.5);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
 }
-.case-hero__title { color: rgba(0, 0, 0, 0.6); }
-.case-hero__meta { color: rgba(0, 0, 0, 0.3); }
+.case-step img { display: block; flex: none; width: 24px; height: 24px; }
+.case-step:hover,
+.case-step:focus-visible { color: rgba(0, 0, 0, 0.9); }
+.case-step:focus-visible { outline: 2px solid rgba(0, 0, 0, 0.3); outline-offset: 2px; border-radius: 2px; }
 
-/* ----- Context: art on the left, text on the right ----- */
+/* ---------- Text blocks: a 22px title over 16px copy ---------- */
 
-.case-context {
-  display: flex;
-  align-items: flex-start; /* text starts at the top, beside the art */
-  gap: 12px;
-}
-.case-context__art { flex: none; width: 384px; }
-.case-context__art .shot { width: 100%; }
-.case-context__text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-  padding: 24px 8px 16px 0; /* title 24px down, as in Figma (frame 7.5 + 16 padding) */
-}
-
-/* ----- A titled part: heading + text, then its framed artwork ----- */
-
-.case-part {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-top: 32px;
-}
-.case-part__head {
+.case-head { padding: 40px 16px 24px; }
+.case-head__body {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: calc(var(--hw, 712) * 1px + 16px);
-  max-width: 100%;
-  padding: 0 8px;
-}
-/* some parts set their heading in from the left, as in Figma (--in) */
-.case-part__head--in { margin-left: calc(var(--in) / 728 * 100% - 8px); }
-
-/* ----- Value points and takeaways (Figma 689:27920): the title and the numbered list ----- */
-
-.takeaways {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  overflow: hidden;
-  padding: 32px 24px;
-  background: #f7f7f7;
-}
-.takeaways__body {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-}
-.takeaways__list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-left: 27px;
-  font-size: 18px;
+  font-size: 16px;
+  font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: rgba(0, 0, 0, 0.6); /* each point reads in the same plain text as the rest (Figma) */
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.5);
 }
-.takeaways .card__shine { height: 96.287px; top: 8.3px; }
+/* paragraphs after a title sit 12px apart (the title keeps its 16px) */
+.case-head__body > p + p { margin-top: -4px; }
+.case-head__title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.9);
+}
+.case-head__body u { text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font; }
 
-/* ----- Narrow screens ----- */
+/* ---------- Graphics: exported from Figma at 930 wide ---------- */
+
+.case-shot { line-height: 0; }
+.case-shot__img { display: block; width: 100%; height: auto; }
+
+/* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {
-  .case-hero__text { font-size: 20px; }
-  .case-context { flex-direction: column; align-items: stretch; }
-  .case-context__art { width: 100%; }
-  .case-context__text { padding: 0 8px 16px; }
-  .case-part__head--in { margin-left: 0; }
-  .shot { width: 100%; margin-left: 0; }
+  .case-head__title { font-size: 20px; }
 }

@@ -1,0 +1,383 @@
+/* Home page. Loads after opening.css (which the other pages share) and only restyles what the
+   new landing changes: Figma "landing view" 877:8016, and its two opening frames 877:17366
+   (the plane) and 877:17388 (the strip + caption).
+   Type is Inter Tight (SemiBold / Medium) at -3% tracking, in a 930px column with no corner
+   ticks. The nav keeps its own type. */
+
+.home .landing,
+.home .footer {
+  font-family: "Inter Tight", "Host Grotesk", system-ui, sans-serif;
+}
+
+/* The hero box is the whole frame: no corner ticks, no inset */
+.home .box { inset: 0; }
+.home .corner { display: none; }
+
+/* ---------- Landing (877:8016) ---------- */
+
+/* the 930px column; top line 135px down, and 186px of open grid under the last line */
+.home .landing { padding: 135px 16px 184px; }
+.home .landing::before { width: calc(min(930px, 100% - 32px) + 1.5px); }
+
+.home .center {
+  width: min(930px, 100%);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+}
+.home .more { width: min(930px, 100%); }
+.home .slot {
+  width: 100%;
+  aspect-ratio: 930 / 508;
+}
+
+/* no frames in this design: the reveals still open from the centre, without the corner ticks */
+.home .framed { padding: 0; }
+.home .framed::before { display: none; }
+
+/* hidden until opening.js has landed the page */
+.is-booting .hero-intro { visibility: hidden; }
+
+/* ----- Intro (878:17445) ----- */
+
+.hero-intro { padding: 40px 16px 24px; }
+.hero-intro__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-intro__title {
+  width: min(628px, 100%);
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.hero-intro__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* green dot with a soft 6px ring; it comes on when the box lands */
+.status__dot {
+  display: block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 24px;
+  background: #44b769;
+  box-shadow: 0 0 0 6px rgba(68, 183, 105, 0.08);
+  transition: opacity 0.3s ease;
+}
+html:not(.is-landed) .status__dot { opacity: 0; }
+/* the ring behind the dot breathes: it swells and fades, then settles back */
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(68, 183, 105, 0.16); }
+  50%      { box-shadow: 0 0 0 9px rgba(68, 183, 105, 0.04); }
+}
+.status__dot { animation: status-pulse 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .status__dot { animation: none; } }
+
+/* ----- Design engineer card (877:8074): white, text on the left of the right-hand half ----- */
+
+.home .card {
+  min-height: 263px;
+  background: transparent;
+}
+.home .card__tools { padding: 32px 24px; }
+.home .card__body {
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 40px 16px;
+  text-align: left;
+}
+.home .card__text {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.5);
+}
+.home .card__text .wavy { color: rgba(0, 0, 0, 0.9); }
+.home .card__meta {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* ----- Work (877:8115) and the case studies (878:18012 …) ----- */
+
+.home .works__head {
+  align-items: flex-end;
+  padding: 40px 16px 24px;
+  gap: 16px;
+}
+.home .works__title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.9);
+}
+.works__lede {
+  width: 382px;
+  max-width: 100%;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-align: right;
+  color: rgba(0, 0, 0, 0.3);
+}
+
+/* the 24px band of open grid between one case study and the next */
+.work-gap { height: 24px; }
+
+.home .work,
+.home .work__link { gap: 16px; }
+.home .work { padding-top: 40px; }
+
+.work__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 16px;
+}
+.home .work__title {
+  width: 286px;
+  max-width: 100%;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.9);
+}
+.work__client {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: rgba(0, 0, 0, 0.3);
+}
+.home .work__img { aspect-ratio: 930 / 433; }
+
+/* ---------- Footer (877:8851) ---------- */
+
+.home .footer__frame { width: min(930px, 100%); }
+
+.home .footer__sign,
+.home .footer__links { padding: 32px 24px; }
+
+/* the sign-off plane is coral here (#b73939), not the nav's blue */
+.home .footer__icon { --tint: #b73939; }
+
+.home .footer__thanks {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.9);
+}
+.home .footer__later {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.5);
+}
+.home .footer__group {
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+.home .footer__label {
+  font-weight: 600;
+  text-align: right;
+  color: rgba(0, 0, 0, 0.9);
+}
+.home .footer__list { font-weight: 500; }
+.home .footer__list a { color: rgba(0, 0, 0, 0.5); }
+.home .footer__list a:hover,
+.home .footer__list a:focus-visible { color: rgba(0, 0, 0, 0.9); }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .home .landing { padding-bottom: 120px; }
+  .hero-intro__title { font-size: 30px; }
+  .home .caption { font-size: 16px; }
+  .home .card__body { padding: 24px 16px; }
+  .home .works__head,
+  .work__head { flex-direction: column; align-items: flex-start; }
+  .works__lede { text-align: left; font-size: 20px; }
+  .home .work__title,
+  .home .works__title,
+  .work__client { font-size: 20px; }
+  .home .footer__thanks { font-size: 26px; }
+  .home .footer__later { font-size: 16px; }
+}
+
+/* ---------- Grid lines (Figma vectors 893:19078 …): 1.5px, #ddd, dashed 3 on / 3 off ---------- */
+
+.home .landing::before {
+  --dash: repeating-linear-gradient(to bottom, #ddd 0 3px, transparent 3px 6px);
+  background:
+    var(--dash) left top / 1.5px 100% no-repeat,
+    var(--dash) right top / 1.5px 100% no-repeat;
+}
+.home .rule {
+  height: 1.5px;
+  background: repeating-linear-gradient(to right, #ddd 0 3px, transparent 3px 6px);
+}
+
+/* ---------- Nav (Figma 878:18750): a black 6px-radius bar ----------
+   Just the plane at rest; on hover or keyboard focus it opens to show Work and About (the
+   open/close mechanics are the shared ones in opening.css / site.js) */
+
+.home .nav {
+  padding: 6px;
+  border-radius: 6px;
+  font-family: "Inter Tight", "Host Grotesk", system-ui, sans-serif;
+}
+:is(.home .nav.is-open, .home.nav-carry .nav, .nav-carry .home .nav) { padding: 6px 12px 6px 6px; }
+/* the nav loads once the grid lines are in (the lines take 0.8s); only its fade and slide are
+   delayed, not the open / close */
+.home .nav {
+  /* hover opens and closes quickly and stops firmly (little ease on the tail); the fade-in and
+     slide on load keep their own timing */
+  transition: background-color 0.2s ease, padding 0.3s cubic-bezier(0.3, 0, 0.4, 1), margin 0.3s cubic-bezier(0.3, 0, 0.4, 1), opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: 0s, 0s, 0s, 0.8s, 0.8s;
+}
+
+.home .nav .nav__toggle { display: none; } /* no chevron (it stays in the markup for site.js) */
+.home .nav .nav__links { gap: 8px; }
+:is(.nav.is-open, .nav-carry .nav) .nav__links { margin-left: 8px; }
+.home .nav__link {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.home .nav__link:hover,
+.home .nav__link:focus-visible { color: rgba(255, 255, 255, 0.6); }
+
+/* the plane: 33 x 24, white, tilted 13.53deg and nudged off centre as in Figma */
+.home .nav .plane-mark {
+  --tint: #fff;
+  width: 33px;
+  height: 24px;
+  border-radius: 1.897px;
+}
+.home .nav .plane-mark__plane {
+  left: calc(50% - 1.03px - 13.54px);
+  top: calc(50% + 1.81px - 5.04px);
+  width: 27.077px;
+  height: 10.08px;
+  rotate: 13.53deg;
+}
+
+/* ---------- Case study hover: the picture grows inside its frame, cropped by it ---------- */
+
+.home .work .framed { transition: --r 1s cubic-bezier(0.65, 0, 0.35, 1); }
+.home .work:hover .framed,
+.home .work__link:focus-visible .framed { scale: 1; }
+.home .work__media { overflow: hidden; }
+.home .work .work__img {
+  transition: scale 0.4s cubic-bezier(0.3, 0, 0.4, 1), filter 0.3s cubic-bezier(0.3, 0, 0.4, 1);
+}
+.home .work:hover .work__img,
+.home .work__link:focus-visible .work__img { scale: 1.06; }
+@media (prefers-reduced-motion: reduce) { .home .work .work__img { transition: none; } }
+
+/* ---------- Grid lines come in: columns top down, rules left to right ----------
+   Then each section's content rises up through its own bottom line, cropped by the section */
+
+/* the two column lines draw down the page when the opening lands */
+.home .landing::before {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.is-landed .home .landing::before { clip-path: inset(0); }
+
+/* the two rules round the intro draw left to right, one after the other */
+.home .rule--top {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.is-landed .home .rule--top { transform: none; }
+
+/* the rules further down draw as they scroll into view (reveal.js adds .is-drawn) */
+.home .more .rule {
+  transform-origin: left center;
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.reveal .home .more .rule:not(.is-drawn) { transform: scaleX(0); }
+
+/* each section is its own crop: content starts under its bottom line (--h, set by reveal.js)
+   and rises through it */
+.reveal .home :is(.more, .center) [data-reveal] { overflow: clip; }
+.reveal .home :is(.more, .center) [data-reveal] > * {
+  translate: 0 0;
+  /* ends on a firm stop with a tiny overshoot (about 3%) rather than a long, drawn-out ease */
+  transition: translate 1.6s cubic-bezier(0.3, 1.12, 0.5, 1);
+}
+.reveal .home :is(.more, .center) [data-reveal] > :nth-child(2) { transition-delay: 0.1s; }
+.reveal .home :is(.more, .center) [data-reveal]:not(.is-in) > * { translate: 0 var(--h, 1400px); }
+/* no frames opening from the centre in this part of the page */
+.reveal .home .more .framed { --r: 1 !important; }
+
+
+/* ---------- Footer: the whole white card rises up from the bottom edge of the sky ---------- */
+
+.reveal .home .footer__frame { --r: 1 !important; }
+.reveal .home .footer__card {
+  translate: 0 0;
+  transition: translate 1.6s cubic-bezier(0.3, 1.12, 0.5, 1);
+}
+/* starts a footer's height down, so it's fully under the bottom edge (the footer crops it) */
+.reveal .home .footer__frame:not(.is-in) .footer__card { translate: 0 var(--fh, 560px); }
+
+/* ---------- Hover animations: quicker, with little ease at the tail ---------- */
+
+.home .nav .nav__links {
+  transition: max-width 0.3s cubic-bezier(0.3, 0, 0.4, 1), margin 0.3s cubic-bezier(0.3, 0, 0.4, 1), opacity 0.18s ease, visibility 0s linear 0.3s;
+}
+:is(.home .nav.is-open, .nav-carry .home .nav) .nav__links { transition-delay: 0s, 0s, 0.05s, 0s; }
+.home .nav__link { transition: color 0.15s ease; }
+.home .footer__list a { transition: color 0.15s ease; }
+
+/* ---------- "In the works!" cursor tag (Figma 952:3360) ----------
+   Follows the pointer over the case studies that don't have a page yet (Wispr, Pinterest); wip.js
+   places it and types the words in. Light grey, 6px corners, Inter Tight. */
+
+.home .wip-tag {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #e6e6e6;
+  color: #1e1e1e;
+  font-family: "Inter Tight", "Host Grotesk", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  filter: none;
+  min-width: calc(1.04em + 12px);
+}
+.home .wip-tag__text { height: 1.04em; }

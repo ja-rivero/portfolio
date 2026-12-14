@@ -52,7 +52,7 @@
   // address, so reload it as #work to play the landing's entrance (and reveals) again
   document.querySelectorAll('a[href="index.html#work"]').forEach((a) => {
     a.addEventListener('click', (e) => {
-      if (!document.getElementById('opening')) return; // not the home page: follow the link
+      if (!document.getElementById('slot')) return; // not the home page: follow the link
       e.preventDefault();
       history.replaceState(null, '', '#work');
       location.reload();
