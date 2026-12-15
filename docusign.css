@@ -7,13 +7,17 @@
 /* a title with its project label on the right (913:20316) */
 .case-head--row {
   display: flex;
-  align-items: flex-end;
+  padding-bottom: 16px; /* the title and its visual share one block, 16px apart (954:4211) */
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 .case-head--row .case-head__title a { color: inherit; text-decoration: none; transition: color 0.15s ease; }
 .case-head--row .case-head__title a:hover,
 .case-head--row .case-head__title a:focus-visible { color: rgba(0, 0, 0, 0.6); }
+.case-head--row .case-head__title { width: 286px; max-width: 100%; }
+/* the 24px strip between the two projects (954:4225) */
+.case-gap { height: 24px; }
 .case-head__label {
   font-size: 22px;
   font-weight: 600;
