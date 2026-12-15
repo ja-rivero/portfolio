@@ -231,17 +231,17 @@ html:not(.is-landed) .status__dot { opacity: 0; }
   .home .footer__later { font-size: 16px; }
 }
 
-/* ---------- Grid lines (Figma vectors 893:19078 …): 1.5px, #ddd, dashed 3 on / 3 off ---------- */
+/* ---------- Grid lines (Figma vectors 954:3374 …): solid, 1.5px, #f0f0f0 ---------- */
 
 .home .landing::before {
-  --dash: repeating-linear-gradient(to bottom, #ddd 0 3px, transparent 3px 6px);
+  --line: #f0f0f0;
   background:
-    var(--dash) left top / 1.5px 100% no-repeat,
-    var(--dash) right top / 1.5px 100% no-repeat;
+    linear-gradient(var(--line), var(--line)) left top / 1.5px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) right top / 1.5px 100% no-repeat;
 }
 .home .rule {
   height: 1.5px;
-  background: repeating-linear-gradient(to right, #ddd 0 3px, transparent 3px 6px);
+  background: #f0f0f0;
 }
 
 /* ---------- Nav (Figma 878:18750): a black 6px-radius bar ----------

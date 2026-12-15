@@ -16,7 +16,7 @@
   min-width: 0;
   padding: 40px 16px 24px;
 }
-.core-facts__col + .core-facts__col { border-left: 1.5px dashed #ddd; }
+.core-facts__col + .core-facts__col { border-left: 1.5px solid #f0f0f0; }
 .core-facts__body {
   display: flex;
   flex-direction: column;
@@ -182,7 +182,7 @@
   flex: none;
   width: 491px;
   max-width: 55%;
-  border-left: 1.5px dashed #ddd;
+  border-left: 1.5px solid #f0f0f0;
   overflow: hidden;
 }
 .core-problem__art img { display: block; width: 100%; height: auto; }
@@ -205,10 +205,10 @@
 
 @media (max-width: 760px) {
   .core-facts { flex-direction: column; }
-  .core-facts__col + .core-facts__col { border-left: 0; border-top: 1.5px dashed #ddd; }
+  .core-facts__col + .core-facts__col { border-left: 0; border-top: 1.5px solid #f0f0f0; }
   .core-tools { position: static; width: auto; padding-top: 12px; }
   .core-problem { flex-direction: column; }
-  .core-problem__art { width: 100%; max-width: none; border-left: 0; border-top: 1.5px dashed #ddd; }
+  .core-problem__art { width: 100%; max-width: none; border-left: 0; border-top: 1.5px solid #f0f0f0; }
   .core-end { flex-direction: column; align-items: flex-start; gap: 16px; }
   .docusign-core-page .case-head--row .case-head__label { max-width: none; text-align: left; }
 }
@@ -233,7 +233,7 @@
   right: 0;
   height: 2px;
   margin-top: -1px;
-  background: repeating-linear-gradient(to right, #ececf1 0 5px, transparent 5px 10px);
+  background: #f0f0f0;
 }
 
 .chart__bar {

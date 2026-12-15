@@ -87,7 +87,7 @@
   min-width: 0;
   padding: 40px 16px 24px;
 }
-.mentor + .mentor { border-left: 1.5px dashed #ddd; }
+.mentor + .mentor { border-left: 1.5px solid #f0f0f0; }
 .mentor blockquote {
   font-size: 16px;
   font-weight: 500;
@@ -138,5 +138,5 @@
   .case-head--row,
   .nda { flex-direction: column; align-items: flex-start; }
   .mentors { flex-direction: column; }
-  .mentor + .mentor { border-left: 0; border-top: 1.5px dashed #ddd; }
+  .mentor + .mentor { border-left: 0; border-top: 1.5px solid #f0f0f0; }
 }

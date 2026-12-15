@@ -313,10 +313,10 @@ html:not(.is-landed) body { overflow: hidden; }
   left: 50%;
   width: calc(min(728px, 100% - 32px) + 2px);
   translate: -50% 0;
-  --dash: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 0 5px, transparent 5px 10px);
+  --line: #f0f0f0;
   background:
-    var(--dash) left top / 2px 100% no-repeat,
-    var(--dash) right top / 2px 100% no-repeat;
+    linear-gradient(var(--line), var(--line)) left top / 2px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) right top / 2px 100% no-repeat;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.8s ease 0.4s;
@@ -486,7 +486,7 @@ html:not(.is-landed) .intro .pill:not(.is-on) { opacity: 0; }
   margin: 0 calc(50% - 50vw);
   border: 0;
   /* dashed like the vertical column lines: 5px on, 5px off, 2px, 6% black */
-  background: repeating-linear-gradient(to right, rgba(0, 0, 0, 0.06) 0 5px, transparent 5px 10px);
+  background: #f0f0f0;
 }
 
 /* 8px corner ticks with the content inset 8px, like the hero box.

@@ -251,7 +251,17 @@
   letter-spacing: -0.03em;
 }
 .job__who { display: flex; align-items: center; gap: 16px; min-width: 0; }
-.job__logo { display: block; flex: none; width: 51.6px; height: 49.5px; }
+.job__logo { display: block; flex: none; width: 51.6px; height: 51.59px; }
+.job:last-child .job__logo { height: 49.5px; }
+/* Cardinal's tile (878:18931): the 6%-black halo with the red tile in it */
+.job__logo--halo {
+  position: relative;
+  border-radius: 10.368px;
+  background: rgba(0, 0, 0, 0.04);
+  -webkit-backdrop-filter: blur(6.3px);
+  backdrop-filter: blur(6.3px);
+}
+.job__logo--halo img { position: absolute; left: -0.1px; top: 1.7px; width: 51.822px; height: 51.822px; max-width: none; }
 .job__where { display: flex; flex-direction: column; gap: 8px; }
 .job__name { font-weight: 600; color: rgba(0, 0, 0, 0.9); }
 .job__dates { font-weight: 500; color: rgba(0, 0, 0, 0.5); }

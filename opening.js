@@ -146,11 +146,12 @@
 
   addEventListener('resize', setScene);
 
-  // Start at the top. A "Work" arrival (index.html#work) just loads the page; the address is
-  // cleared so a reload plays the entrance again
+  // Start at the top. A "Work" arrival (index.html#work) lands, then slides down to the Work section;
+  // the address is cleared so a reload plays the entrance again from the top
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
-  if (location.hash === '#work') history.replaceState(null, '', location.pathname + location.search);
+  const toWork = location.hash === '#work';
+  if (toWork) history.replaceState(null, '', location.pathname + location.search);
 
   (document.fonts ? document.fonts.ready : Promise.resolve())
     .then(buildScene)
@@ -160,5 +161,6 @@
       root.classList.remove('is-booting');
       root.classList.add('is-landed'); // reveal.js plays the entrance from here
       if (!reduce) startHops();
+      if (toWork) setTimeout(() => window.scrollToWork && window.scrollToWork(), 900);
     });
 })();

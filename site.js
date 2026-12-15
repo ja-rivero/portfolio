@@ -48,14 +48,23 @@
   });
   document.addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) setNav(false); });
 
-  // "Work" while already on the home page: a link to the same page would only change the
-  // address, so reload it as #work to play the landing's entrance (and reveals) again
+  // "Work" slides the home page down to the Work section (from another page it loads the home page,
+  // and opening.js then scrolls down once it has landed)
+  window.scrollToWork = () => {
+    const head = document.querySelector('.works__head');
+    if (!head) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // the layout position (offsetTop ignores the entrance's rise transforms, so it is right mid-entrance too)
+    let top = 0;
+    for (let el = head; el; el = el.offsetParent) top += el.offsetTop;
+    scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  };
   document.querySelectorAll('a[href="index.html#work"]').forEach((a) => {
     a.addEventListener('click', (e) => {
       if (!document.getElementById('slot')) return; // not the home page: follow the link
       e.preventDefault();
-      history.replaceState(null, '', '#work');
-      location.reload();
+      setNav(false);
+      window.scrollToWork();
     });
   });
 
