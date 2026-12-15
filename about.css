@@ -102,7 +102,7 @@
   align-self: stretch;
   width: 474px;
   overflow: clip;
-  background: url("assets/sky.png") center / cover no-repeat;
+  background: url("assets/sky.jpg") center / cover no-repeat;
 }
 .pillars__row {
   display: flex;

@@ -6,7 +6,7 @@
   // ---------- Scene (Figma units) ----------
   // The landing is a 930 × 508 window onto the scene (scene x 0–930, y 25–533). The sky covers
   // that window from the left edge
-  const IMG_W = 1672, IMG_H = 941;                  // assets/sky.png
+  const IMG_W = 1672, IMG_H = 941;                  // assets/sky.jpg
   const SKY_H = 533, SKY_W = IMG_W * SKY_H / IMG_H; // 947.1
   const SKY_X = 0;
   const WIN_W = 930, WIN_H = 508;                   // the landing window
@@ -62,7 +62,7 @@
   let hopTimer;
 
   async function buildScene() {
-    const [sky, plane] = await Promise.all([loadImage('assets/sky.png'), loadImage('assets/plane-mask.png')]);
+    const [sky, plane] = await Promise.all([loadImage('assets/sky.jpg'), loadImage('assets/plane-mask.png')]);
     sky.alt = '';
     sky.className = 'sky';
     const skyEl = place(sky, SKY_X, 0, SKY_W, SKY_H);

@@ -809,7 +809,7 @@ html:not(.is-landed) .intro .pill:not(.is-on) { opacity: 0; }
   min-height: 517px;
   padding: 48px 16px;
   overflow: hidden;
-  background: url("assets/sky.png") center / cover no-repeat;
+  background: url("assets/sky.jpg") center / cover no-repeat;
   opacity: 0;
   transition: opacity 0.8s ease 0.4s;
 }
