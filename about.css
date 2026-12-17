@@ -123,7 +123,7 @@
 .ai__copy h2,
 .about-head__title { font-size: 22px; }
 
-/* circles that flip on hover, focus or tap (180px; the type is Host Grotesk, as in Figma) */
+/* circles that flip on hover, focus or tap (180px; Inter Tight Medium 16px, as in Figma 878:18815 / 878:18819) */
 .flip {
   position: relative;
   flex: none;
@@ -133,7 +133,7 @@
   border: 0;
   border-radius: 50%;
   background: none;
-  font-family: "Host Grotesk", system-ui, sans-serif;
+  font-family: "Inter Tight", system-ui, sans-serif;
   cursor: pointer;
   perspective: 900px;
 }
@@ -146,16 +146,14 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transition: transform 0.45s cubic-bezier(0.3, 0, 0.4, 1);
-  font-size: 17.6px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   text-align: center;
 }
 .flip__front { background-image: url("assets/about/flip-front.png"); color: rgba(0, 0, 0, 0.3); }
 .flip__back {
-  display: grid;
-  place-items: center;
   background-image: url("assets/about/flip-back.png");
   color: rgba(255, 255, 255, 0.9);
   transform: rotateY(180deg);
@@ -173,7 +171,15 @@
   top: 145.6px;
   translate: -50% 0;
 }
-.flip__text { width: 138.4px; }
+/* the sentence is centred on the coin both ways, as in Figma (left 50%, a 138.4px box) */
+.flip__text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 138.4px;
+  translate: -50% -50%;
+  text-align: center;
+}
 .flip:is(:hover, :focus-visible, .is-flipped) .flip__front { transform: rotateY(-180deg); }
 .flip:is(:hover, :focus-visible, .is-flipped) .flip__back { transform: rotateY(0deg); }
 .flip:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.9); outline-offset: 4px; }

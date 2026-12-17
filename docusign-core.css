@@ -3,6 +3,9 @@
 
 .docusign-core-page .case-head--row .case-head__label { max-width: 50%; text-align: right; white-space: normal; }
 .docusign-core-page .case-head--row .case-head__title { max-width: 665px; }
+/* the title row (921:21389): the title and "Project 1" sit on the bottom line, 24px above the rule */
+.docusign-core-page .case-head--row { align-items: flex-end; padding-bottom: 24px; }
+.docusign-core-page .case-head--row .case-head__title { width: auto; }
 
 /* ---------- Impact / Specifics / Role (925:22154): three columns on dashed lines ---------- */
 

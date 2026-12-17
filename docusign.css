@@ -8,7 +8,7 @@
 .case-head--row {
   display: flex;
   padding-bottom: 16px; /* the title and its visual share one block, 16px apart (954:4211) */
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
 }
