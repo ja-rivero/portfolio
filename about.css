@@ -175,9 +175,9 @@
 .flip__text {
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: 138.4px;
-  translate: -50% -50%;
+  top: calc(50% + var(--dy, -25px)); /* each coin sets its own box (Figma 652:23739, 878:18819, 663:24002) */
+  width: var(--w, 138.4px);
+  translate: -50% 0;
   text-align: center;
 }
 .flip:is(:hover, :focus-visible, .is-flipped) .flip__front { transform: rotateY(-180deg); }
