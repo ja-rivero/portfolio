@@ -1,6 +1,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body { min-height: 100%; }
+/* no rubber-band past the top or bottom, so the white page colour never shows under the scrim or the footer */
+html, body { overscroll-behavior: none; }
 
 body {
   background: #ffffff;
