@@ -11,28 +11,33 @@
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="opening.css">
   <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="cardinal.css">
-  <link rel="stylesheet" href="docusign.css">
+  <link rel="stylesheet" href="home-v2.css">
+  <link rel="stylesheet" href="nav-open.css">
+  <link rel="stylesheet" href="case-v2.css">
+  <link rel="stylesheet" href="docusign-v2.css">
   <!-- Scroll reveals: set their hidden starting state before the first paint, so the page
        never flashes fully drawn before reveal.js takes over -->
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal');</script>
+  <!-- A reload (or coming back to the page) always starts at the top, before the entrance has played -->
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0); addEventListener('pageshow', function (e) { if (e.persisted) scrollTo(0, 0); });</script>
   <!-- Arrived from a link in the open nav: show the nav open from the first paint (site.js
        then collapses it), so it never blinks closed-open-closed while the page loads -->
   <script>try { if (sessionStorage.getItem('nav-was-open')) document.documentElement.classList.add('nav-carry'); } catch (e) {}</script>
 </head>
-<body class="home case-page docusign-page">
+<body class="home case-page home-v2 case-v2 nav-open docusign-v2">
   <!-- Docusign case study (Figma 913:20262) -->
   <div class="page" id="top">
-    <!-- Nav (Figma 618:19697 collapsed / 618:19668 open): opens on hover, focus or tap -->
+    <!-- Nav (Figma 1020:11649): "Jordan Rivero" (home), a caret, and this page -->
     <nav class="nav" id="nav" aria-label="Primary">
-      <!-- Both go home; on the home page they reload it to play the entrance again -->
-      <a class="nav__home" href="index.html" aria-label="Home: play the intro"><span class="plane-mark nav__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span></a>
+      <span class="nav__dots" aria-hidden="true"></span>
+      <a class="nav__home" href="index.html" aria-label="Home"><span class="plane-mark nav__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span></a>
       <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <img src="assets/chevron-right-small-white.svg" alt="" width="24" height="24">
       </button>
       <span class="nav__links" id="nav-links">
-        <a class="nav__link" href="index.html#work" aria-current="page">Work</a>
-        <a class="nav__link" href="about.html">About</a>
+        <a class="nav__link nav__link--brand" href="index.html"><span class="nav__avatar" aria-hidden="true"></span>Jordan Rivero</a>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <a class="nav__link" href="docusign.html" aria-current="page">Docusign</a>
       </span>
     </nav>
 
@@ -40,147 +45,126 @@
     <div class="scrim" aria-hidden="true"></div>
 
     <main class="landing">
-      <hr class="rule rule--top">
       <article class="more">
 
-        <!-- Go back (Figma 913:20274) -->
-        <div class="case-bar" data-reveal>
-          <a class="case-step" href="index.html#work"><img src="assets/cardinal/new/triangle-back.svg" width="24" height="24" alt="">Go back</a>
+        <!-- Back home, the title and the first picture (Figma 1000:4820) -->
+        <section class="c-top" data-reveal>
+          <div class="c-btnrow"><a class="c-btn c-btn--back" href="index.html#work"><i class="c-btn__go" aria-hidden="true"></i><span>Back home</span></a></div>
+          <header class="c-title">
+            <h1 class="c-title__text">Working on Docusign’s first AI-native contract builder.</h1>
+            <p class="c-title__meta">Docusign · Product Design Intern · 1 Shipped Project, Vision Projects</p>
+          </header>
+          <img class="c-shot" src="assets/docusign/new/hero.jpg?v=2" width="930" height="400" alt="A highlighted purple document with a plus on it, surrounded by pale document pages">
+        </section>
+
+        <!-- Project highlights (Figma 1000:4862) -->
+        <div class="d-block" data-reveal>
+          <header class="d-head">
+            <h2 class="d-head__title">Project Highlights</h2>
+            <p class="d-head__side">I worked on 1 AI-focused project, along with supporting visions.</p>
+          </header>
+
+          <section class="d-project" aria-labelledby="p1-title">
+            <a class="d-project__link" href="docusign-core.html">
+            <div class="d-project__head">
+              <h3 class="d-project__title" id="p1-title">AI Drafting for Document Templates</h3>
+              <span class="d-project__label">Project 1</span>
+            </div>
+            <div class="d-link">
+              <video class="d-video" src="assets/docusign/new/upload-modal.mp4#t=0.001" width="930" height="695" muted loop playsinline preload="metadata" data-autoplay aria-label="Uploading a document and creating a template from it, step by step in Docusign’s upload modal"></video>
+            </div>
+            </a>
+          </section>
+
+          <section class="d-project" aria-labelledby="p2-title">
+            <div class="d-project__head">
+              <h3 class="d-project__title" id="p2-title">Reimagining Iris Chat</h3>
+              <span class="d-project__label">Project 2</span>
+            </div>
+            <div class="d-blur">
+              <video class="d-video" src="assets/docusign/new/redlining.mp4#t=0.001" poster="assets/docusign/new/iris.jpg" width="930" height="635" muted loop playsinline preload="metadata" data-autoplay aria-label="A blurred recording of redlining with the Iris chat in Docusign’s document editor, hidden while it is under NDA"></video>
+            </div>
+            <!-- NDA (Figma 1000:4868) -->
+            <div class="d-nda">
+              <p class="d-nda__text">This project is under NDA and hidden.</p>
+              <a class="intro-card__button" href="mailto:jarivero004@gmail.com"><span>Contact me</span><span class="intro-card__end"><i class="intro-card__avatar" aria-hidden="true"></i><i class="intro-card__go" aria-hidden="true"></i></span></a>
+            </div>
+          </section>
         </div>
 
-        <hr class="rule">
-
-        <!-- Title (Figma 913:20280) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h1 class="case-head__title">Working on Docusign’s first AI-native contract builder.</h1>
-            <p>Docusign · Product Design Intern · 1 Shipped Project, Vision Projects</p>
-          </div>
-        </header>
-
-        <hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img" src="assets/docusign/new/hero.jpg" width="930" height="445" alt="A highlighted purple document with a plus on it, surrounded by pale document pages">
-        </section>
-
-        <hr class="rule">
-
-        <!-- Project 1 (Figma 913:20316) -->
-        <header class="case-head case-head--row" data-reveal>
-          <h2 class="case-head__title"><a href="docusign-core.html">AI Drafting for Document Templates</a></h2>
-          <span class="case-head__label">Project 1</span>
-        </header>
-
-        <section class="case-shot" data-reveal>
-          <a class="case-shot__link" href="docusign-core.html" aria-label="Read the case study: AI drafting for document templates">
-            <video class="case-shot__img case-shot__video" src="assets/docusign/new/upload-modal.mp4#t=0.001" width="930" height="695" muted loop playsinline preload="metadata" data-autoplay aria-label="Uploading a document and creating a template from it, step by step in Docusign’s upload modal"></video>
-          </a>
-        </section>
-
-        <hr class="rule">
-        <div class="case-gap" aria-hidden="true"></div>
-        <hr class="rule">
-
-        <!-- Project 2 (Figma 913:21130) -->
-        <header class="case-head case-head--row" data-reveal>
-          <h2 class="case-head__title">Reimagining Iris Chat</h2>
-          <span class="case-head__label">Project 2</span>
-        </header>
-
-        <section class="case-shot case-shot--blur" data-reveal>
-          <video class="case-shot__img case-shot__video" src="assets/docusign/new/redlining.mp4#t=0.001" poster="assets/docusign/new/iris.jpg" width="930" height="635" muted loop playsinline preload="metadata" data-autoplay aria-label="A blurred recording of redlining with the Iris chat in Docusign’s document editor, hidden while it is under NDA"></video>
-        </section>
-
-        <hr class="rule">
-
-        <!-- NDA (Figma 913:21139) -->
-        <section class="nda" aria-label="Hidden project" data-reveal>
-          <p class="nda__title">This project under NDA and hidden.</p>
-          <a class="nda__button" href="mailto:jarivero004@gmail.com">Contact me</a>
-        </section>
-
-        <hr class="rule">
-
         <!-- Takeaways (Figma 913:21291) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h2 class="case-head__title case-head__title--tight">Value points and takeaways</h2>
+        <section class="c-end d-takeaways" aria-labelledby="takeaways-title" data-reveal>
+          <h2 class="c-sec__title" id="takeaways-title">Value points and takeaways</h2>
+          <div class="c-sec__text">
             <p>Designers sometimes need to figure out a solution with low context and high risk. We must make tough calls, but always grounded in some trend or metric, never a baseless assumption. [1]</p>
             <p>Creative block happens, but you can leverage use cases to start iterating. We are all human, therefore we are familiar with what bothers us and how we attempt resolution. Solutions then become infinite. [2]</p>
           </div>
-        </header>
-
-        <hr class="rule">
-
-        <!-- Mentors (Figma 913:21292, 913:21208) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h2 class="case-head__title">Words from my mentors</h2>
-          </div>
-        </header>
-
-        <hr class="rule">
-        <section class="mentors" aria-label="Words from my mentors" data-reveal>
-          <figure class="mentor">
-            <blockquote>“Jordan has worked on so many big-scale designs across Docusign, setting a high bar for commitment, challenging ideas, and being comfortable in stressful situations.”</blockquote>
-            <figcaption><img src="assets/docusign/new/mentor-julia.png" width="62" height="62" alt=""><span><b>Julia Vo</b>Designer</span></figcaption>
-          </figure>
-          <figure class="mentor">
-            <blockquote>“Jordan has been keeping up with the speed of the team, managing items well and delivering quickly. Especially on a product with many twists.”</blockquote>
-            <figcaption><img src="assets/docusign/new/mentor-lakshmi.png" width="62" height="62" alt=""><span><b>Lakshmi Kumar</b>Head of Design</span></figcaption>
-          </figure>
         </section>
 
-        <hr class="rule">
-
-        <!-- Thanks (Figma 913:21306) -->
-        <section class="thanks" aria-labelledby="thanks-title" data-reveal>
-          <div class="thanks__body">
-            <h2 class="case-head__title case-head__title--tight" id="thanks-title">And... a special thanks to everyone I’ve met along the way!</h2>
-            <div class="thanks__people"><img src="assets/docusign/new/people.png" width="898" height="192" loading="lazy" alt="Portraits of the Docusign teammates and mentors I worked with"></div>
+        <!-- Mentors (Figma 1000:4958) -->
+        <div class="d-block" data-reveal>
+          <header class="d-head">
+            <h2 class="d-head__title">Words from mentors</h2>
+            <p class="d-head__side">Meet some of my closest collaborators!</p>
+          </header>
+          <div class="d-mentors">
+            <figure class="d-mentor">
+              <blockquote>“Jordan has worked on so many big-scale designs across Docusign, setting a high bar for commitment, challenging ideas, and being comfortable in stressful situations.”</blockquote>
+              <figcaption><img src="assets/docusign/new/mentor-julia.png" width="62" height="62" alt=""><span><b>Julia Vo</b>Designer</span></figcaption>
+            </figure>
+            <figure class="d-mentor">
+              <blockquote>“Jordan has been keeping up with the speed of the team, managing items well and delivering quickly. Especially on a product with many twists.”</blockquote>
+              <figcaption><img src="assets/docusign/new/mentor-lakshmi.png" width="62" height="62" alt=""><span><b>Lakshmi Kumar</b>Head of Design</span></figcaption>
+            </figure>
           </div>
-        </section>
-
-        <hr class="rule">
-
-        <!-- Return to top (Figma 913:21086) -->
-        <div class="case-bar" data-reveal>
-          <a class="case-step" href="#top" id="scroll-up"><img src="assets/cardinal/new/triangle-top.svg" width="24" height="24" alt="">Return to top</a>
         </div>
 
-        <hr class="rule">
+        <!-- Thanks and back to the top (Figma 913:21306) -->
+        <section class="c-end d-thanks" aria-labelledby="thanks-title" data-reveal>
+          <div class="d-thanks__body">
+            <h2 class="c-sec__title" id="thanks-title">And... a special thanks to everyone I’ve met along the way!</h2>
+            <div class="d-thanks__people"><img src="assets/docusign/new/people.png?v=2" width="930" height="192.5" loading="lazy" alt="Portraits of the Docusign teammates and mentors I worked with"></div>
+          </div>
+          <div class="c-btnrow"><a class="c-btn c-btn--top" href="#top" id="scroll-up"><i class="c-btn__go" aria-hidden="true"></i><span>Return to top</span></a></div>
+        </section>
 
       </article>
     </main>
 
-    <!-- Footer (Figma 877:8851): sky with the sign-off card -->
     <footer class="footer">
+      <!-- Footer (Figma 1005:10433): the sign-off card on the sky -->
       <div class="framed framed--light footer__frame" data-reveal>
         <div class="footer__card">
           <div class="footer__sign">
-            <span class="plane-mark footer__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span>
-            <p class="footer__thanks" data-pop>Thanks for stopping by!</p>
-            <p class="footer__later" data-pop>Until next time, or when I merge something new...</p>
+            <div class="footer__icons" aria-hidden="true">
+              <span class="ficon ficon--github"><img src="assets/hero/github.svg" width="33.9" height="33.9" alt=""></span>
+              <span class="ficon ficon--claude"><img src="assets/hero/claude.svg" width="48.04" height="48.06" alt=""></span>
+              <span class="ficon ficon--play"><span class="ficon__tile"><span class="vtile"><img src="assets/hero/play-glyph.svg" width="32.3" height="28.09" alt=""><i class="vtile__shine vtile__shine--1"></i><i class="vtile__shine vtile__shine--2"></i></span></span></span>
+              <span class="ficon ficon--figma"><img src="assets/hero/figma.svg" width="26.84" height="39.55" alt=""></span>
+            </div>
+            <div class="footer__words">
+              <p class="footer__thanks">Thanks for stopping by!</p>
+              <p class="footer__later">Until next time, or when I merge something new...</p>
+            </div>
           </div>
           <nav class="footer__links" aria-label="Footer">
-            <div class="footer__group" data-pop>
-              <h2 class="footer__label">Contact</h2>
-              <ul class="footer__list">
-                <li><a href="https://www.linkedin.com/in/jordanarivero" target="_blank" rel="noopener">LinkedIn</a></li>
-                <li><a href="mailto:jarivero004@gmail.com">Email</a></li>
-              </ul>
-            </div>
-            <div class="footer__group" data-pop>
+            <div class="footer__group footer__group--pages">
               <h2 class="footer__label">Pages</h2>
               <ul class="footer__list">
                 <li><a href="index.html#work">Work</a></li>
                 <li><a href="about.html">About</a></li>
               </ul>
             </div>
+            <div class="footer__group footer__group--contact">
+              <h2 class="footer__label">Contact</h2>
+              <ul class="footer__list">
+                <li><a href="https://www.linkedin.com/in/jordanarivero" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="mailto:jarivero004@gmail.com">Email</a></li>
+              </ul>
+            </div>
           </nav>
         </div>
       </div>
-      <span class="footer__plane" aria-hidden="true"></span>
     </footer>
   </div>
 

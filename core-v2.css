@@ -1,0 +1,145 @@
+/* Docusign project 1, new layout (Figma "docusign study main" 921:21371). Loads after case-v2.css,
+   docusign-v2.css and docusign-core.css (which still supplies the floating tools and the live bar
+   chart). The new look: no grid lines, 60px between sections, 16px rounded pictures, grey pill buttons. */
+
+/* ---------- Title row, first picture and the summary (1005:7889) ---------- */
+
+.k-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.k-title__text { font: inherit; letter-spacing: inherit; margin: 0; color: rgba(0, 0, 0, 0.9); }
+.k-title__label { flex: none; color: rgba(0, 0, 0, 0.3); white-space: nowrap; }
+
+/* Impact / Specifics / Role: three columns 16px apart, no dividers. The tools hang from the Role column
+   and are cropped by the bottom of the block */
+.k-facts {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+  overflow: hidden;
+}
+.k-col {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding-bottom: 40px;
+}
+.k-col__title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: rgba(0, 0, 0, 0.9);
+}
+.k-col__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.3);
+}
+.k-col--role .core-tools { left: 0.33px; top: 84px; width: 278px; padding-top: 0; }
+
+/* ---------- Final flows (1005:8511): two recordings, 16px apart ---------- */
+
+.k-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #fff;
+}
+
+/* ---------- Our problem (927:22266): the words, and the list of contracts beside them ---------- */
+
+.k-problem { display: flex; align-items: flex-start; }
+.k-problem__text { display: flex; flex: 0 0 439px; flex-direction: column; gap: 16px; min-width: 0; padding-top: 32px; }
+.k-problem__title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #4c00fb;
+}
+.k-problem__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.3);
+}
+.k-problem__body p { max-width: 393px; }
+.k-problem__em {
+  color: rgba(0, 0, 0, 0.9);
+  text-decoration: underline wavy;
+  text-decoration-thickness: 8%;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+}
+.k-problem__art { flex: 0 0 491px; max-width: calc(100% - 439px); overflow: hidden; border-radius: 16px; }
+.k-problem__art img { display: block; width: 100%; height: auto; }
+
+/* ---------- Primary user models: the live chart sits under the words ---------- */
+
+.k-chart { line-height: 0; }
+
+/* ---------- That's it for now (1005:10426) ---------- */
+
+.k-end__card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 32px 24px;
+  border-radius: 16px;
+  background: #f7f7f7;
+}
+.k-end__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.k-end__title { color: rgba(0, 0, 0, 0.9); }
+.k-end__sub { color: rgba(0, 0, 0, 0.5); }
+
+@media (max-width: 860px) {
+  .k-facts { flex-direction: column; gap: 0; }
+  .k-col--role .core-tools { position: relative; left: 0; top: 0; margin-top: 0; }
+  .k-problem { flex-direction: column; align-items: stretch; gap: 16px; }
+  .k-problem__text, .k-problem__art { flex: none; max-width: none; }
+}
+@media (max-width: 640px) {
+  .k-title { flex-direction: column; gap: 8px; font-size: 20px; }
+  .k-end__card { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .k-end__text { font-size: 20px; }
+}
+
+/* ---------- Purple section headers (Figma #4c00fb): Final flows, Our problem, Accounting for primary
+   user models, and Solutions. The sub-headings inside Solutions stay dark ---------- */
+.core-v2 .d-head__title,
+.core-v2 .k-problem__title,
+.core-v2 .k-models .c-sec__title { color: #4c00fb; }

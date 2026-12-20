@@ -1,0 +1,259 @@
+/* About page, new layout (Figma "about page" 877:8886). Loads after about.css and home-v2.css and only
+   applies to <body class="… about-v2">. Like the new home page there are no grid lines: a white page,
+   a 930px column with 60px between the sections, and rounded 16px cards. The grey dot nav and the
+   footer come from home-v2.css; the journey list and the photo grid reuse about.css. */
+
+.about-v2 .landing { padding: 111px 16px 112px; }
+.about-v2 .more {
+  width: min(930px, 100%);
+  margin-top: 0;
+  gap: 60px;
+}
+
+/* ---------- Intro (878:18758): the bowl and photo on the left, who I am on the right ---------- */
+
+.a-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  padding-top: 40px;
+}
+.a-hero__art {
+  position: relative;
+  flex: none;
+  width: 266px;
+  height: 122px;
+}
+/* the photo pill, the black pill behind it and the four apps spilling out of its top left corner
+   (positions from Figma 987:3560, in the 266 x 122 box) */
+.art-pill {
+  position: absolute;
+  top: 0;
+  width: 237px;
+  height: 122px;
+  border-radius: 999px;
+  background: url("assets/about/v2/art-photo.jpg") -66.6px -235.5px / 396.45px auto no-repeat;
+}
+.art-pill--front { left: 29px; }
+.art-pill--back { left: 0; }
+.art-pill--back::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(0, 0, 0, 0.9); }
+
+.art-icon { position: absolute; display: block; }
+.art-icon img { display: block; }
+.art-icon__bob { display: block; }
+.art-icon--github { left: -16.74px; top: 73.24px; width: 57.98px; height: 57px; }
+.art-icon--claude { left: -31.14px; top: 12.76px; width: 83.02px; height: 83.04px; }
+.art-icon--play { left: 4.22px; top: -15.06px; width: 53.43px; height: 52.68px; rotate: -22.34deg; }
+.art-icon--figma { left: 60.05px; top: -46.69px; width: 46.38px; height: 68.35px; rotate: 26.22deg; }
+.art-icon--figma { left: 60.05px; top: -46.69px; }
+
+/* the Vercel tile: black, with the triangle and two soft highlights */
+.art-tile {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 53.43px;
+  height: 52.68px;
+  border: 0.915px solid transparent;
+  border-radius: 10.985px;
+  background: #000;
+  overflow: clip;
+}
+.art-tile > img { position: absolute; left: 11.32px; top: 11.18px; }
+.art-tile__shine { position: absolute; background: rgba(255, 255, 255, 0.4); border-radius: 999px; rotate: -128.02deg; }
+.art-tile__shine--1 { left: 40.01px; top: 3.43px; width: 10.493px; height: 6.73px; }
+.art-tile__shine--2 { left: 39.15px; top: 11.19px; width: 4.894px; height: 3.352px; }
+
+/* once they're out, the apps bob up and down, each at its own pace */
+@keyframes art-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+.art-icon__bob { animation: art-bob 3.6s ease-in-out infinite; }
+.art-icon--play .art-icon__bob { animation-duration: 3.1s; animation-delay: -0.8s; }
+.art-icon--claude .art-icon__bob { animation-duration: 4.2s; animation-delay: -1.9s; }
+.art-icon--github .art-icon__bob { animation-duration: 3.8s; animation-delay: -2.6s; }
+
+/* the entrance (reveal.js adds .reveal; without it everything just sits in place): the black pill
+   waits behind the photo and slides out to the left, then the apps pop out from behind the photo
+   one after another, top down. --fx / --fy: how far each icon starts from its place, so it begins
+   hidden behind the photo pill (which sits above them) */
+.art-pill--back {
+  transition: translate 0.8s cubic-bezier(0.3, 1.12, 0.5, 1);
+}
+.art-icon {
+  transition: translate 0.5s cubic-bezier(0.25, 1.35, 0.5, 1), scale 0.45s cubic-bezier(0.25, 1.5, 0.5, 1), opacity 0.12s ease;
+}
+.art-icon--github { --fx: 98px; --fy: -41px; }
+.art-icon--claude { --fx: 100px; --fy: 7px; }
+.art-icon--play { --fx: 79px; --fy: 50px; }
+.art-icon--figma { --fx: 27px; --fy: 73px; }
+.reveal .a-hero:not(.is-in) .art-pill--back { translate: 29px 0; }
+.reveal .a-hero:not(.is-in) .art-icon { opacity: 0; translate: var(--fx) var(--fy); scale: 0.5; }
+.reveal .a-hero.is-in .art-pill--back { transition-delay: 0.4s; }
+.reveal .a-hero.is-in .art-icon--figma { transition-delay: 0.8s; }
+.reveal .a-hero.is-in .art-icon--play { transition-delay: 0.92s; }
+.reveal .a-hero.is-in .art-icon--claude { transition-delay: 1.04s; }
+.reveal .a-hero.is-in .art-icon--github { transition-delay: 1.16s; }
+@media (prefers-reduced-motion: reduce) { .art-icon__bob { animation: none; } }
+
+.a-hero__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.a-hero__lead,
+.a-hero__more {
+  width: min(588px, 100%);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.3);
+}
+.a-hero__hey { display: block; margin-bottom: 1.04em; } /* a blank line under "Hey!" */
+.a-hero__who { color: rgba(0, 0, 0, 0.9); }
+
+.a-hero__contact {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1.5px solid #f0f0f0;
+  font-size: 16px;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.a-hero__contact h2 { font: inherit; font-weight: 600; color: rgba(0, 0, 0, 0.9); }
+.a-hero__contact ul { display: flex; gap: 12px; list-style: none; font-weight: 500; }
+.a-hero__contact a { color: rgba(0, 0, 0, 0.3); text-decoration: none; transition: color 0.15s ease; }
+.a-hero__contact a:hover,
+.a-hero__contact a:focus-visible { color: rgba(0, 0, 0, 0.9); }
+
+/* ---------- Pillars (981:3444): a dark card, the words on the left, the sky and its circles on the right ---------- */
+
+.a-pillars {
+  display: flex;
+  align-items: stretch;
+  min-height: 409.6px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.9);
+  overflow: clip;
+}
+.a-pillars__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 32px 76px 32px 24px; /* 60 + 16 on the right */
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.a-pillars__text h2 { font-size: 22px; font-weight: 600; color: rgba(255, 255, 255, 0.9); }
+.a-pillars__text p { font-size: 16px; font-weight: 500; color: rgba(255, 255, 255, 0.6); }
+.a-pillars__art {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  width: 474px;
+  border-radius: 16px;
+  background: url("assets/sky.jpg") center / cover no-repeat;
+  box-shadow: -4px 4px 40px rgba(255, 255, 255, 0.12);
+}
+.a-pillars__row { display: flex; justify-content: center; gap: 19.2px; padding: 32px 19.2px 0; }
+.a-pillars__row + .a-pillars__row { padding: 0 19.2px 32px; }
+
+/* the circles are 172.8px here (the old ones were 180px), and so is their type */
+.about-v2 .flip { width: 172.8px; height: 172.8px; }
+.about-v2 .flip__face { font-size: 15.36px; } /* (the faces set their own size, so it goes here) */
+.about-v2 .flip__hint { width: 132.86px; top: calc(50% - 8.83px); }
+.about-v2 .flip__num { top: 139.8px; }
+.about-v2 .flip__text {
+  width: calc(var(--w, 138.4px) * 0.96);
+  top: calc(50% + var(--dy, -25px) * 0.96);
+}
+
+/* ---------- Section headings with a line under them (981:3484, 981:3491) ---------- */
+
+.a-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 15px;
+  border-bottom: 1.5px solid #f0f0f0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.a-head__title { font: inherit; color: rgba(0, 0, 0, 0.9); }
+.a-head__title--wide { max-width: 594px; }
+.a-head__side { flex: none; text-align: right; color: rgba(0, 0, 0, 0.3); }
+
+/* the journey list and the photos start 40px under the line, flush with the column edges */
+.about-v2 .journey { padding: 39.5px 0 0; }
+.about-v2 .job { padding: 0; }
+.about-v2 .life { padding-top: 39.5px; }
+.about-v2 .life__grid { border-radius: 16px; overflow: hidden; }
+
+/* the entrance: the intro and the pillars card slide up whole (the art spills out of the intro's
+   box, so it can't be cropped), the other sections rise through their lower edge as before */
+.reveal .home.about-v2 .more :is(.a-hero, .a-pillars, .a-cta) > * { translate: 0 0 !important; transition: none !important; }
+.reveal .home.about-v2 .more :is(.a-hero, .a-pillars, .a-cta) {
+  translate: 0 0;
+  overflow: visible;
+  transition: translate 1.6s cubic-bezier(0.3, 1.12, 0.5, 1), opacity 0.5s ease;
+}
+.reveal .home.about-v2 .more :is(.a-hero, .a-pillars, .a-cta):not(.is-in) { translate: 0 80px; opacity: 0; }
+.reveal .home.about-v2 .more :is(.a-pillars, .a-cta) { overflow: clip; }
+
+/* ---------- Last section (1018:11578): a grey card with a line and the Contact me button ---------- */
+
+.a-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 24px;
+  border-radius: 16px;
+  background: #f7f7f7; /* 3% black on white */
+}
+.a-cta__text {
+  width: min(588px, 100%);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Smaller windows ---------- */
+
+@media (max-width: 1100px) {
+  /* room on the left for the apps that spill out of the pill */
+  .a-hero__art { margin-left: 142px; }
+}
+@media (max-width: 860px) {
+  .a-hero { flex-direction: column; gap: 40px; }
+  .a-pillars { flex-direction: column; }
+  .a-pillars__text { padding: 32px 24px 8px; }
+  .a-pillars__art { width: 100%; }
+}
+@media (max-width: 640px) {
+  .about-v2 .landing { padding-top: 100px; }
+  .a-hero__lead, .a-hero__more { font-size: 20px; }
+  .a-head { flex-direction: column; align-items: flex-start; font-size: 20px; }
+  .a-head__side { text-align: left; }
+  .a-hero__contact { flex-direction: column; }
+  .a-cta { flex-direction: column; align-items: flex-start; }
+  .a-cta__text { font-size: 20px; }
+  .about-v2 .job { flex-wrap: wrap; }
+}

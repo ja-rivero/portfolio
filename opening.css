@@ -204,6 +204,27 @@ html:not(.is-landed) body { overflow: hidden; }
 }
 .is-landed .scrim { opacity: 1; }
 
+/* Page to page: the browser cross-fades the old page into the new one (cross-document view
+   transitions) while the top scrim stays exactly where it is. It has its own transition name, so it
+   isn't part of the fading page, and it is on screen from the first frame of every page so the
+   two copies are identical. Browsers without view transitions just load the next page as usual */
+@view-transition { navigation: auto; }
+.scrim {
+  view-transition-name: scrim;
+  opacity: 1;
+  transition: none;
+}
+::view-transition-group(scrim) { animation-duration: 0s; }
+::view-transition-old(scrim) { display: none; }
+::view-transition-new(scrim) { animation: none; opacity: 1; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root) { animation: none; }
+  ::view-transition-old(root) { display: none; }
+  ::view-transition-new(root) { animation: none; }
+}
+
 /* Plane mark (Figma "favicon"): the coral plane cut-out tinted #399ab7 (Color blend),
    clipped to a square. Sized by font-size: 1em = the square (29.232px in the nav) */
 .plane-mark {

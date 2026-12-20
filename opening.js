@@ -47,6 +47,21 @@
   const slot = document.getElementById('slot');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // The new home page (home-v2) has no sky scene: it just lands once the fonts are in, and
+  // reveal.js plays the entrance from there
+  if (!slot) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    scrollTo(0, 0);
+    const toWork = location.hash === '#work';
+    if (toWork) history.replaceState(null, '', location.pathname + location.search);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      root.classList.remove('is-booting');
+      root.classList.add('is-landed');
+      if (toWork) setTimeout(() => window.scrollToWork && window.scrollToWork(), 900);
+    });
+    return;
+  }
+
   function loadImage(src) {
     const img = new Image();
     img.src = src;

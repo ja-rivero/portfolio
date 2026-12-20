@@ -1,0 +1,126 @@
+/* Docusign case study, new layout (Figma "docusign study main" 913:20262). Loads after case-v2.css and
+   builds on it: the buttons, the title block, the section titles and the 60px rhythm come from there.
+   This file adds the section headings with a line under them, the two projects, the NDA card, the
+   mentor cards and the thank-you portraits. */
+
+.docusign-v2 { --nav-w: 249.2px; } /* "Jordan Rivero ▸ Docusign" */
+
+/* ---------- Sections that start with a heading and a line (1000:4945, 1000:4952) ---------- */
+
+.d-block { display: flex; flex-direction: column; gap: 40px; }
+.d-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid #f0f0f0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.d-head__title { font: inherit; color: rgba(0, 0, 0, 0.9); white-space: nowrap; }
+.d-head__side { width: 382px; max-width: 100%; text-align: right; color: rgba(0, 0, 0, 0.3); }
+
+/* ---------- Projects (913:20316, 954:4214) ---------- */
+
+.d-project { display: flex; flex-direction: column; gap: 16px; }
+.d-project__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.d-project__title { font: inherit; width: 286px; max-width: 100%; color: rgba(0, 0, 0, 0.9); }
+/* Project 1: the whole block (title row and recording) is the link, like a case study on the home page */
+.d-project__link { display: flex; flex-direction: column; gap: 16px; color: inherit; text-decoration: none; border-radius: 16px; }
+.d-project__link:focus-visible { outline: 2px solid rgba(0, 0, 0, 0.3); outline-offset: 4px; }
+.d-project__label { color: rgba(0, 0, 0, 0.3); white-space: nowrap; }
+
+/* the recordings play muted and looping while on screen (reveal.js). Project 1 links to its page and
+   grows a little inside its frame on hover; Project 2 is under NDA, so it is blurred (10px) */
+.d-link { display: block; border-radius: 16px; overflow: hidden; line-height: 0; }
+.d-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 930 / 695;
+  object-fit: cover;
+  background: #fff;
+  transition: scale 0.4s cubic-bezier(0.3, 0, 0.4, 1), filter 0.3s cubic-bezier(0.3, 0, 0.4, 1);
+}
+.d-project__link:hover .d-video,
+.d-project__link:focus-visible .d-video { scale: 1.06; filter: brightness(0.92); }
+.d-blur { border-radius: 16px; overflow: hidden; line-height: 0; aspect-ratio: 930 / 635; background: #fff; }
+.d-blur .d-video { aspect-ratio: 930 / 635; object-fit: contain; filter: blur(10px); }
+
+/* ---------- NDA card (1000:4868) ---------- */
+
+.d-nda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 24px;
+  border-radius: 16px;
+  background: #f7f7f7; /* 3% black on white */
+}
+.d-nda__text {
+  width: min(588px, 100%);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Takeaways ---------- */
+
+.d-takeaways { gap: 0; }
+
+/* ---------- Mentors (913:21208) ---------- */
+
+.d-mentors { display: flex; gap: 16px; }
+.d-mentor {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 40px 24px 24px;
+  border-radius: 16px;
+  background: #f7f7f7;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.d-mentor blockquote { color: rgba(0, 0, 0, 0.3); }
+.d-mentor figcaption { display: flex; align-items: center; gap: 8px; color: rgba(0, 0, 0, 0.3); }
+.d-mentor img { display: block; flex: none; width: 62.2px; height: 62.4px; }
+.d-mentor figcaption span { display: flex; flex-direction: column; gap: 2px; }
+.d-mentor b { font-weight: 500; color: rgba(0, 0, 0, 0.9); }
+
+/* ---------- Thanks (913:21306) ---------- */
+
+.d-thanks__body { display: flex; flex-direction: column; }
+/* the portraits' picture has 46px of empty room above them (the tall one pokes up); crop it */
+.d-thanks__people { height: 146.1px; overflow: hidden; line-height: 0; }
+.d-thanks__people img { display: block; width: 100%; height: auto; margin-top: -46.4px; }
+
+@media (max-width: 860px) {
+  .d-mentors { flex-direction: column; }
+}
+@media (max-width: 640px) {
+  .d-head { flex-direction: column; align-items: flex-start; font-size: 20px; }
+  .d-head__side { text-align: left; }
+  .d-project__head,
+  .d-nda__text { font-size: 20px; }
+  .d-nda { flex-direction: column; align-items: flex-start; }
+}

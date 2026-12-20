@@ -61,7 +61,7 @@
   };
   document.querySelectorAll('a[href="index.html#work"]').forEach((a) => {
     a.addEventListener('click', (e) => {
-      if (!document.getElementById('slot')) return; // not the home page: follow the link
+      if (!document.querySelector('.works__head')) return; // not the home page: follow the link
       e.preventDefault();
       setNav(false);
       window.scrollToWork();

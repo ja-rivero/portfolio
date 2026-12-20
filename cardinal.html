@@ -11,27 +11,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="opening.css">
   <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="cardinal.css">
+  <link rel="stylesheet" href="home-v2.css">
+  <link rel="stylesheet" href="nav-open.css">
+  <link rel="stylesheet" href="case-v2.css">
   <!-- Scroll reveals: set their hidden starting state before the first paint, so the page
        never flashes fully drawn before reveal.js takes over -->
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal');</script>
+  <!-- A reload (or coming back to the page) always starts at the top, before the entrance has played -->
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0); addEventListener('pageshow', function (e) { if (e.persisted) scrollTo(0, 0); });</script>
   <!-- Arrived from a link in the open nav: show the nav open from the first paint (site.js
        then collapses it), so it never blinks closed-open-closed while the page loads -->
   <script>try { if (sessionStorage.getItem('nav-was-open')) document.documentElement.classList.add('nav-carry'); } catch (e) {}</script>
 </head>
-<body class="home case-page">
+<body class="home case-page home-v2 case-v2 nav-open">
   <!-- Cardinal case study (Figma 905:19151) -->
   <div class="page" id="top">
-    <!-- Nav (Figma 618:19697 collapsed / 618:19668 open): opens on hover, focus or tap -->
+    <!-- Nav (Figma 1018:11587): "Jordan Rivero" (home), a caret, and this page -->
     <nav class="nav" id="nav" aria-label="Primary">
-      <!-- Both go home; on the home page they reload it to play the entrance again -->
-      <a class="nav__home" href="index.html" aria-label="Home: play the intro"><span class="plane-mark nav__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span></a>
+      <span class="nav__dots" aria-hidden="true"></span>
+      <a class="nav__home" href="index.html" aria-label="Home"><span class="plane-mark nav__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span></a>
       <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <img src="assets/chevron-right-small-white.svg" alt="" width="24" height="24">
       </button>
       <span class="nav__links" id="nav-links">
-        <a class="nav__link" href="index.html#work" aria-current="page">Work</a>
-        <a class="nav__link" href="about.html">About</a>
+        <a class="nav__link nav__link--brand" href="index.html"><span class="nav__avatar" aria-hidden="true"></span>Jordan Rivero</a>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <a class="nav__link" href="cardinal.html" aria-current="page">Cardinal</a>
       </span>
     </nav>
 
@@ -39,186 +44,124 @@
     <div class="scrim" aria-hidden="true"></div>
 
     <main class="landing">
-      <hr class="rule rule--top">
       <article class="more">
 
-        <!-- Go back (Figma 905:19337) -->
-        <div class="case-bar" data-reveal>
-          <a class="case-step" href="index.html#work"><img src="assets/cardinal/new/triangle-back.svg" width="24" height="24" alt="">Go back</a>
-        </div>
-
-        <hr class="rule">
-
-        <!-- Title (Figma 905:19349) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h1 class="case-head__title">Designed brand book for a Series A YC start-up, scaling a paper concept to help customers make better sales decisions.</h1>
-            <p>Cardinal (YC 2026) · Designer · 1 week contract project</p>
-          </div>
-        </header>
-
-        <hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/hero.jpg" width="930" height="308" alt="A torn paper card reading “Find better outbound. Get better sales.” on teal paper, with a hand holding a magnifying glass">
+        <!-- Back home, the title and the first picture (Figma 905:19349) -->
+        <section class="c-top" data-reveal>
+          <div class="c-btnrow"><a class="c-btn c-btn--back" href="index.html#work"><i class="c-btn__go" aria-hidden="true"></i><span>Back home</span></a></div>
+          <header class="c-title">
+            <h1 class="c-title__text">Designed brand book for a Series A YC start-up, scaling a paper concept to help customers make better sales decisions.</h1>
+            <p class="c-title__meta">Cardinal (YC 2026) · Designer · 1 Week Contract Project</p>
+          </header>
+          <img class="c-shot" src="assets/cardinal/new/hero.jpg" width="930" height="308" alt="A torn paper card reading “Find better outbound. Get better sales.” on teal paper, with a hand holding a magnifying glass">
         </section>
 
-        <hr class="rule">
-
-        <!-- Context (Figma 906:19410) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h2 class="case-head__title" id="context-title">Context</h2>
+        <section class="c-sec" aria-labelledby="context-title" data-reveal>
+          <h2 class="c-sec__title" id="context-title">Context</h2>
+          <div class="c-sec__text">
             <p>Cardinal is an AI revenue platform built for sales and go-to-market teams, straight out of Y-Combinator. Founded by two-time YC founders, Cardinal was looking a fresh brand book to hand-off to partners and design clients.</p>
             <p>I touched on public-facing assets (ex. LinkedIn posts, billboards, posters), but also website tokens like typography, padding, color palette, and iconography.</p>
           </div>
-        </header>
-
-        <hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/context.jpg" width="930" height="406" alt="A search bar reading “Find me the best leads” on a gridded paper background">
+          <div class="c-shots">
+          <img class="c-shot" src="assets/cardinal/new/context.jpg" width="930" height="406" alt="A search bar reading “Find me the best leads” on a gridded paper background">
+          </div>
         </section>
 
-        <hr class="rule">
-
-        <!-- Posters (Figma 907:19430) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h2 class="case-head__title" id="posters-title">Posters</h2>
+        <section class="c-sec" aria-labelledby="posters-title" data-reveal>
+          <h2 class="c-sec__title" id="posters-title">Posters</h2>
+          <div class="c-sec__text">
             <p>Staying true to Cardinal’s torn paper/mache concept, I found ways to weave language into visual abstraction. Large shapes and focal points help onlookers read for our central message.</p>
           </div>
-        </header>
-
-        <hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/poster-1.jpg" width="930" height="523" loading="lazy" alt="Poster: “Point your sales in the right direction.” in a square framed by four halftone circles">
+          <div class="c-shots">
+          <img class="c-shot" src="assets/cardinal/new/poster-1.jpg?v=2" width="930" height="523" loading="lazy" alt="Poster: “Point your sales in the right direction.” in a square framed by four halftone circles">
+          <img class="c-shot" src="assets/cardinal/new/poster-2.jpg" width="930" height="491" loading="lazy" alt="Poster: “Take your outbound to new heights.” under diagonal paper stripes">
+          <img class="c-shot" src="assets/cardinal/new/poster-3.jpg?v=2" width="930" height="560" loading="lazy" alt="Poster: “Design how you sell.” on torn paper, with a hand placing a coin">
+          </div>
         </section>
 
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/poster-2.jpg" width="930" height="491" loading="lazy" alt="Poster: “Take your outbound to new heights.” under diagonal paper stripes">
-        </section>
-
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/poster-3.jpg" width="930" height="560" loading="lazy" alt="Poster: “Design how you sell.” on torn paper, with a hand placing a coin">
-        </section>
-
-        <hr class="rule">
-
-        <!-- Design context (Figma 910:19485) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h2 class="case-head__title" id="tokens-title">Design context</h2>
+        <section class="c-sec" aria-labelledby="tokens-title" data-reveal>
+          <h2 class="c-sec__title" id="tokens-title">Design context</h2>
+          <div class="c-sec__text">
             <p>To help develop new design tokens for our website, I tested different (and more affordable) typography and color options. Our team ended up preferring this blue wash, given its soothing hue and readability.</p>
           </div>
-        </header>
-
-        <hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/colors.png" width="930" height="652" loading="lazy" alt="Colour palette: Medium Brown-Grey, Turquoise, Midnight Black, Light Grey, Teal and Halftone Teal">
-        </section>
-
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/type.png" width="930" height="599" loading="lazy" alt="Type scale pairing Sentient Variable with Gen Sans, headings 1 to 6 from 60px down to 14px">
-        </section>
-
-        <hr class="rule">
-
-        <!-- Product and web assets (Figma 910:19620) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h2 class="case-head__title" id="product-title">Product and web assets</h2>
-            <p>These are replicable visuals to show impactful processes for users. I selected modals that could potentially tell a story about our product: <u>finding leads on customers and businesses.</u></p>
+          <div class="c-shots">
+          <img class="c-shot" src="assets/cardinal/new/colors.png?v=2" width="930" height="652" loading="lazy" alt="Colour palette: Medium Brown-Grey, Turquoise, Midnight Black, Light Grey, Teal and Halftone Teal">
+          <img class="c-shot" src="assets/cardinal/new/type.png" width="930" height="599" loading="lazy" alt="Type scale pairing Sentient Variable with Gen Sans, headings 1 to 6 from 60px down to 14px">
           </div>
-        </header>
-
-        <hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/product-1.jpg" width="930" height="537" loading="lazy" alt="A campaign flow: a contact card leading to a “Send LinkedIn message” step, on dark paper">
         </section>
 
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/product-2.jpg" width="930" height="688" loading="lazy" alt="Three stacked lead lists: Head of Growth, Series A AEs in SF, and Recruiters at Series D">
-        </section>
-
-        <hr class="rule">
-
-        <!-- Iconography/logo (Figma 910:19986) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body" style="max-width: 519px">
-            <h2 class="case-head__title" id="logo-title">Iconography/logo</h2>
-            <p>I reimagined logo display and isolation — mainly focusing on geometric lines and paper-textured ridges while editing.</p>
+        <section class="c-sec" aria-labelledby="product-title" data-reveal>
+          <h2 class="c-sec__title" id="product-title">Product and web assets</h2>
+          <div class="c-sec__text">
+            <p>These are replicable visuals to show impactful processes for users. I selected modals that could potentially tell a story about our product: finding leads on customers and businesses.</p>
           </div>
-        </header>
-
-        <hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/logo-1.jpg" width="930" height="472" loading="lazy" alt="The cardinal mark, white on black paper">
-        </section>
-
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/logo-2.jpg" width="930" height="539" loading="lazy" alt="The cardinal mark rising over a white hill on a dark grid, with the Cardinal wordmark">
-        </section>
-
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img " src="assets/cardinal/new/logo-3.jpg" width="930" height="449" loading="lazy" alt="The Cardinal logo and wordmark on white paper">
-        </section>
-
-        <hr class="rule">
-
-        <!-- Takeaways (Figma 910:20237) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h2 class="case-head__title" id="takeaways-title">Value points and takeaways</h2>
-            <p>Really just start building ANYTHING. Creative blocks are not permanent and completely recoverable. Don’t sit around waiting too long and start chasing something. [1]</p>
-            <p>Don’t hesitate to show your work, even if it isn’t “your best”. Quality can be subjective and you never know what others will think. [2]</p>
+          <div class="c-shots">
+          <img class="c-shot" src="assets/cardinal/new/product-1.jpg" width="930" height="537" loading="lazy" alt="A campaign flow: a contact card leading to a “Send LinkedIn message” step, on dark paper">
+          <img class="c-shot" src="assets/cardinal/new/product-2.jpg?v=2" width="930" height="688" loading="lazy" alt="Three stacked lead lists: Head of Growth, Series A AEs in SF, and Recruiters at Series D">
           </div>
-        </header>
+        </section>
 
-        <hr class="rule">
+        <section class="c-sec" aria-labelledby="logo-title" data-reveal>
+          <h2 class="c-sec__title" id="logo-title">Iconography/logo</h2>
+          <div class="c-sec__text">
+            <p>I reimagined logo display and isolation, mainly focusing on geometric lines and paper-textured ridges while editing.</p>
+          </div>
+          <div class="c-shots">
+          <img class="c-shot" src="assets/cardinal/new/logo-1.jpg" width="930" height="472" loading="lazy" alt="The cardinal mark, white on black paper">
+          <img class="c-shot" src="assets/cardinal/new/logo-2.jpg" width="930" height="539" loading="lazy" alt="The cardinal mark rising over a white hill on a dark grid, with the Cardinal wordmark">
+          <img class="c-shot" src="assets/cardinal/new/logo-3.jpg" width="930" height="449" loading="lazy" alt="The Cardinal logo and wordmark on white paper">
+          </div>
+        </section>
 
-        <!-- Return to top (Figma 910:20252) -->
-        <div class="case-bar" data-reveal>
-          <a class="case-step" href="#top" id="scroll-up"><img src="assets/cardinal/new/triangle-top.svg" width="24" height="24" alt="">Return to top</a>
-        </div>
-
-        <hr class="rule">
+        <!-- Takeaways and back to the top (Figma 910:20237) -->
+        <section class="c-end" aria-labelledby="takeaways-title" data-reveal>
+          <div class="c-end__text">
+            <h2 class="c-sec__title" id="takeaways-title">Value points and takeaways</h2>
+            <div class="c-sec__text">
+              <p>Really just start building ANYTHING. Creative blocks are not permanent and completely recoverable. Don’t sit around waiting too long and start chasing something. [1]</p>
+              <p>Don’t hesitate to show your work, even if it isn’t “your best”. Quality can be subjective and you never know what others will think. [2]</p>
+            </div>
+          </div>
+          <div class="c-btnrow"><a class="c-btn c-btn--top" href="#top" id="scroll-up"><i class="c-btn__go" aria-hidden="true"></i><span>Return to top</span></a></div>
+        </section>
 
       </article>
     </main>
 
-    <!-- Footer (Figma 877:8851): sky with the sign-off card -->
     <footer class="footer">
+      <!-- Footer (Figma 1005:10433): the sign-off card on the sky -->
       <div class="framed framed--light footer__frame" data-reveal>
         <div class="footer__card">
           <div class="footer__sign">
-            <span class="plane-mark footer__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span>
-            <p class="footer__thanks" data-pop>Thanks for stopping by!</p>
-            <p class="footer__later" data-pop>Until next time, or when I merge something new...</p>
+            <div class="footer__icons" aria-hidden="true">
+              <span class="ficon ficon--github"><img src="assets/hero/github.svg" width="33.9" height="33.9" alt=""></span>
+              <span class="ficon ficon--claude"><img src="assets/hero/claude.svg" width="48.04" height="48.06" alt=""></span>
+              <span class="ficon ficon--play"><span class="ficon__tile"><span class="vtile"><img src="assets/hero/play-glyph.svg" width="32.3" height="28.09" alt=""><i class="vtile__shine vtile__shine--1"></i><i class="vtile__shine vtile__shine--2"></i></span></span></span>
+              <span class="ficon ficon--figma"><img src="assets/hero/figma.svg" width="26.84" height="39.55" alt=""></span>
+            </div>
+            <div class="footer__words">
+              <p class="footer__thanks">Thanks for stopping by!</p>
+              <p class="footer__later">Until next time, or when I merge something new...</p>
+            </div>
           </div>
           <nav class="footer__links" aria-label="Footer">
-            <div class="footer__group" data-pop>
-              <h2 class="footer__label">Contact</h2>
-              <ul class="footer__list">
-                <li><a href="https://www.linkedin.com/in/jordanarivero" target="_blank" rel="noopener">LinkedIn</a></li>
-                <li><a href="mailto:jarivero004@gmail.com">Email</a></li>
-              </ul>
-            </div>
-            <div class="footer__group" data-pop>
+            <div class="footer__group footer__group--pages">
               <h2 class="footer__label">Pages</h2>
               <ul class="footer__list">
                 <li><a href="index.html#work">Work</a></li>
                 <li><a href="about.html">About</a></li>
               </ul>
             </div>
+            <div class="footer__group footer__group--contact">
+              <h2 class="footer__label">Contact</h2>
+              <ul class="footer__list">
+                <li><a href="https://www.linkedin.com/in/jordanarivero" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="mailto:jarivero004@gmail.com">Email</a></li>
+              </ul>
+            </div>
           </nav>
         </div>
       </div>
-      <span class="footer__plane" aria-hidden="true"></span>
     </footer>
   </div>
 

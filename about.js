@@ -1,6 +1,11 @@
 (() => {
   const root = document.documentElement;
 
+  // Always start at the top, including on a reload (and when the browser restores a page from its
+  // back / forward cache)
+  addEventListener('pageshow', (e) => { if (e.persisted) scrollTo(0, 0); });
+  addEventListener('load', () => { if (!window.glideTo) scrollTo(0, 0); });
+
   // The page lands once the fonts are in: that starts the entrance (the grid lines draw, then
   // each section's content rises through its bottom line; reveal.js and home.css)
   (document.fonts ? document.fonts.ready : Promise.resolve())
@@ -9,7 +14,7 @@
   // Arriving on about.html#ai (the head script took the hash off so the browser wouldn't jump):
   // once the entrance has played, glide down so the AI section sits in the middle of the window.
   // With reduced motion it just goes there
-  if (window.glideTo) {
+  if (window.glideTo && document.getElementById(window.glideTo)) {
     const target = document.getElementById(window.glideTo);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const go = () => {

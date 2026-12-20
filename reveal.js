@@ -45,7 +45,8 @@
     addEventListener('resize', setRise);
   }
 
-  const LINES_MS = 800;   // home: the grid lines draw first; the content starts after
+  // home: the grid lines draw first and the content starts after (the new home has no lines: it starts at once)
+  const LINES_MS = document.body.classList.contains('home-v2') ? 150 : 800;
   const LETTER_MS = 14;    // typing pace
   const POP_MS = 120;      // pause after something appears whole, before the next piece
   const FRAME_LEAD = 450;  // a framed block's text starts this far into its frame opening

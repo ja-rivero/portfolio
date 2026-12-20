@@ -11,29 +11,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="opening.css">
   <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="cardinal.css">
-  <link rel="stylesheet" href="docusign.css">
+  <link rel="stylesheet" href="home-v2.css">
+  <link rel="stylesheet" href="nav-open.css">
+  <link rel="stylesheet" href="case-v2.css">
+  <link rel="stylesheet" href="docusign-v2.css">
   <link rel="stylesheet" href="docusign-core.css">
+  <link rel="stylesheet" href="core-v2.css">
   <!-- Scroll reveals: set their hidden starting state before the first paint, so the page
        never flashes fully drawn before reveal.js takes over -->
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal');</script>
+  <!-- A reload (or coming back to the page) always starts at the top, before the entrance has played -->
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0); addEventListener('pageshow', function (e) { if (e.persisted) scrollTo(0, 0); });</script>
   <!-- Arrived from a link in the open nav: show the nav open from the first paint (site.js
        then collapses it), so it never blinks closed-open-closed while the page loads -->
   <script>try { if (sessionStorage.getItem('nav-was-open')) document.documentElement.classList.add('nav-carry'); } catch (e) {}</script>
 </head>
-<body class="home case-page docusign-page docusign-core-page">
+<body class="home case-page home-v2 case-v2 nav-open docusign-v2 core-v2">
   <!-- Docusign project 1 (Figma 921:21371) -->
   <div class="page" id="top">
-    <!-- Nav (Figma 618:19697 collapsed / 618:19668 open): opens on hover, focus or tap -->
+    <!-- Nav (Figma 1020:11659): "Jordan Rivero" (home), a caret, and the section you are in -->
     <nav class="nav" id="nav" aria-label="Primary">
-      <!-- Both go home; on the home page they reload it to play the entrance again -->
-      <a class="nav__home" href="index.html" aria-label="Home: play the intro"><span class="plane-mark nav__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span></a>
+      <span class="nav__dots" aria-hidden="true"></span>
+      <a class="nav__home" href="index.html" aria-label="Home"><span class="plane-mark nav__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span></a>
       <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <img src="assets/chevron-right-small-white.svg" alt="" width="24" height="24">
       </button>
       <span class="nav__links" id="nav-links">
-        <a class="nav__link" href="index.html#work" aria-current="page">Work</a>
-        <a class="nav__link" href="about.html">About</a>
+        <a class="nav__link nav__link--brand" href="index.html"><span class="nav__avatar" aria-hidden="true"></span>Jordan Rivero</a>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <a class="nav__link" href="docusign.html" aria-current="page">Docusign</a>
       </span>
     </nav>
 
@@ -41,50 +47,38 @@
     <div class="scrim" aria-hidden="true"></div>
 
     <main class="landing">
-      <hr class="rule rule--top">
       <article class="more">
 
-        <!-- Go back (Figma 921:21383) -->
-        <div class="case-bar" data-reveal>
-          <a class="case-step" href="docusign.html"><img src="assets/cardinal/new/triangle-back.svg" width="24" height="24" alt="">Go back</a>
-        </div>
+        <!-- Back, title, first picture, and the summary (Figma 1005:7889) -->
+        <section class="c-top" data-reveal>
+          <div class="c-btnrow"><a class="c-btn c-btn--back" href="docusign.html"><i class="c-btn__go" aria-hidden="true"></i><span>Back to Docusign</span></a></div>
+          <header class="k-title">
+            <h1 class="k-title__text">A brand new, core experience bridging contract editing and AI feedback.</h1>
+            <span class="k-title__label">Project 1</span>
+          </header>
+          <img class="c-shot" src="assets/docusign/core/hero.jpg" width="930" height="400" alt="Docusign’s document editor with the AI chat open beside a contract">
 
-        <hr class="rule">
-
-        <!-- Title (Figma 921:21389) -->
-        <header class="case-head case-head--row" data-reveal>
-          <h1 class="case-head__title">A brand new, core experience bridging contract editing and AI feedback.</h1>
-          <span class="case-head__label">Project 1</span>
-        </header>
-
-        <hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img" src="assets/docusign/core/hero.jpg" width="930" height="400" alt="Docusign’s document editor with the AI chat open beside a contract">
-        </section>
-
-        <hr class="rule">
-
-        <!-- Impact / Specifics / Role (Figma 925:22154) -->
-        <section class="core-facts" aria-label="Project summary" data-reveal>
-          <div class="core-facts__col">
-            <h2 class="case-head__title case-head__title--tight">Impact</h2>
-            <div class="core-facts__body">
-              <p>2 flows, 5+ feature redesigns, and visions in 8 weeks</p>
-              <p>Unmoderated testing with 8+ users</p>
-              <p>Sole visionary on priority vision</p>
+          <!-- Impact / Specifics / Role (Figma 1005:8438) -->
+          <div class="k-facts" aria-label="Project summary">
+            <div class="k-col">
+              <h2 class="k-col__title">Impact</h2>
+              <div class="k-col__body">
+                <p>2 flows, 5+ feature redesigns, and visions in 8 weeks</p>
+                <p>Unmoderated testing with 8+ users</p>
+                <p>Sole visionary on priority vision</p>
+              </div>
             </div>
-          </div>
-          <div class="core-facts__col">
-            <h2 class="case-head__title case-head__title--tight">Specifics</h2>
-            <div class="core-facts__body">
-              <p>I designed and prototyped Docusign’s AI-editing agent for template building, communicating both utility and value to users.</p>
+            <div class="k-col">
+              <h2 class="k-col__title">Specifics</h2>
+              <div class="k-col__body">
+                <p>I designed and prototyped Docusign’s AI-editing agent for template building, communicating both utility and value to users.</p>
+              </div>
             </div>
-          </div>
-          <div class="core-facts__col core-facts__col--role">
-            <h2 class="case-head__title case-head__title--tight">Role</h2>
-            <div class="core-facts__body">
-              <p>Product Design Intern (Jun-Sept 2026)</p>
-            </div>
+            <div class="k-col k-col--role">
+              <h2 class="k-col__title">Role</h2>
+              <div class="k-col__body">
+                <p>Product Design Intern (Jun-Sept 2026)</p>
+              </div>
             <!-- Tools (Figma 925:22204): they peek up from under the line, float slowly, and rise out fully on hover -->
             <div class="core-tools">
               <p class="core-tools__label">[Tools]</p>
@@ -96,54 +90,42 @@
               </ul>
               <span class="visually-hidden">Tools used on this project include Gemini, ChatGPT and Figma.</span>
             </div>
+            </div>
           </div>
         </section>
 
-        <hr class="rule">
-
-        <!-- Final flows (Figma 921:21402) -->
-        <header class="case-head case-head--row" data-reveal>
-          <h2 class="case-head__title">Final Flows</h2>
-          <span class="case-head__label">Upload, Redlining and Metrics Summary</span>
-        </header>
-
-        <hr class="rule">
-        <section class="case-shot" data-reveal>
-          <video class="case-shot__img case-shot__video" style="aspect-ratio: 930 / 696" src="assets/docusign/core/flow-1.mp4#t=0.001" width="930" height="696" muted loop playsinline preload="metadata" data-autoplay aria-label="Uploading a document and turning it into a template, step by step in Docusign’s upload modal"></video>
-        </section>
-
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
-        <section class="case-shot" data-reveal>
-          <video class="case-shot__img case-shot__video" style="aspect-ratio: 930 / 698" src="assets/docusign/core/flow-2.mp4#t=0.001" width="930" height="698" muted loop playsinline preload="none" data-autoplay aria-label="Redlining a contract and the summary of changes in Docusign’s document editor"></video>
-        </section>
-
-        <hr class="rule">
+        <!-- Final flows (Figma 1005:8512) -->
+        <div class="d-block" data-reveal>
+          <header class="d-head">
+            <h2 class="d-head__title">Final flows</h2>
+            <p class="d-head__side">Upload, Redlining and Metrics Summary</p>
+          </header>
+          <div class="c-shots">
+            <video class="k-video" style="aspect-ratio: 930 / 696" src="assets/docusign/core/flow-1.mp4#t=0.001" width="930" height="696" muted loop playsinline preload="metadata" data-autoplay aria-label="Uploading a document and turning it into a template, step by step in Docusign’s upload modal"></video>
+            <video class="k-video" style="aspect-ratio: 930 / 695" src="assets/docusign/core/flow-2.mp4#t=0.001" width="930" height="698" muted loop playsinline preload="none" data-autoplay aria-label="Redlining a contract and the summary of changes in Docusign’s document editor"></video>
+          </div>
+        </div>
 
         <!-- Our problem (Figma 927:22266) -->
-        <section class="core-problem" aria-labelledby="problem-title" data-reveal>
-          <div class="core-problem__text">
-            <h2 class="core-problem__title" id="problem-title">Our problem</h2>
-            <p>Templating contracts is <span class="core-problem__em">too manual.</span></p>
-            <p>Finding the right contracts, editing terms, and sourcing creates lengthy workflows.</p>
+        <section class="k-problem" aria-labelledby="problem-title" data-reveal>
+          <div class="k-problem__text">
+            <h2 class="k-problem__title" id="problem-title">Our problem</h2>
+            <div class="k-problem__body">
+              <p>Templating contracts is <span class="k-problem__em">too manual.</span></p>
+              <p>Finding the right contracts, editing terms, and sourcing creates lengthy workflows.</p>
+            </div>
           </div>
-          <div class="core-problem__art">
-            <img src="assets/docusign/core/table.png" width="491" height="166" loading="lazy" alt="A list of contracts to template, from MSA - Keranos_Nimbus.docx to MSA - Frostline Creamery.pdf, each with a Preview button">
-          </div>
+          <div class="k-problem__art"><img src="assets/docusign/core/table.png?v=2" width="491" height="166" loading="lazy" alt="A list of contracts to template, from MSA - Keranos_Nimbus.docx to MSA - Frostline Creamery.pdf, each with a Preview button"></div>
         </section>
 
-        <hr class="rule">
-
         <!-- Primary user models (Figma 927:22816) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h2 class="case-head__title case-head__title--tight">Accounting for primary user models</h2>
+        <section class="c-sec k-models" aria-labelledby="models-title" data-reveal>
+          <h2 class="c-sec__title" id="models-title">Accounting for primary user models</h2>
+          <div class="c-sec__text">
             <p>Most of our high-grossing users are large companies, but we still gain from independent entrepreneurs and small businesses. We have to address their varying product knowledge, legal knowledge, and workflow length.</p>
           </div>
-        </header>
-
-        <hr class="rule">
-        <!-- The bar visual (Figma 927:22439), rebuilt live: the bars grow once, when it's in view -->
-        <section class="case-shot case-shot--chart" data-reveal>
+          <!-- The bar visual (Figma 927:22439), rebuilt live: the bars grow once, when it's in view -->
+          <div class="k-chart">
           <div class="chart" role="img" aria-label="Bar chart: enterprise users sit well above small business users, with product familiarity and legal scope marked off to the side">
             <span class="chart__grid" aria-hidden="true"><i style="top: 25.0000%"></i><i style="top: 40.0000%"></i><i style="top: 55.0000%"></i><i style="top: 70.0000%"></i><i style="top: 85.0000%"></i><i style="top: 100.0000%"></i></span>
             <span class="chart__bar chart__bar--small" aria-hidden="true"></span>
@@ -153,108 +135,87 @@
             <span class="chart__note" aria-hidden="true"><span>product familiarity</span><span>legal scope</span></span>
             <i class="chart__shade" aria-hidden="true"></i>
           </div>
+        </div>
         </section>
 
-        <hr class="rule">
-
-        <!-- Solutions (Figma 927:22823) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h2 class="case-head__title case-head__title--tight">Solutions</h2>
-          </div>
-        </header>
-
-        <hr class="rule">
-
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h2 class="case-head__title case-head__title--tight">Communicating value in moments</h2>
-            <p>Value is defined by how much context we give to a user. For this new workflow, designing labels, visual indicators, and access markers was a must to help builders reach the finish line.</p>
-          </div>
-        </header>
-
-        <hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img" src="assets/docusign/core/solution-1.jpg?v=2" width="930" height="428" loading="lazy" alt="The AI chat explaining what it can do and sourcing its claims inside the editor">
-        </section>
-
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img" src="assets/docusign/core/solution-2.jpg?v=2" width="930" height="435" loading="lazy" alt="The AI chat showing its steps as a timeline while it edits the contract">
-        </section>
-
-        <hr class="rule">
-
-        <!-- Utility (Figma 927:23862) -->
-        <header class="case-head" data-reveal>
-          <div class="case-head__body">
-            <h2 class="case-head__title case-head__title--tight">Helping users automate and understand their process</h2>
-            <p>Now that we’ve communicated value, we need to deliver on utility (Is it actually usable and applicable?)</p>
-            <p>I focused on validating the agent’s claims, looking at subsequent actions and sourcing moments. This would allow contract builders to pick apart the right information and have a detailed recollection of the AI’s process.</p>
-          </div>
-        </header>
-
-        <hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img" src="assets/docusign/core/utility-1.jpg" width="930" height="520" loading="lazy" alt="A closer look at the AI agent’s sourcing and validation moments">
-        </section>
-
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
-        <section class="case-shot" data-reveal>
-          <img class="case-shot__img" src="assets/docusign/core/utility-2.jpg" width="930" height="588" loading="lazy" alt="The redlining flow: suggested edits with sources the builder can check">
-        </section>
-
-        <hr class="rule">
-
-        <!-- That's it for now (Figma 927:24614) -->
-        <section class="nda core-end" aria-label="More to come" data-reveal>
-          <div class="core-end__text">
-            <p class="core-end__title">That’s it for now!</p>
-            <p class="core-end__sub">Reach out to me if you want the full story, but the rest will be up soon.</p>
-          </div>
-          <a class="nda__button" href="mailto:jarivero004@gmail.com">Contact me</a>
-        </section>
-
-        <hr class="rule">
-
-        <!-- Return to top (Figma 921:21485) -->
-        <div class="case-bar" data-reveal>
-          <a class="case-step" href="#top" id="scroll-up"><img src="assets/cardinal/new/triangle-top.svg" width="24" height="24" alt="">Return to top</a>
+        <!-- Solutions (Figma 1005:8550) -->
+        <div class="d-block" data-reveal>
+          <header class="d-head">
+            <h2 class="d-head__title">Solutions</h2>
+            <p class="d-head__side">Final modals in detail</p>
+          </header>
+          <section class="c-sec" aria-labelledby="value-title">
+            <h2 class="c-sec__title" id="value-title">Communicating value in moments</h2>
+            <div class="c-sec__text">
+              <p>Value is defined by how much context we give to a user. For this new workflow, designing labels, visual indicators, and access markers was a must to help builders reach the finish line.</p>
+            </div>
+            <div class="c-shots">
+              <img class="c-shot" src="assets/docusign/core/solution-1.jpg?v=2" width="930" height="428" loading="lazy" alt="The AI chat explaining what it can do and sourcing its claims inside the editor">
+              <img class="c-shot" src="assets/docusign/core/solution-2.jpg?v=2" width="930" height="435" loading="lazy" alt="The AI chat showing its steps as a timeline while it edits the contract">
+            </div>
+          </section>
+          <section class="c-sec" aria-labelledby="utility-title">
+            <h2 class="c-sec__title" id="utility-title">Helping users automate and understand their process</h2>
+            <div class="c-sec__text">
+              <p>Now that we’ve communicated value, we need to deliver on utility (Is it actually usable and applicable?)</p>
+              <p>I focused on validating the agent’s claims, looking at subsequent actions and sourcing moments. This would allow contract builders to pick apart the right information and have a detailed recollection of the AI’s process.</p>
+            </div>
+            <div class="c-shots">
+              <img class="c-shot" src="assets/docusign/core/utility-1.jpg" width="930" height="520" loading="lazy" alt="A closer look at the AI agent’s sourcing and validation moments">
+              <img class="c-shot" src="assets/docusign/core/utility-2.jpg" width="930" height="588" loading="lazy" alt="The redlining flow: suggested edits with sources the builder can check">
+            </div>
+          </section>
         </div>
 
-        <hr class="rule">
+        <!-- That's it for now, and back to the top (Figma 1005:10426) -->
+        <section class="c-end k-end" aria-label="More to come" data-reveal>
+          <div class="k-end__card">
+            <div class="k-end__text">
+              <p class="k-end__title">That’s it for now!</p>
+              <p class="k-end__sub">Reach out to me if you want the full story, but the rest will be up soon.</p>
+            </div>
+            <a class="intro-card__button" href="mailto:jarivero004@gmail.com"><span>Contact me</span><span class="intro-card__end"><i class="intro-card__avatar" aria-hidden="true"></i><i class="intro-card__go" aria-hidden="true"></i></span></a>
+          </div>
+          <div class="c-btnrow"><a class="c-btn c-btn--top" href="#top" id="scroll-up"><i class="c-btn__go" aria-hidden="true"></i><span>Return to top</span></a></div>
+        </section>
 
       </article>
     </main>
 
-    <!-- Footer (Figma 877:8851): sky with the sign-off card -->
     <footer class="footer">
+      <!-- Footer (Figma 1005:10433): the sign-off card on the sky -->
       <div class="framed framed--light footer__frame" data-reveal>
         <div class="footer__card">
           <div class="footer__sign">
-            <span class="plane-mark footer__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span>
-            <p class="footer__thanks" data-pop>Thanks for stopping by!</p>
-            <p class="footer__later" data-pop>Until next time, or when I merge something new...</p>
+            <div class="footer__icons" aria-hidden="true">
+              <span class="ficon ficon--github"><img src="assets/hero/github.svg" width="33.9" height="33.9" alt=""></span>
+              <span class="ficon ficon--claude"><img src="assets/hero/claude.svg" width="48.04" height="48.06" alt=""></span>
+              <span class="ficon ficon--play"><span class="ficon__tile"><span class="vtile"><img src="assets/hero/play-glyph.svg" width="32.3" height="28.09" alt=""><i class="vtile__shine vtile__shine--1"></i><i class="vtile__shine vtile__shine--2"></i></span></span></span>
+              <span class="ficon ficon--figma"><img src="assets/hero/figma.svg" width="26.84" height="39.55" alt=""></span>
+            </div>
+            <div class="footer__words">
+              <p class="footer__thanks">Thanks for stopping by!</p>
+              <p class="footer__later">Until next time, or when I merge something new...</p>
+            </div>
           </div>
           <nav class="footer__links" aria-label="Footer">
-            <div class="footer__group" data-pop>
-              <h2 class="footer__label">Contact</h2>
-              <ul class="footer__list">
-                <li><a href="https://www.linkedin.com/in/jordanarivero" target="_blank" rel="noopener">LinkedIn</a></li>
-                <li><a href="mailto:jarivero004@gmail.com">Email</a></li>
-              </ul>
-            </div>
-            <div class="footer__group" data-pop>
+            <div class="footer__group footer__group--pages">
               <h2 class="footer__label">Pages</h2>
               <ul class="footer__list">
                 <li><a href="index.html#work">Work</a></li>
                 <li><a href="about.html">About</a></li>
               </ul>
             </div>
+            <div class="footer__group footer__group--contact">
+              <h2 class="footer__label">Contact</h2>
+              <ul class="footer__list">
+                <li><a href="https://www.linkedin.com/in/jordanarivero" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="mailto:jarivero004@gmail.com">Email</a></li>
+              </ul>
+            </div>
           </nav>
         </div>
       </div>
-      <span class="footer__plane" aria-hidden="true"></span>
     </footer>
   </div>
 

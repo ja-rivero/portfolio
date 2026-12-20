@@ -1,5 +1,5 @@
 (() => {
-  // "In the works!" (Figma 952:3360): a grey tag that follows the cursor while it's over
+  // "In the works" (Figma 1016:11557): a black tag with a white icon pill that follows the cursor while it's over
   // a case study that doesn't have its own page yet (a .work card with no .work__link, or
   // anything marked data-wip). Each
   // time it shows, its letters type in like the intro. Only for a mouse or trackpad: touch
@@ -11,9 +11,9 @@
   if (!cards.length) return;
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const TEXT = 'In the works!';
+  const TEXT = 'In the works';
   const LETTER_MS = 12;              // typing pace
-  const OFFSET = { x: 16, y: 18 };   // tag's top-left corner, down and right of the pointer
+  const OFFSET = { x: 8, y: 10 };    // tag top-left corner, down and right of the pointer
   const EASE = 0.28;                 // how quickly it catches up with the pointer each frame
 
   const tag = document.createElement('div');
@@ -22,6 +22,9 @@
   const text = document.createElement('span');
   text.className = 'wip-tag__text';
   tag.appendChild(text);
+  const go = document.createElement('span');   // the white 41 x 33 pill with the icon
+  go.className = 'wip-tag__go';
+  tag.appendChild(go);
   const letters = [...TEXT].map((ch) => {
     const s = document.createElement('span');
     s.className = 't';
@@ -31,8 +34,14 @@
   });
   // The pill hugs whatever has been typed so far (padding + typed text), so it grows as the
   // letters come in and shrinks as they backspace out; the CSS eases the width between
-  const PAD_X = 12;
-  const fit = () => { tag.style.width = `${text.offsetWidth + PAD_X * 2}px`; };
+  // black pill: 2px round the white icon pill (41 wide); once there are words, 16px before them
+  // and 8px between them and the icon pill
+  const ICON_W = 41, PAD = 2, LEAD = 16, GAP = 8;
+  const fit = () => {
+    const w = text.offsetWidth;
+    tag.classList.toggle('has-text', w > 0);
+    tag.style.width = `${PAD * 2 + ICON_W + (w ? LEAD - PAD + GAP + w : 0)}px`;
+  };
   document.body.appendChild(tag);
   fit();
 

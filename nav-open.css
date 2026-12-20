@@ -1,0 +1,52 @@
+/* The open nav on the inner pages (Figma 981:3381, 1018:11587): the sky avatar and "Jordan Rivero" (home),
+   a grey caret, then the page you are on. It is simply open (35.2px tall, 40px from the top): no dots,
+   no hover needed. Used with <body class="nav-open">; --nav-w sets the width, which follows the
+   name of the current page (226.2px for "About", 240.2px for "Cardinal") */
+
+.nav-open .nav,
+.nav-open .nav.is-open,
+.nav-carry .nav-open .nav { top: 57.6px; width: var(--nav-w, 226.2px); height: 35.2px; } /* hovering doesn't change it */
+.nav-open .nav .nav__dots,
+.nav-open .nav.is-open .nav__dots { opacity: 0; }
+.nav-open .nav .nav__links,
+.nav-open .nav.is-open .nav__links { opacity: 1; visibility: visible; transition: none; }
+.nav-open .nav .nav__toggle { display: none; }
+.nav-open .nav .nav__links { gap: 8px; }
+.nav-open .nav .nav__link { color: rgba(0, 0, 0, 0.3); }
+.nav-open .nav .nav__link--brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(0, 0, 0, 0.9);
+}
+.nav-open .nav .nav__link:hover,
+.nav-open .nav .nav__link:focus-visible { color: #000; }
+/* the small grey caret between the two links (981:3381) */
+.nav__sep {
+  position: relative;
+  flex: none;
+  width: 21px;
+  height: 17px;
+  border-radius: 999px;
+  overflow: clip;
+}
+.nav__sep::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 0.1px);
+  top: calc(50% - 0.13px);
+  width: 17px;
+  height: 17px;
+  translate: -50% -50%;
+  scale: -1 1; /* the asset points left; the design mirrors it */
+  background: url("assets/about/v2/nav-caret.svg") 0 0 / 100% 100% no-repeat;
+}
+.nav__avatar {
+  flex: none;
+  width: 19.2px;
+  height: 19.2px;
+  border-radius: 50%;
+  /* a 19.2px circle cut from the blue cell of the home page's sky (Figma 1018:11570) */
+  background: url("assets/about/v2/nav-avatar.png") -3.93px 0 / 104.9px 19.2px no-repeat;
+}
+

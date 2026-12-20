@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="opening.css">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="home-v2.css">
   <!-- Keep the intro hidden until opening.js has landed the page, and start at the top: a
        reload would otherwise flash it (and the old scroll position) for a frame first -->
   <script>document.documentElement.classList.add('is-booting'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
@@ -21,12 +22,13 @@
        then collapses it), so it never blinks closed-open-closed while the page loads -->
   <script>try { if (sessionStorage.getItem('nav-was-open')) document.documentElement.classList.add('nav-carry'); } catch (e) {}</script>
 </head>
-<body class="home">
+<body class="home home-v2">
   <!-- Landing (Figma 877:8016): intro + sky box, then the sections below -->
   <div class="page">
     <!-- Nav (Figma 618:19697 collapsed / 618:19668 open): opens on hover, focus or tap -->
     <nav class="nav" id="nav" aria-label="Primary">
       <!-- Both go home; on the home page they reload it to play the entrance again -->
+      <span class="nav__dots" aria-hidden="true"></span>
       <a class="nav__home" href="index.html" aria-label="Home: play the intro"><span class="plane-mark nav__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span></a>
       <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <img src="assets/chevron-right-small-white.svg" alt="" width="24" height="24">
@@ -41,72 +43,45 @@
     <div class="scrim" aria-hidden="true"></div>
 
     <main class="landing">
-      <hr class="rule rule--top">
       <div class="center">
-        <!-- Intro (Figma 878:17445): headline, where I've been, and availability -->
-        <header class="hero-intro" id="intro" data-reveal>
-          <!-- one block, so the headline and the previously / availability row rise as one -->
-          <div class="hero-intro__body">
-            <h1 class="hero-intro__title">Building at new levels of curiosity and ambition.</h1>
-            <div class="hero-intro__meta">
+        <!-- Hero (Figma 973:10774): the bowl of apps, the headline, and where I've been. tools.js
+             drops the four icons into the bowl, tips it out, and starts over -->
+        <header class="hero" id="intro">
+          <div class="hero__bowl" id="tools" role="img" aria-label="GitHub, Claude, Vercel and Figma icons dropping into a bowl">
+            <img class="hero__bowl-img" src="assets/hero/bowl.svg" width="225.74" height="112.87" alt="">
+            <span class="hicon hicon--github" data-at="53.36 51.96 2.29"><img src="assets/hero/github.svg" width="64.72" height="64.72" alt=""></span>
+            <span class="hicon hicon--claude" data-at="115.18 77.51 0"><img src="assets/hero/claude.svg" width="91.71" height="91.74" alt=""></span>
+            <span class="hicon hicon--play" data-at="174.21 41.96 -22.34"><span class="vtile"><img src="assets/hero/play-glyph.svg" width="32.3" height="28.09" alt=""><i class="vtile__shine vtile__shine--1"></i><i class="vtile__shine vtile__shine--2"></i></span></span>
+            <span class="hicon hicon--figma" data-at="107.28 17.57 9.88"><img src="assets/hero/figma.svg" width="45.09" height="66.45" alt=""></span>
+          </div>
+          <div class="hero__text" data-reveal>
+            <h1 class="hero__title">Overflowing the bowl with endless ambition and chase.</h1>
+            <div class="hero__meta">
               <p>Previously @Cardinal, Docusign, Framer</p>
               <p class="status"><i class="status__dot" aria-hidden="true"></i><span>Actively job searching</span></p>
             </div>
           </div>
         </header>
-        <hr class="rule rule--top">
-        <!-- The hero visual (Figma 878:17433, 930 x 508) -->
-        <div class="slot" id="slot" data-reveal>
-          <div class="frame" id="frame">
-            <div class="box" id="box">
-              <!-- Scene in Figma units; opening.js fits it to the box -->
-              <div class="scene" id="scene"></div>
-            </div>
-          </div>
-        </div>
+
+        <!-- Intro card (Figma 987:3761) -->
+        <section class="intro-card" aria-label="About me" data-reveal>
+          <p class="intro-card__text"><span class="intro-card__hey">Hey!</span><span class="intro-card__who">I’m Jordan</span>, a learning design engineer who craves tangibility + an innovative aesthetic.</p>
+          <a class="intro-card__button" href="about.html"><span>Learn more</span><span class="intro-card__end"><i class="intro-card__avatar" aria-hidden="true"></i><i class="intro-card__go" aria-hidden="true"></i></span></a>
+        </section>
       </div>
 
-      <!-- Below the hero (Figma 877:8016) -->
       <div class="more">
-        <hr class="rule">
-
-        <!-- Design engineer card (Figma 877:8074) -->
-        <section class="framed" aria-label="Design engineering" data-reveal>
-          <div class="card">
-            <div class="card__tools">
-              <!-- Bowl + tool icons (Figma 637:22101); tools.js drops them in and tips them out -->
-              <div class="tools" id="tools" role="img" aria-label="GitHub, Claude, Figma and a play icon dropping into a dashed bowl">
-                <img class="tools__bowl" src="assets/tools/bowl.svg" width="270" height="135" alt="">
-                <span class="tool tool--github" data-at="69.56 74.06 2.29"><span class="tool__tile"><img src="assets/tools/github.svg" width="28" height="28" alt=""></span></span>
-                <span class="tool tool--claude" data-at="130.1 83.6 27.72"><span class="tool__tile"><img src="assets/tools/claude.svg" width="72.212" height="72.24" alt=""></span></span>
-                <span class="tool tool--figma" data-at="105.77 19.14 55.81"><span class="tool__tile"><img src="assets/tools/figma.svg" width="19" height="28" alt=""></span></span>
-                <span class="tool tool--play" data-at="194.83 83.17 -22.34"><span class="tool__tile"><img src="assets/tools/play.svg" width="23.333" height="20" alt=""></span></span>
-              </div>
-            </div>
-            <div class="card__body">
-              <p class="card__text" data-pop>I am also a learning engineer turning static designs into something <span class="wavy">tangible</span>.</p>
-              <p class="card__meta" data-pop>Last commit on Nov. 4, 2026</p>
-            </div>
-          </div>
-        </section>
-
-        <hr class="rule">
-
         <!-- Work header (Figma 877:8115) -->
         <header class="works__head" data-reveal>
           <h2 class="works__title" id="works-title" data-type>Work</h2>
           <p class="works__lede" data-pop>Get a sense of how I work, my internship projects, and my artistic schemes.</p>
         </header>
 
-        <hr class="rule">
-
         <!-- Case studies (Figma 878:18012, 878:18016, 878:18558, 878:18578) -->
         <article class="work" data-reveal>
           <div class="work__head"><h3 class="work__title" data-type>Time-sensitive affirmations for friends.</h3><span class="work__client" data-pop>Wispr</span></div>
           <div class="framed"><div class="work__media"><img class="work__img" src="assets/work/wispr-wide.png" width="930" height="433" loading="lazy" alt="Wispr app screens: a jar to twist open for a note, and a grid of friends’ jars"></div></div>
         </article>
-
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
 
         <article class="work" data-reveal>
           <a class="work__link" href="cardinal.html">
@@ -115,8 +90,6 @@
           </a>
         </article>
 
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
-
         <article class="work" data-reveal>
           <a class="work__link" href="docusign.html">
             <div class="work__head"><h3 class="work__title" data-type>AI-powered template building experience.</h3><span class="work__client" data-pop>Docusign</span></div>
@@ -124,45 +97,48 @@
           </a>
         </article>
 
-        <hr class="rule"><div class="work-gap"></div><hr class="rule">
-
         <article class="work" data-reveal>
           <div class="work__head"><h3 class="work__title" data-type>Pre-buying experience for generating outfit combinations.</h3><span class="work__client" data-pop>Pinterest</span></div>
           <div class="framed"><div class="work__media"><img class="work__img" src="assets/work/pinterest-wide.jpg" width="930" height="433" loading="lazy" alt="Pinterest chat suggesting outfit pairings from three saved pins"></div></div>
         </article>
-
-        <hr class="rule">
       </div>
     </main>
 
     <!-- Footer (Figma 877:8851): sky with the sign-off card -->
     <footer class="footer">
+      <!-- Footer (Figma 1005:10433): the sign-off card on the sky -->
       <div class="framed framed--light footer__frame" data-reveal>
         <div class="footer__card">
           <div class="footer__sign">
-            <span class="plane-mark footer__icon" aria-hidden="true"><span class="plane-mark__plane"></span></span>
-            <p class="footer__thanks" data-pop>Thanks for stopping by!</p>
-            <p class="footer__later" data-pop>Until next time, or when I merge something new...</p>
+            <div class="footer__icons" aria-hidden="true">
+              <span class="ficon ficon--github"><img src="assets/hero/github.svg" width="33.9" height="33.9" alt=""></span>
+              <span class="ficon ficon--claude"><img src="assets/hero/claude.svg" width="48.04" height="48.06" alt=""></span>
+              <span class="ficon ficon--play"><span class="ficon__tile"><span class="vtile"><img src="assets/hero/play-glyph.svg" width="32.3" height="28.09" alt=""><i class="vtile__shine vtile__shine--1"></i><i class="vtile__shine vtile__shine--2"></i></span></span></span>
+              <span class="ficon ficon--figma"><img src="assets/hero/figma.svg" width="26.84" height="39.55" alt=""></span>
+            </div>
+            <div class="footer__words">
+              <p class="footer__thanks">Thanks for stopping by!</p>
+              <p class="footer__later">Until next time, or when I merge something new...</p>
+            </div>
           </div>
           <nav class="footer__links" aria-label="Footer">
-            <div class="footer__group" data-pop>
-              <h2 class="footer__label">Contact</h2>
-              <ul class="footer__list">
-                <li><a href="https://www.linkedin.com/in/jordanarivero" target="_blank" rel="noopener">LinkedIn</a></li>
-                <li><a href="mailto:jarivero004@gmail.com">Email</a></li>
-              </ul>
-            </div>
-            <div class="footer__group" data-pop>
+            <div class="footer__group footer__group--pages">
               <h2 class="footer__label">Pages</h2>
               <ul class="footer__list">
                 <li><a href="index.html#work">Work</a></li>
                 <li><a href="about.html">About</a></li>
               </ul>
             </div>
+            <div class="footer__group footer__group--contact">
+              <h2 class="footer__label">Contact</h2>
+              <ul class="footer__list">
+                <li><a href="https://www.linkedin.com/in/jordanarivero" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="mailto:jarivero004@gmail.com">Email</a></li>
+              </ul>
+            </div>
           </nav>
         </div>
       </div>
-      <span class="footer__plane" aria-hidden="true"></span>
     </footer>
   </div>
 

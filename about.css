@@ -258,7 +258,9 @@
 }
 .job__who { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .job__logo { display: block; flex: none; width: 51.6px; height: 51.59px; }
-.job:last-child .job__logo { height: 49.5px; }
+/* the tiles are exported from Figma at 4x with their soft shadow, which hangs ~2px below the 51.6px box */
+.job__logo--img { position: relative; }
+.job__logo--img img { display: block; width: 52px; height: auto; max-width: none; margin-left: -0.2px; }
 /* Cardinal's tile (878:18931): the 6%-black halo with the red tile in it */
 .job__logo--halo {
   position: relative;

@@ -1,0 +1,143 @@
+/* Case study pages, new layout (Figma "cardinal study" 905:19151). Loads after home-v2.css and
+   nav-open.css and only applies to <body class="… case-v2 nav-open">. A white page with no grid lines,
+   a 930px column with 60px between the sections, rounded 16px pictures stacked 16px apart, and the
+   open grey nav at the top. */
+
+.case-v2 { --nav-w: 240.2px; } /* "Jordan Rivero ▸ Cardinal" */
+
+.case-v2 .landing { padding: 111px 16px 112px; }
+.case-v2 .more {
+  width: min(930px, 100%);
+  margin-top: 0;
+  gap: 60px;
+  opacity: 1;
+  transition: none;
+}
+
+/* ---------- The grey pill buttons: Back home, Return to top (1016:11550, 1018:11632) ---------- */
+
+.c-btn {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  box-sizing: border-box;
+  height: 37px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.3);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: padding-left 0.3s cubic-bezier(0.3, 0, 0.4, 1);
+}
+.c-btn:focus-visible { outline: 2px solid rgba(0, 0, 0, 0.3); outline-offset: 3px; }
+
+/* Hover (1016:11542 back, 1018:11625 top): a black 41 x 33 pill with a caret slides in from the left,
+   2px from the edge, and the words move over to make room for it. Back home points left, Return to
+   top points up. Quick, with little ease on the tail, like the other hovers */
+.c-btn__go {
+  position: relative;
+  flex: none;
+  width: 0;
+  height: 33px;
+  margin-right: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.9);
+  overflow: clip;
+  opacity: 0;
+  transition: width 0.3s cubic-bezier(0.3, 0, 0.4, 1), margin-right 0.3s cubic-bezier(0.3, 0, 0.4, 1), opacity 0.2s ease;
+}
+.c-btn__go::before {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 17px;
+}
+/* each arrow is placed so the drawn triangle (not its 17px box) sits in the middle of the 41 x 33 pill */
+.c-btn--back .c-btn__go::before { left: 12.22px; top: 7.75px; background: url("assets/cardinal/new/caret-back.svg") 0 0 / 100% 100% no-repeat; scale: -1 1; } /* the asset points right */
+.c-btn--top .c-btn__go::before { left: 12.19px; top: 8.38px; background: url("assets/cardinal/new/caret-top.svg") 0 0 / 100% 100% no-repeat; }
+.c-btn:hover,
+.c-btn:focus-visible { padding-left: 2px; }
+.c-btn:hover .c-btn__go,
+.c-btn:focus-visible .c-btn__go { width: 41px; margin-right: 8px; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .c-btn, .c-btn__go { transition: none; } }
+
+/* ---------- Top: the button, the title, the first picture (905:19349) ---------- */
+
+.c-top { display: flex; flex-direction: column; padding-top: 40px; }
+/* (the buttons sit in a wrapper so the page's entrance, which animates the direct children of each
+   section, doesn't replace their own hover transitions) */
+.c-btnrow { align-self: flex-start; }
+.c-top .c-btnrow { margin-bottom: 40px; }
+.c-title { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
+.c-title__text {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.9);
+}
+.c-title__meta {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Sections: a title, the words, then the pictures ---------- */
+
+.c-sec,
+.c-end__text { display: flex; flex-direction: column; }
+.c-sec__title {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.9);
+}
+.c-sec__text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.3);
+}
+.c-shots { display: flex; flex-direction: column; gap: 16px; }
+.c-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+/* ---------- The end: takeaways, then Return to top (910:20237) ---------- */
+
+.c-end { display: flex; flex-direction: column; gap: 40px; }
+.c-end .c-sec__text { margin-bottom: 0; }
+
+/* ---------- The entrance: like the About and home pages, each section slides up whole and fades in
+   (reveal.js adds .is-in), top to bottom, instead of its pieces rising out of a crop ---------- */
+
+.reveal .home.case-v2 .more > [data-reveal] > * { translate: 0 0 !important; transition: none !important; }
+.reveal .home.case-v2 .more > [data-reveal] {
+  translate: 0 0;
+  overflow: visible;
+  transition: translate 1.6s cubic-bezier(0.3, 1.12, 0.5, 1), opacity 0.5s ease;
+}
+.reveal .home.case-v2 .more > [data-reveal]:not(.is-in) { translate: 0 80px; opacity: 0; }
+
+@media (max-width: 640px) {
+  .case-v2 .landing { padding-top: 100px; }
+  .c-title__text,
+  .c-sec__title { font-size: 20px; }
+}
