@@ -25,7 +25,6 @@
   display: flex;
   gap: 16px;
   margin-top: 40px;
-  overflow: hidden;
 }
 .k-col {
   position: relative;
@@ -90,10 +89,6 @@
 .k-problem__body p { max-width: 393px; }
 .k-problem__em {
   color: rgba(0, 0, 0, 0.9);
-  text-decoration: underline wavy;
-  text-decoration-thickness: 8%;
-  text-decoration-skip-ink: none;
-  text-underline-position: from-font;
 }
 .k-problem__art { flex: 0 0 491px; max-width: calc(100% - 439px); overflow: hidden; border-radius: 16px; }
 .k-problem__art img { display: block; width: 100%; height: auto; }
