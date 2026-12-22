@@ -138,3 +138,69 @@
 .core-v2 .d-head__title,
 .core-v2 .k-problem__title,
 .core-v2 .k-models .c-sec__title { color: #4c00fb; }
+
+/* ---------- Spacing from the updated frame (1025:11711) ---------- */
+.k-title { align-items: flex-end; margin-bottom: 24px; }
+.k-title__text { max-width: 572px; }
+.core-v2 .c-sec__title { margin-bottom: 16px; }
+.core-v2 .c-sec__text { max-width: 572px; margin-bottom: 24px; }
+.core-v2 .c-sec .c-shots { gap: 24px; }
+
+/* ---------- Deep dive divider (1025:13364): the title row, and a line across the whole page ---------- */
+.k-deep { position: relative; padding: 24px 0 40px; } /* words, 16px, the line, 24px */
+.k-deep::after {
+  content: "";
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  width: 100vw;
+  height: 1.5px;
+  /* dotted: the same 7px dashes, 3px apart, as the chart's grid lines */
+  background: repeating-linear-gradient(90deg, #ddd 0 3.5px, transparent 3.5px 6.5px, #ddd 6.5px 10px);
+  translate: -50% 0;
+}
+.k-deep__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.k-deep__title { font: inherit; color: rgba(0, 0, 0, 0.9); }
+.k-deep__side { width: 382px; max-width: 70%; text-align: right; color: rgba(0, 0, 0, 0.3); }
+
+/* ---------- Research, ideation, testing, deliverables: a sub-title and words, then the picture ---------- */
+.k-group { display: flex; flex-direction: column; gap: 24px; }
+.k-group__head { display: flex; flex-direction: column; gap: 16px; max-width: 572px; }
+.k-group__title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.9);
+}
+.k-group__text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: rgba(0, 0, 0, 0.3);
+}
+.k-group--wide .k-group__head { gap: 12px; max-width: 728px; }
+.k-group--lead .k-group__text { font-size: 18px; }
+.k-stack { display: flex; flex-direction: column; gap: 16px; }
+
+@media (max-width: 640px) {
+  .k-title { align-items: flex-start; }
+  .k-deep__row { font-size: 20px; }
+  .k-group__title { font-size: 20px; }
+}
+
+/* ---------- Smaller tools (1025:12047): the whole row at 60%, the label unchanged ---------- */
+.k-col--role .core-tools__row { zoom: 0.6; }

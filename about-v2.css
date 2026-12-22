@@ -195,7 +195,7 @@
   letter-spacing: -0.03em;
 }
 .a-head__title { font: inherit; color: rgba(0, 0, 0, 0.9); }
-.a-head__title--wide { max-width: 594px; }
+.a-head__title--wide { max-width: 572px; } /* wraps to two lines (981:3493) */
 .a-head__side { flex: none; text-align: right; color: rgba(0, 0, 0, 0.3); }
 
 /* the journey list and the photos start 40px under the line, flush with the column edges */
@@ -257,3 +257,6 @@
   .a-cta__text { font-size: 20px; }
   .about-v2 .job { flex-wrap: wrap; }
 }
+
+/* the hero is 261px tall in the updated frame (878:18758) */
+.about-v2 .a-hero { min-height: 261px; }

@@ -141,3 +141,13 @@
   .c-title__text,
   .c-sec__title { font-size: 20px; }
 }
+
+/* ---------- Spacing from the updated Cardinal frame (905:19151): a 572px text column, 24px before the pictures ---------- */
+.case-v2 .c-title { max-width: 572px; margin-bottom: 24px; }
+.case-v2 .c-sec__text,
+.case-v2 .c-end__text { max-width: 572px; }
+.case-v2 .c-sec__text { margin-bottom: 24px; }
+.case-v2 .c-end .c-sec__text { margin-bottom: 0; }
+/* Cardinal's headline breaks after "better sales", as drawn (905:19350): browsers set it a hair
+   narrower than Figma, so the column is trimmed to keep the same three lines */
+.case-v2:not(.docusign-v2) .c-title__text { max-width: 545px; }

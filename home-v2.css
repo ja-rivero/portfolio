@@ -159,8 +159,8 @@ html:not(.is-landed) .hero__bowl { opacity: 0; }
   display: flex;
   flex: none;
   align-items: center;
-  gap: 8px;
-  padding: 2px 2px 2px 16px; /* 1016:11532: the photo sits 2px in from the end of the pill */
+  gap: 10px; /* 1016:11532: 10px between the label and the photo */
+  padding: 2px 2px 2px 16px; /* the photo sits 2px in from the end of the pill */
   border-radius: 999px;
   background: #000;
   color: #fff;
@@ -466,3 +466,6 @@ html:not(.is-landed) .hero__bowl { opacity: 0; }
   .home-v2 .footer__thanks, .home-v2 .footer__later { font-size: 20px; }
   .home-v2 .more { margin-top: 40px; }
 }
+
+/* the "Work" intro sits in a 286px column, three lines (974:11731) */
+@media (min-width: 641px) { .home-v2 .works__lede { width: 286px; max-width: 286px; } }

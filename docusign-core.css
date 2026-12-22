@@ -224,6 +224,7 @@
   position: relative;
   aspect-ratio: 930 / 400;
   overflow: hidden;
+  border-radius: 16px; /* 1005:8513 */
   background: #fff;
   font-size: 16px;
   font-weight: 500;
@@ -236,7 +237,8 @@
   right: 0;
   height: 2px;
   margin-top: -1px;
-  background: #f0f0f0;
+  /* dashed, as drawn in 1005:8516: 7px dashes 3px apart */
+  background: repeating-linear-gradient(90deg, #f0f0f0 0 3.5px, transparent 3.5px 6.5px, #f0f0f0 6.5px 10px);
 }
 
 .chart__bar {

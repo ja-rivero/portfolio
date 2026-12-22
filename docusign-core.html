@@ -167,6 +167,112 @@
           </section>
         </div>
 
+        <!-- Deep dive (Figma 1025:13364) -->
+        <header class="k-deep" data-reveal>
+          <div class="k-deep__row">
+            <h2 class="k-deep__title">Deep Dive</h2>
+            <p class="k-deep__side">Thorough Research, Casing, and Deliverables</p>
+          </div>
+        </header>
+
+        <!-- Research (Figma 1025:13620) -->
+        <div class="d-block" data-reveal>
+          <header class="d-head">
+            <h2 class="d-head__title">Research</h2>
+            <p class="d-head__side">Logic and stories</p>
+          </header>
+          <section class="k-group" aria-labelledby="r1">
+            <div class="k-group__head">
+              <h3 class="k-group__title" id="r1">Scraping for insights to create logic</h3>
+              <div class="k-group__text">
+                <p>Before approaching solutions, I was looking for solid ground to start forming my expectations of who (is this for?) and why (is it important?).</p>
+                <p>I audited across Docusign, Glean insights, and other agents to find existing bottlenecks and pain points in the templating experience.</p>
+              </div>
+            </div>
+            <img class="c-shot" src="assets/docusign/core/research-insights.png" width="930" height="551" loading="lazy" alt="Highlighted notes. Insights: use cases limited to businesses, most users draft on Microsoft Word, projected editor usage may be low. Pain points: users struggle to find the right contracts, jump from Word to Docusign, and need legal-level changes without experience. Bottlenecks: the agent model is not made for co-editing, there are no moments of AI discoverability, and entry points into templates don’t exist.">
+          </section>
+          <section class="k-group" aria-labelledby="r2">
+            <div class="k-group__head">
+              <h3 class="k-group__title" id="r2">Forming intent with stories</h3>
+              <div class="k-group__text">
+                <p>Using the logic from insights, I expanded on user personas to give myself areas of friction to focus on.</p>
+                <p>For example, users who want to make legal-level changes probably want a risk scan. To tie this to design action, I had to think about what brought them to templates and their output goals → aka “problem scenarios”.</p>
+              </div>
+            </div>
+            <img class="c-shot" src="assets/docusign/core/research-stories.png" width="930" height="459" loading="lazy" alt="Use-case sheets for a small business user and an enterprise user, each with problem scenarios, use cases and features">
+          </section>
+          <section class="k-group" aria-labelledby="r3">
+            <div class="k-group__head">
+              <h3 class="k-group__title" id="r3">Cases to address</h3>
+            </div>
+            <img class="c-shot" src="assets/docusign/core/research-cases.png" width="930" height="421" loading="lazy" alt="Cases to address: enterprise companies, start-ups, new document template users, small businesses and returning users">
+          </section>
+        </div>
+
+        <!-- Ideation (Figma 1025:14360) -->
+        <div class="d-block" data-reveal>
+          <header class="d-head">
+            <h2 class="d-head__title">Ideation</h2>
+            <p class="d-head__side">First designs and functions</p>
+          </header>
+          <section class="k-group k-group--wide k-group--lead" aria-labelledby="i1">
+            <div class="k-group__head">
+              <h3 class="k-group__title" id="i1">Outlining new key functions</h3>
+              <div class="k-group__text">
+                <p>While balancing technicalities with PMs and engineers, I consolidated design visions to advance editing capabilities and leverage intuition.</p>
+              </div>
+            </div>
+            <div class="k-stack">
+              <img class="c-shot" src="assets/docusign/core/ideation-redlining.png" width="930" height="459" loading="lazy" alt="Redlining concept: high visibility, close proximity actions, colors conflict with fields">
+              <img class="c-shot" src="assets/docusign/core/ideation-picker.png" width="930" height="519" loading="lazy" alt="File picker concept: preview access, signer information, only retrieves files on Docusign">
+              <img class="c-shot" src="assets/docusign/core/ideation-panel.png" width="930" height="562" loading="lazy" alt="Panel chat concept: tidy for quick scan, logs thought process, limited real estate">
+            </div>
+          </section>
+        </div>
+
+        <!-- Testing and feedback (Figma 1025:17275) -->
+        <div class="d-block" data-reveal>
+          <header class="d-head">
+            <h2 class="d-head__title">Testing and feedback</h2>
+            <p class="d-head__side">Prototyping</p>
+          </header>
+          <section class="k-group k-group--wide" aria-labelledby="t1">
+            <div class="k-group__head">
+              <h3 class="k-group__title" id="t1">Pushing a first prototype</h3>
+              <div class="k-group__text">
+                <p>After three weeks of iterating, I put a final prototype in front of engineers and researchers to check off and send in for unmoderated testing.</p>
+              </div>
+            </div>
+            <video class="k-video" style="aspect-ratio: 930 / 695" src="assets/docusign/core/prototype.mp4#t=0.001" width="930" height="695" muted loop playsinline preload="none" data-autoplay aria-label="A walkthrough of the first prototype, starting from the document templates page"></video>
+          </section>
+        </div>
+
+        <!-- Final deliverables (Figma 1025:19318) -->
+        <div class="d-block" data-reveal>
+          <header class="d-head">
+            <h2 class="d-head__title">Final deliverables</h2>
+            <p class="d-head__side">Two main journeys</p>
+          </header>
+          <section class="k-group k-group--wide" aria-labelledby="f1">
+            <div class="k-group__head">
+              <h3 class="k-group__title" id="f1">Eliminating friction from the first click</h3>
+              <div class="k-group__text">
+                <p>Users don’t want to stall at an upload stage, they want to see an editor. I created new drop-downs, menus, and empty states to bring users in faster, while still adjusting for user cases.</p>
+              </div>
+            </div>
+            <video class="k-video" style="aspect-ratio: 930 / 695" src="assets/docusign/core/flow-1.mp4#t=0.001" width="930" height="695" muted loop playsinline preload="none" data-autoplay aria-label="Uploading a document and turning it into a template"></video>
+          </section>
+          <section class="k-group k-group--wide" aria-labelledby="f2">
+            <div class="k-group__head">
+              <h3 class="k-group__title" id="f2">Content set-up via AI suggestions</h3>
+              <div class="k-group__text">
+                <p>Along with giving editing utility, I offered suggestions for next steps to guide novice users with clear and concise action.</p>
+              </div>
+            </div>
+            <video class="k-video" style="aspect-ratio: 930 / 695" src="assets/docusign/core/flow-2.mp4#t=0.001" width="930" height="695" muted loop playsinline preload="none" data-autoplay aria-label="AI suggestions guiding the next edits to a contract"></video>
+          </section>
+        </div>
+
         <!-- That's it for now, and back to the top (Figma 1005:10426) -->
         <section class="c-end k-end" aria-label="More to come" data-reveal>
           <div class="k-end__card">

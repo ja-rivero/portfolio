@@ -124,3 +124,24 @@
   .d-nda__text { font-size: 20px; }
   .d-nda { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- Spacing from the updated frame (913:20262) ---------- */
+.docusign-v2:not(.core-v2) .c-title { margin-bottom: 24px; }
+.docusign-v2 .d-project__link { gap: 24px; }
+.docusign-v2 .d-nda { margin-top: 8px; } /* 24px under the recording */
+.docusign-v2 .d-takeaways .c-sec__text { max-width: 572px; }
+
+/* ---------- Borders round the two project pictures (954:4212, 954:4220) ----------
+   drawn over the top, so the recording can grow and blur underneath without moving the line */
+.docusign-v2 .d-link,
+.docusign-v2 .d-blur { position: relative; isolation: isolate; }
+.docusign-v2 .d-link::after,
+.docusign-v2 .d-blur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid #e6e6e6;
+  border-radius: inherit;
+  pointer-events: none;
+}
