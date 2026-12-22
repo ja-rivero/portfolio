@@ -202,5 +202,5 @@
   .k-group__title { font-size: 20px; }
 }
 
-/* ---------- Smaller tools (1025:12047): the whole row at 60%, the label unchanged ---------- */
-.k-col--role .core-tools__row { zoom: 0.6; }
+/* ---------- Smaller tools (1025:12049): the whole row at 79.3% of the first drawing, the label unchanged ---------- */
+.k-col--role .core-tools__row { zoom: 0.793; }
