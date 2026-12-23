@@ -206,3 +206,58 @@
 
 /* every recording has a 1px border (1025:12105, 1025:19313) */
 .core-v2 .k-video { box-sizing: border-box; border: 1px solid #e6e6e6; border-radius: 16px; }
+
+/* ---------- Section guide (1042:4425): pinned 24px from the left, level with the title ---------- */
+.k-guide {
+  position: fixed;
+  left: 24px;
+  top: 228px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  transition: opacity 0.3s cubic-bezier(0.3, 0, 0.4, 1), visibility 0.3s;
+}
+.k-guide.is-hidden { opacity: 0; visibility: hidden; }
+.k-guide__item {
+  display: flex;
+  align-items: center;
+  height: 37px;
+  padding: 2px 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.3);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: padding 0.3s cubic-bezier(0.3, 0, 0.4, 1), color 0.3s cubic-bezier(0.3, 0, 0.4, 1);
+}
+.k-guide__item:hover,
+.k-guide__item:focus-visible { color: rgba(0, 0, 0, 0.9); }
+/* the white end with the caret opens on the section you are in */
+.k-guide__go {
+  display: grid;
+  place-items: center;
+  width: 0;
+  height: 33px;
+  margin-left: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #fff;
+  opacity: 0;
+  transition: width 0.3s cubic-bezier(0.3, 0, 0.4, 1), margin 0.3s cubic-bezier(0.3, 0, 0.4, 1), opacity 0.3s cubic-bezier(0.3, 0, 0.4, 1);
+}
+.k-guide__go::before {
+  content: "";
+  border: 4.25px solid transparent;
+  border-bottom: 0;
+  border-top: 5.5px solid rgba(0, 0, 0, 0.9);
+}
+.k-guide__item.is-current { padding-right: 2px; }
+.k-guide__item.is-current .k-guide__go { width: 41px; margin-left: 8px; opacity: 1; }
+/* narrower than this there is no room beside the column */
+@media (max-width: 1279px) { .k-guide { display: none; } }

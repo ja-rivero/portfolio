@@ -46,6 +46,13 @@
     <!-- Top scrim (Figma 671:24079): content softens and blurs as it passes under the nav -->
     <div class="scrim" aria-hidden="true"></div>
 
+    <!-- Section guide (Figma 1042:4425): where you are in the case study; click to jump there -->
+    <nav class="k-guide" aria-label="Sections">
+      <a class="k-guide__item is-current" href="#final-flows" aria-current="location"><span>Final flows</span><i class="k-guide__go" aria-hidden="true"></i></a>
+      <a class="k-guide__item" href="#solutions"><span>Solutions</span><i class="k-guide__go" aria-hidden="true"></i></a>
+      <a class="k-guide__item" href="#deep-dive"><span>Deep Dive</span><i class="k-guide__go" aria-hidden="true"></i></a>
+    </nav>
+
     <main class="landing">
       <article class="more">
 
@@ -95,7 +102,7 @@
         </section>
 
         <!-- Final flows (Figma 1005:8512) -->
-        <div class="d-block" data-reveal>
+        <div class="d-block" id="final-flows" data-reveal>
           <header class="d-head">
             <h2 class="d-head__title">Final flows</h2>
             <p class="d-head__side">Upload, Redlining and Metrics Summary</p>
@@ -138,7 +145,7 @@
         </section>
 
         <!-- Solutions (Figma 1005:8550) -->
-        <div class="d-block" data-reveal>
+        <div class="d-block" id="solutions" data-reveal>
           <header class="d-head">
             <h2 class="d-head__title">Solutions</h2>
             <p class="d-head__side">Final modals in detail</p>
@@ -167,7 +174,7 @@
         </div>
 
         <!-- Deep dive (Figma 1025:13364) -->
-        <header class="k-deep" data-reveal>
+        <header class="k-deep" id="deep-dive" data-reveal>
           <div class="k-deep__row">
             <h2 class="k-deep__title">Deep Dive</h2>
             <p class="k-deep__side">Thorough Research, Casing, and Deliverables</p>
@@ -326,6 +333,7 @@
 
   <script src="site.js"></script>
   <script src="reveal.js"></script>
+  <script src="section-guide.js"></script>
   <script>
     // The page lands once the fonts are in, which starts the entrance (home.css / reveal.js)
     (document.fonts ? document.fonts.ready : Promise.resolve())
