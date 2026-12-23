@@ -17,8 +17,8 @@
 
   function update() {
     var line = scrollY + innerHeight * 0.4;
-    var current = 0;
-    sections.forEach(function (s, i) { if (top(s) <= line) current = i; });
+    var current = 0; // "Top" until the first section is reached
+    sections.forEach(function (s, i) { if (i && top(s) <= line) current = i; });
     links.forEach(function (a, i) {
       a.classList.toggle('is-current', i === current);
       if (i === current) a.setAttribute('aria-current', 'location');
@@ -31,7 +31,8 @@
     a.addEventListener('click', function (e) {
       e.preventDefault();
       // 100px clear of the top, so the heading lands below the nav
-      scrollTo({ top: top(sections[i]) - 100, behavior: calm.matches ? 'auto' : 'smooth' });
+      // "Top" goes all the way up
+      scrollTo({ top: i ? top(sections[i]) - 100 : 0, behavior: calm.matches ? 'auto' : 'smooth' });
     });
   });
 

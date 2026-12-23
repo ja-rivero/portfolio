@@ -217,6 +217,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
+  font-family: "Inter Tight", "Host Grotesk", system-ui, sans-serif; /* it sits outside the page column, so say so */
   font-size: 16px;
   font-weight: 500;
   line-height: 1.04;
@@ -237,11 +238,12 @@
   transition: padding 0.3s cubic-bezier(0.3, 0, 0.4, 1), color 0.3s cubic-bezier(0.3, 0, 0.4, 1);
 }
 .k-guide__item:hover,
-.k-guide__item:focus-visible { color: rgba(0, 0, 0, 0.9); }
-/* the white end with the caret opens on the section you are in */
+.k-guide__item:focus-visible,
+.k-guide__item.is-current { color: rgba(0, 0, 0, 0.9); } /* the section you are in reads black */
+/* the white end with the caret slides open on hover, the way Learn more does, and stays open on
+   the section you are in */
 .k-guide__go {
-  display: grid;
-  place-items: center;
+  position: relative;
   width: 0;
   height: 33px;
   margin-left: 0;
@@ -249,15 +251,24 @@
   border-radius: 999px;
   background: #fff;
   opacity: 0;
-  transition: width 0.3s cubic-bezier(0.3, 0, 0.4, 1), margin 0.3s cubic-bezier(0.3, 0, 0.4, 1), opacity 0.3s cubic-bezier(0.3, 0, 0.4, 1);
+  transition: width 0.3s cubic-bezier(0.3, 0, 0.4, 1), margin 0.3s cubic-bezier(0.3, 0, 0.4, 1), opacity 0.2s ease;
 }
 .k-guide__go::before {
   content: "";
-  border: 4.25px solid transparent;
-  border-bottom: 0;
-  border-top: 5.5px solid rgba(0, 0, 0, 0.9);
+  position: absolute;
+  left: 11.5px; /* puts the triangle's weight, not its 17px box, in the middle of the 41 x 33 end */
+  top: 7.8px;
+  width: 17px;
+  height: 17px;
+  scale: -1 1; /* the asset points left */
+  background: url("assets/hero/caret.svg") 0 0 / 100% 100% no-repeat;
 }
+.k-guide__item:hover,
+.k-guide__item:focus-visible,
 .k-guide__item.is-current { padding-right: 2px; }
-.k-guide__item.is-current .k-guide__go { width: 41px; margin-left: 8px; opacity: 1; }
+.k-guide__item:hover .k-guide__go,
+.k-guide__item:focus-visible .k-guide__go,
+.k-guide__item.is-current .k-guide__go { flex: none; width: 41px; margin-left: 8px; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .k-guide__item, .k-guide__go { transition: none; } }
 /* narrower than this there is no room beside the column */
 @media (max-width: 1279px) { .k-guide { display: none; } }
