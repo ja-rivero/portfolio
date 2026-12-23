@@ -225,7 +225,7 @@
   aspect-ratio: 930 / 400;
   overflow: hidden;
   border-radius: 16px; /* 1005:8513 */
-  background: #fff;
+  background: #f7f7f7; /* 1025:12210 */
   font-size: 16px;
   font-weight: 500;
   line-height: 1.04;
@@ -237,8 +237,8 @@
   right: 0;
   height: 2px;
   margin-top: -1px;
-  /* dashed, as drawn in 1005:8516: 7px dashes 3px apart */
-  background: repeating-linear-gradient(90deg, #f0f0f0 0 3.5px, transparent 3.5px 6.5px, #f0f0f0 6.5px 10px);
+  /* dashed, as drawn in 1025:12213: 5px dashes 5px apart, 6% black */
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 5px, transparent 5px 10px);
 }
 
 .chart__bar {
@@ -280,38 +280,6 @@
   background: #fff;
   color: rgba(0, 0, 0, 0.3);
   white-space: nowrap;
-}
-
-/* the scrim (927:22475): the full width, 118px tall, starting 311px down the 360px visual (which sits
-   40px into the frame) and running off the bottom, so only its top 49px shows. It fades up from 10%
-   black. The 2px blur is built from two layers that each fade in, so it ramps up gradually instead of
-   starting on a hard edge */
-.chart__shade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 87.75%;
-  height: 118px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
-  pointer-events: none;
-}
-.chart__shade::before,
-.chart__shade::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.chart__shade::before {
-  -webkit-backdrop-filter: blur(1px);
-  backdrop-filter: blur(1px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
-}
-.chart__shade::after {
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 12px, #000 49px);
-  mask-image: linear-gradient(to bottom, transparent 12px, #000 49px);
 }
 
 @media (max-width: 640px) {
